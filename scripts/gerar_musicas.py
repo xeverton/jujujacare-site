@@ -58,7 +58,7 @@ main{max-width:900px;margin:0 auto;padding:18px 16px 50px}h1{font-size:clamp(28p
 .vid .pl{position:absolute;inset:0;margin:auto;width:84px;height:60px;background:#ff2b3d;border-radius:18px;border:4px solid #fff}
 .vid .pl:after{content:"";position:absolute;left:32px;top:14px;border-left:24px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent}
 .letra{background:var(--card);border:4px solid #33204a;border-radius:22px;padding:8px 20px;margin-top:20px;font-size:19px}
-.letra b{color:#ff8c1a}.cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.letra b{color:#ff8c1a}.faq h3{margin:14px 0 0;font-size:20px;color:#2f9a37}.faq p{margin:2px 0 10px}.cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .cta a{background:#ffe14d;color:#33204a;border:4px solid #33204a;border-radius:999px;padding:6px 18px;text-decoration:none;box-shadow:0 4px 0 #33204a}
 .cta a.r{background:#ff2b3d;color:#fff}.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;padding:0;list-style:none}
 .lista a{display:block;background:var(--card);border:4px solid #33204a;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--fg)}
@@ -78,7 +78,7 @@ def head(title, desc, url, img, extra_ld):
 <meta property="og:type" content="video.other"><meta property="og:site_name" content="Juju Jacaré"><meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="{url}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://i.ytimg.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 <script type="application/ld+json">{ld}</script></head><body>
 <header><div class="w"><a href="/"><img src="{LOGO}" alt="Juju Jacaré" width="130" height="48"></a>
@@ -97,7 +97,7 @@ urls = [(SITE + '/', '1.0'), (SITE + '/jogos/', '0.9'), (SITE + '/musicas/', '0.
 for m in DADOS:
     url = f"{SITE}/musicas/{m['slug']}/"
     thumb = f"https://i.ytimg.com/vi/{m['id']}/maxresdefault.jpg"
-    titulo = f"{m['nome']} – Letra e Clipe | Música Infantil do Juju Jacaré"
+    titulo = m.get('titulo') or f"{m['nome']} – Letra e Clipe | Música Infantil do Juju Jacaré"
     desc = m['desc']
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "VideoObject", "name": m['titulo_yt'], "description": desc, "thumbnailUrl": [thumb, f"https://i.ytimg.com/vi/{m['id']}/hqdefault.jpg"],
@@ -110,13 +110,18 @@ for m in DADOS:
             {"@type": "ListItem", "position": 1, "name": "Juju Jacaré", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Letras das músicas", "item": SITE + "/musicas/"},
             {"@type": "ListItem", "position": 3, "name": m['nome'], "item": url}]}]}
-    outras = ''.join(f'<li><a href="/musicas/{o["slug"]}/"><img loading="lazy" src="https://i.ytimg.com/vi/{o["id"]}/mqdefault.jpg" alt="{html.escape(o["nome"])}"><span>{html.escape(o["nome"])}</span></a></li>'
+    faq = m.get('faq') or []
+    if faq:
+        ld["@graph"].append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
+    faq_html = ('<h2>Perguntas das crianças (e dos pais)</h2><div class="letra faq">' + ''.join(f'<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>' for q, a in faq) + '</div>') if faq else ''
+    outras = ''.join(f'<li><a href="/musicas/{o["slug"]}/"><img loading="lazy" width="320" height="180" src="https://i.ytimg.com/vi/{o["id"]}/mqdefault.jpg" alt="{html.escape(o["nome"])}"><span>{html.escape(o["nome"])}</span></a></li>'
                      for o in DADOS if o is not m)
     pg = head(titulo, desc, url, thumb, ld) + f'''
 <main><h1>{html.escape(m['nome'])} 🐊</h1><p class="sub">{html.escape(desc)}</p>
-<div class="vid" data-id="{m['id']}" role="button" aria-label="Assistir ao clipe {html.escape(m['nome'])}"><img src="https://i.ytimg.com/vi/{m['id']}/hqdefault.jpg" alt="Clipe {html.escape(m['nome'])} do Juju Jacaré"><span class="pl"></span></div>
+<div class="vid" data-id="{m['id']}" role="button" aria-label="Assistir ao clipe {html.escape(m['nome'])}"><img fetchpriority="high" width="480" height="360" src="https://i.ytimg.com/vi/{m['id']}/hqdefault.jpg" alt="Clipe {html.escape(m['nome'])} do Juju Jacaré"><span class="pl"></span></div>
 <div class="cta"><a class="r" href="https://www.youtube.com/watch?v={m['id']}" target="_blank" rel="noopener">▶ Ver no YouTube</a><a href="/jogos/">🎮 Jogos grátis do Juju</a><a href="/musicas/">🎵 Todas as letras</a></div>
 <h2>Letra de “{html.escape(m['nome'])}”</h2><div class="letra">{m['letra_html']}</div>
+{faq_html}
 <h2>Outras músicas do Juju Jacaré</h2><ul class="lista">{outras}</ul></main>''' + FOOT
     os.makedirs(os.path.join(ROOT, 'musicas', m['slug']), exist_ok=True)
     open(os.path.join(ROOT, 'musicas', m['slug'], 'index.html'), 'w', encoding='utf-8').write(pg)
@@ -125,9 +130,9 @@ for m in DADOS:
 # índice das letras
 ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Letras das músicas do Juju Jacaré",
       "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/musicas/{m['slug']}/", "name": m['nome']} for i, m in enumerate(DADOS)]}
-lista = ''.join(f'<li><a href="/musicas/{m["slug"]}/"><img loading="lazy" src="https://i.ytimg.com/vi/{m["id"]}/mqdefault.jpg" alt="{html.escape(m["nome"])}"><span>{html.escape(m["nome"])}</span></a></li>' for m in DADOS)
+lista = ''.join(f'<li><a href="/musicas/{m["slug"]}/"><img loading="lazy" width="320" height="180" src="https://i.ytimg.com/vi/{m["id"]}/mqdefault.jpg" alt="{html.escape(m["nome"])}"><span>{html.escape(m["nome"])}</span></a></li>' for m in DADOS)
 pg = head('Letras das Músicas Infantis do Juju Jacaré 🎵 Clipes para Cantar Junto',
-          'Todas as letras das músicas infantis do Juju Jacaré com os clipes: cores, hora do banho, escovar os dentes, comer, reciclagem, somar, palavrinhas mágicas e mais.',
+          'Letras das músicas infantis do Juju Jacaré com clipes: Som Errado (sons dos animais), Cor Errada, Comida Errada, hora do banho, escovar os dentes e mais.',
           SITE + '/musicas/', SITE + '/og-juju.jpg', ld) + f'''
 <main><h1>Letras das músicas do Juju Jacaré 🎵</h1><p class="sub">Escolha uma música para ver a letra e cantar junto com o clipe!</p>
 <ul class="lista">{lista}</ul></main>''' + FOOT
