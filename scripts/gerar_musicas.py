@@ -97,7 +97,7 @@ urls = [(SITE + '/', '1.0'), (SITE + '/jogos/', '0.9'), (SITE + '/musicas/', '0.
 for m in DADOS:
     url = f"{SITE}/musicas/{m['slug']}/"
     thumb = f"https://i.ytimg.com/vi/{m['id']}/maxresdefault.jpg"
-    titulo = m.get('titulo') or f"{m['nome']} – Letra e Clipe | Música Infantil do Juju Jacaré"
+    titulo = m.get('titulo') or f"{m['nome']} – Letra e Clipe | Juju Jacaré"
     desc = m['desc']
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "VideoObject", "name": m['titulo_yt'], "description": desc, "thumbnailUrl": [thumb, f"https://i.ytimg.com/vi/{m['id']}/hqdefault.jpg"],
@@ -131,8 +131,8 @@ for m in DADOS:
 ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Letras das músicas do Juju Jacaré",
       "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/musicas/{m['slug']}/", "name": m['nome']} for i, m in enumerate(DADOS)]}
 lista = ''.join(f'<li><a href="/musicas/{m["slug"]}/"><img loading="lazy" width="320" height="180" src="https://i.ytimg.com/vi/{m["id"]}/mqdefault.jpg" alt="{html.escape(m["nome"])}"><span>{html.escape(m["nome"])}</span></a></li>' for m in DADOS)
-pg = head('Letras das Músicas Infantis do Juju Jacaré 🎵 Clipes para Cantar Junto',
-          'Letras das músicas infantis do Juju Jacaré com clipes: Som Errado (sons dos animais), Cor Errada, Comida Errada, hora do banho, escovar os dentes e mais.',
+pg = head('Letras de Músicas Infantis com Clipes | Juju Jacaré',
+          'Letras de músicas infantis com clipes: Natal Errado, Som Errado, Casa Errada, Filhote Errado, Número Errado, hora do banho, escovar os dentes e mais.',
           SITE + '/musicas/', SITE + '/og-juju.jpg', ld) + f'''
 <main><h1>Letras das músicas do Juju Jacaré 🎵</h1><p class="sub">Escolha uma música para ver a letra e cantar junto com o clipe!</p>
 <ul class="lista">{lista}</ul></main>''' + FOOT
