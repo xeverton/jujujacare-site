@@ -12,7 +12,7 @@ def hexc(h, k=1.0):
     return [((x/12.92) if x <= 0.04045 else ((x+0.055)/1.055)**2.4) for x in c] + [1]
 
 # ---------- cena limpa ----------
-sc = bpy.context.scene
+sc = bpy.context.scene or bpy.data.scenes[0]
 for ob in list(sc.objects): bpy.data.objects.remove(ob, do_unlink=True)
 for coll in (bpy.data.meshes, bpy.data.materials, bpy.data.cameras, bpy.data.lights, bpy.data.worlds):
     for d in list(coll):
@@ -87,7 +87,7 @@ def finish(ob, mat, line=0.04, outline=True):
     return ob
 
 def link(ob, parent=None):
-    bpy.context.collection.objects.link(ob)
+    sc.collection.objects.link(ob)
     if parent: ob.parent = parent
     return ob
 
@@ -139,7 +139,7 @@ def meta(name, elems, mat, parent=None, loc=(0, 0, 0), line=0.022):
             el.type = 'ELLIPSOID'; el.size_x, el.size_y, el.size_z = e[2]
     ob = link(bpy.data.objects.new(name, mb))
     ob.location = loc
-    bpy.context.view_layer.update()
+    bpy.context.view_layer.update() if bpy.context.view_layer else None
     dg = bpy.context.evaluated_depsgraph_get()
     me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
     bpy.data.objects.remove(ob)
