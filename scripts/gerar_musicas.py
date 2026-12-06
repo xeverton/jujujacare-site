@@ -44,7 +44,12 @@ def limpa_letra(t):
     return h
 
 
-CSS = '''
+CSS = '''/* Vidro (Liquid Glass) só nas barras e botões */
+footer{background:linear-gradient(180deg,rgba(78,52,110,.92),rgba(51,32,74,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.btn{position:relative;isolation:isolate;overflow:hidden;-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%)}
+.btn::before{content:"";position:absolute;z-index:-1;left:10%;right:10%;top:3px;height:45%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,0));pointer-events:none}
+.btn::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;box-shadow:inset 0 -6px 12px rgba(0,0,0,.12),inset 0 2px 0 rgba(255,255,255,.45);pointer-events:none}
+
 :root{--ol:#33204a;--g:#5cc93b;--y:#ffe14d;--bg:#fffbea;--fg:#33204a;--card:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1229;--fg:#f4ecff;--card:#2b1840}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 'Baloo 2',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}

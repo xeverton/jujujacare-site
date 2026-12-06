@@ -332,6 +332,11 @@ body.docked .fala:not(.on){transform:translate(-50%,calc(140% + var(--dockb,0px)
 .meq .it.out:after{content:"";position:absolute;inset:8% ;background:linear-gradient(45deg,transparent 45%,#ff3b4a 45%,#ff3b4a 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,#ff3b4a 45%,#ff3b4a 55%,transparent 55%)}
 .msign{font-size:clamp(34px,min(12vw,9dvh),80px);font-weight:800;color:#fff;-webkit-text-stroke:3px var(--ol);paint-order:stroke fill}
 .mic{gap:6px;align-items:center}.mic span{font-size:58px;font-weight:800;color:#ff8c1a;-webkit-text-stroke:3px var(--ol);paint-order:stroke fill}.mic b{font-size:50px;color:#fff;-webkit-text-stroke:3px var(--ol);paint-order:stroke fill}
+/* Vidro (Liquid Glass) só nas barras e botões */
+footer{background:linear-gradient(180deg,rgba(78,52,110,.92),rgba(51,32,74,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.btn{position:relative;isolation:isolate;overflow:hidden;-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%)}
+.btn::before{content:"";position:absolute;z-index:-1;left:10%;right:10%;top:3px;height:45%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,0));pointer-events:none}
+.btn::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;box-shadow:inset 0 -6px 12px rgba(0,0,0,.12),inset 0 2px 0 rgba(255,255,255,.45);pointer-events:none}
 </style><link rel="canonical" href="https://jujujacare.com.br/jogos/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Jogos do Juju Jacaré", "url": "https://jujujacare.com.br/jogos/", "applicationCategory": "GameApplication", "genre": "Educativo", "operatingSystem": "Android, iOS, Windows, macOS", "inLanguage": "pt-BR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "audience": {"@type": "PeopleAudience", "suggestedMinAge": 2, "suggestedMaxAge": 7}, "description": "11 jogos educativos grátis com a voz do Juju Jacaré: cores, memória, contar, continhas de somar e tirar, formas, sombras, quebra-cabeça, pintar, piano e mais. Sem anúncios.", "publisher": {"@type": "Organization", "name": "Juju Jacaré", "url": "https://jujujacare.com.br/"}}</script>
 </head><body>

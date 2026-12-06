@@ -1,5 +1,79 @@
 [
  {
+  "slug": "cade-cade",
+  "nome": "Cadê, Cadê? (Onde Está?)",
+  "id": "dRXNzElETmI",
+  "titulo_yt": "Cadê, Cadê? Onde Está? 🔍 Procure com o Juju | Músicas Infantis | Juju Jacaré",
+  "upload": "2026-12-03T18:00:00-03:00",
+  "dur": 157,
+  "titulo": "Cadê, Cadê? (Onde Está?) – Letra e Clipe | Juju Jacaré",
+  "desc": "Cadê, cadê? Música infantil de procurar com o Juju Jacaré: cadê a joaninha, a bola, o gatinho, o patinho, a pipa, o caracol e o Juju? Letra e clipe.",
+  "letra": "[Intro]\nÔ criançada, vem brincar!\nTem coisa escondida pra gente achar!\n[Refrão]\nCadê, cadê, cadê? Olha bem pra ver!\nProcura daqui, procura dali,\nAchou? Então aponta aí!\n[Verso]\nCadê a joaninha?\nProcura, procura, procura com o Juju!\nAchei! Tá atrás da flor!\nCadê a bola vermelha?\nProcura, procura, procura com o Juju!\nAchei! Tá embaixo do banquinho!\nCadê o gatinho?\nProcura, procura, procura com o Juju!\nAchei! Tá em cima do muro!\n[Refrão]\nCadê, cadê, cadê? Olha bem pra ver!\nProcura daqui, procura dali,\nAchou? Então aponta aí!\n[Verso]\nCadê o patinho?\nProcura, procura, procura com o Juju!\nAchei! Tá nadando no laguinho!\nCadê a pipa?\nProcura, procura, procura com o Juju!\nAchei! Tá voando lá no céu!\nCadê o caracol?\nProcura, procura, procura com o Juju!\nAchei! Tá na folha do jardim!\n[Ponte]\nAgora é difícil, presta atenção!\nCadê o Juju?\nProcura, procura, procura!\nAchei! Tá escondido atrás da árvore!\n[Refrão]\nCadê, cadê, cadê? Olha bem pra ver!\nProcura daqui, procura dali,\nAchou? Então aponta aí!\n[Final]\nVocê achou tudinho, que legal!\nOlho de detetive, você é demais!",
+  "faq": [
+   [
+    "Para que idade é a música Cadê, Cadê?",
+    "Para crianças pequenas, de 1 a 6 anos: a brincadeira de procurar ajuda na atenção e no vocabulário."
+   ],
+   [
+    "Onde estava a joaninha?",
+    "Atrás da flor."
+   ],
+   [
+    "Onde estava o Juju?",
+    "Escondido atrás da árvore."
+   ]
+  ]
+ },
+ {
+  "slug": "que-bicho-e-esse",
+  "nome": "Que Bicho É Esse?",
+  "id": "RlZOaEmXF6c",
+  "titulo_yt": "QUE BICHO É ESSE? 🦁🐄🐷 Adivinhe o Som dos Animais | Músicas Infantis | Juju Jacaré",
+  "upload": "2026-12-05T21:30:00-03:00",
+  "dur": 125,
+  "titulo": "Que Bicho É Esse? – Adivinhe o Som dos Animais | Juju Jacaré",
+  "desc": "Que bicho é esse? Música infantil para adivinhar os sons dos animais: leão, vaca, pintinho, cachorro, gato, porco, galo, abelha e sapo. Letra e clipe.",
+  "letra": "[Intro]\nEscuta, escuta... que bicho é esse?\n[Verso]\nEscuta, escuta... ROOOAR!\nQue bicho é esse?\nO LEÃO!\nÉ o rei da floresta!\nEscuta, escuta... MUUUU!\nQue bicho é esse?\nA VACA!\nDá leitinho pra gente!\nEscuta, escuta... PIU PIU!\nQue bicho é esse?\nO PINTINHO!\nPequenininho, amarelinho!\n[Verso]\nEscuta, escuta... AU AU!\nQue bicho é esse?\nO CACHORRINHO!\nAbana o rabinho!\nEscuta, escuta... MIAU!\nQue bicho é esse?\nO GATINHO!\nGosta de carinho!\nEscuta, escuta... OINC OINC!\nQue bicho é esse?\nO PORQUINHO!\nRosinha na lama!\n[Refrão]\nQue bicho é esse? Que bicho é esse?\nEscuta bem e adivinha!\n[Verso]\nEscuta, escuta... CÓCÓRICÓ!\nQue bicho é esse?\nO GALO!\nAcorda de manhã!\nEscuta, escuta... ZZZZZ!\nQue bicho é esse?\nA ABELHA!\nVoa fazendo mel!\nEscuta, escuta... CROC CROC!\nQue bicho é esse?\nO SAPO!\nPula na lagoa!\n[Final]\nE esse aqui... que bicho é esse?\nSOU EU, O JUJU JACARÉ!",
+  "faq": [
+   [
+    "Qual é o som do leão?",
+    "O leão ruge: faz ROOOAR."
+   ],
+   [
+    "Qual é o som da vaca?",
+    "A vaca muge: faz MUUU."
+   ],
+   [
+    "Qual é o som do pintinho?",
+    "O pintinho faz PIU PIU."
+   ],
+   [
+    "Qual é o som do cachorro?",
+    "O cachorro late: faz AU AU."
+   ],
+   [
+    "Qual é o som do gato?",
+    "O gato mia: faz MIAU."
+   ],
+   [
+    "Qual é o som do porco?",
+    "O porco faz OINC OINC."
+   ],
+   [
+    "Qual é o som do galo?",
+    "O galo canta CÓCÓRICÓ."
+   ],
+   [
+    "Qual é o som da abelha?",
+    "A abelha zumbe: faz ZZZZZ."
+   ],
+   [
+    "Qual é o som do sapo?",
+    "O sapo coaxa: faz CROC CROC."
+   ]
+  ]
+ },
+ {
   "slug": "profissao-errada",
   "nome": "Profissão Errada",
   "id": "CF-wGbUKbG4",
