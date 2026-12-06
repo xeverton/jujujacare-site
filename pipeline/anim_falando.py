@@ -13,20 +13,21 @@ for x,col in ((90,'#ff6fb5'),(250,'#ffd23f'),(1030,'#9b5de5'),(1200,'#ff4d5e')):
 s.write_to_png('/tmp/bg.png'); BG=Image.open('/tmp/bg.png').convert('RGBA')
 # sprites
 def load(n,scale):
-    im=Image.open(n.replace('s1_','sheet1_').replace('s2_','sheet2_')+'.png').convert('RGBA'); im=im.resize((round(im.width*scale),round(im.height*scale)),Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2,60,2))
+    im=Image.open('/home/claude/sprite2/'+n+'.png').convert('RGBA'); im=im.resize((round(im.width*scale),round(im.height*scale)),Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2,60,2))
     a=np.array(im); m=(a[...,0]>200)&(a[...,1]>190)&(a[...,2]<185)&(a[...,3]>200)
     cx=np.median(np.nonzero(m)[1]) if m.sum()>50 else im.width/2
     return im,cx
-S2=470/176; S1=S2*176/202
+S2=480/385; S1=S2
 cache={}
 def spr(n):
-    if n not in cache: cache[n]=load(n,S1 if n.startswith('s1') else S2)
+    if n not in cache: cache[n]=load(n,S2)
     return cache[n]
 MOUTH={'closed':'s2_05','A':'s2_00','O':'s2_01','E':'s2_02','U':'s2_03'}
 v,sr=sf.read('voz_tl.wav'); hop=sr//FPS
 env=np.array([np.sqrt(np.mean(v[i:i+hop]**2)) for i in range(0,len(v),hop)]); env=np.clip(env/np.percentile(env[env>0],90),0,1.2)
 TXT=["Oi, amiguinho!","Eu sou o Juju Jacaré!","Sabe o que aconteceu hoje?","Eu acordei, olhei pela janela...","e tinha um passarinho cantando bem pertinho!","Aí eu fiquei pensando...","será que ele quer brincar?","Então eu cantei junto com ele: lá, lá, lá!","E sabe o que ele fez?","Cantou mais alto ainda!","Ha, ha, ha!","Agora a gente é amigo!","Tchau, tchau!"]
 FULL={'s2_09','s2_11','s2_07'}
+GMAP={'s1_17':'B3','s2_15':'B5','s2_17':'B1','s2_13':'C1','s2_16':'B0','s2_08':'B2','s2_10':'A3','s2_11':'B2','s2_09':'A4','s2_19':'B5','s2_07':'B3'}
 import unicodedata
 def visemes(txt):
     t=unicodedata.normalize('NFD',txt.lower()); t=''.join(ch for ch in t if unicodedata.category(ch)!='Mn')
@@ -42,7 +43,7 @@ def visemes(txt):
         elif ch in 'sxjz' or t[i:i+2]=='ch': seq.append(('S',0.5))
         i+=1
     return seq
-VIS={'A':'s2_00','O':'s2_01','E':'s2_02','U':'s2_03','M':'s2_05','F':'s2_05','S':'s2_06','closed':'s2_05'}
+VIS={'A':'A3','O':'A0','E':'A0','U':'A0','M':'A2','F':'A2','S':'A0','closed':'A2'}
 NF=int(DUR*FPS)+2; MOUTHF=['closed']*NF
 for (st,d,g),txt in zip(T['tl'],TXT):
     f0=int(st*FPS); f1=int((st+d)*FPS)+1
@@ -71,13 +72,16 @@ def frame(f):
     t=f/FPS; im=BG.copy(); e=env[f] if f<len(env) else 0
     bob=6*math.sin(2*math.pi*t*1.3); sc=1.0; x=640
     if t<2.3:
-        n=['s1_08','s1_09','s1_10','s1_11'][int(t*8)%4]; x=-150+790*(t/2.3); bob=-abs(10*math.sin(t*8*math.pi/2))
-    elif t<2.65: n='s1_01'
+        n=['D0','D1','D2','D3','D4','D5'][int(t*10)%6]; x=-150+790*(t/2.3); bob=-abs(8*math.sin(t*10*math.pi/2))
+    elif t<2.65: n='C1'
     else:
         g,gt=gesture(t)
-        if g: n=g; sc=1+0.08*max(0,1-gt/0.15)
+        if g:
+            n=GMAP.get(g,'B0'); sc=1+0.06*max(0,1-gt/0.15)
+            if g=='s2_07': n=['B3','B4'][int(t*5)%2]
         else:
             n=VIS[MOUTHF[f] if f<len(MOUTHF) else 'closed']
+            if (t%3.3)<0.13: n='A1' if n=='A2' else 'A4'
             bob-=e*5
     sp,cx=spr(n)
     if sc!=1: sp=sp.resize((round(sp.width*sc),round(sp.height*sc)),Image.BILINEAR); cx*=sc
