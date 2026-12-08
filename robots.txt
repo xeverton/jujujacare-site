@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /email/
 
 Sitemap: https://jujujacare.com.br/sitemap.xml
-Disallow: /email/
