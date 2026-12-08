@@ -92,6 +92,7 @@ def head(title, desc, url, img, extra_ld):
 
 FOOT = '''<footer>© 2026 Juju Jacaré · Músicas infantis animadas · <a href="/privacidade.html">Política de Privacidade</a></footer>
 <script>document.querySelectorAll('.vid[data-id]').forEach(function(v){v.addEventListener('click',function(){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.id+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Clipe"></iframe>';});});</script>
+<script src="/newsletter.js" defer></script>
 </body></html>'''
 
 for m in DADOS:
