@@ -152,15 +152,13 @@ out = argv[0] if argv else '/tmp/anim'
 os.makedirs(out, exist_ok=True)
 if len(argv) > 5 and argv[5] == 'gpu':
     pr = C.preferences.addons['cycles'].preferences
-    for dev in ('OPTIX', 'CUDA'):
-        try:
-            pr.compute_device_type = dev; pr.get_devices()
-            if any(d.type == dev for d in pr.devices): break
-        except Exception:
-            pass
-    for d in pr.devices: d.use = True
-    sc.cycles.device = 'GPU'; sc.cycles.denoiser = 'OPTIX' if pr.compute_device_type == 'OPTIX' else 'OPENIMAGEDENOISE'
-    sc.cycles.denoising_use_gpu = True
+    pr.compute_device_type = 'CUDA'; pr.get_devices()
+    for d in pr.devices: d.use = (d.type == 'CUDA')
+    sc.cycles.device = 'GPU'; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
+    try:
+        sc.cycles.denoising_use_gpu = True
+    except Exception:
+        pass
     print('GPU:', pr.compute_device_type, [d.name for d in pr.devices if d.use], flush=True)
 sc.render.use_persistent_data = True
 f0, f1 = int(argv[1]), int(argv[2])
