@@ -8,6 +8,10 @@ src = open(os.path.join(HERE, 'juju3d.py')).read().split("if __name__")[0]
 exec(src)
 import bpy
 from mathutils import Vector, Euler
+try:
+    sys.stdout.reconfigure(line_buffering=True)
+except Exception:
+    pass
 
 FPS = 24
 T = lambda s: int(round(s * FPS)) + 1      # segundos -> frame
@@ -36,6 +40,11 @@ reset()
 root = build_juju()
 scene_set(int(argv[3]) if len(argv) > 3 else 32, int(argv[4]) if len(argv) > 4 else 50)
 C.view_layer.update()
+# aplica os modificadores uma vez só (o corpo não muda de forma; evita recalcular a cada quadro)
+dg = C.evaluated_depsgraph_get()
+for o in list(D.objects):
+    if o.type == 'MESH' and len(o.modifiers):
+        me = D.meshes.new_from_object(o.evaluated_get(dg)); o.modifiers.clear(); o.data = me
 ob = {o.name: o for o in D.objects}
 sc = C.scene; sc.render.fps = FPS; sc.frame_start = 1; sc.frame_end = T(25)
 
@@ -150,11 +159,13 @@ if len(argv) > 5 and argv[5] == 'gpu':
         except Exception:
             pass
     for d in pr.devices: d.use = True
-    sc.cycles.device = 'GPU'; print('GPU:', pr.compute_device_type, [d.name for d in pr.devices if d.use])
+    sc.cycles.device = 'GPU'; sc.cycles.denoiser = 'OPTIX' if pr.compute_device_type == 'OPTIX' else 'OPENIMAGEDENOISE'
+    sc.cycles.denoising_use_gpu = True
+    print('GPU:', pr.compute_device_type, [d.name for d in pr.devices if d.use], flush=True)
 sc.render.use_persistent_data = True
 f0, f1 = int(argv[1]), int(argv[2])
 fl = [int(x) for x in os.environ['FRAMES'].split(',')] if os.environ.get('FRAMES') else range(f0, f1 + 1)
 for f in fl:
     sc.frame_set(f); sc.render.filepath = os.path.join(out, '%04d.png' % f)
     if not os.path.exists(sc.render.filepath):
-        bpy.ops.render.render(write_still=True)
+        bpy.ops.render.render(write_still=True); print('Saved', f, flush=True)
