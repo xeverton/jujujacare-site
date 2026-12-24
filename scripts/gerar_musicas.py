@@ -7,6 +7,15 @@ SITE = 'https://jujujacare.com.br'
 DADOS = json.load(open(os.path.join(ROOT, 'scripts', 'musicas.json'), encoding='utf-8'))
 HOJE = datetime.date.today().isoformat()
 
+# trava: códigos do YouTube com letra trocada (Z/z, I/l) são corrigidos pela lista real do canal
+_reais = {v['id'] for v in json.load(open(os.path.join(ROOT, 'videos.json'), encoding='utf-8'))}
+_chave = lambda i: i.lower().replace('l', 'i').replace('1', 'i').replace('0', 'o')
+_mapa = {_chave(i): i for i in _reais}
+for _m in DADOS:
+    if _m['id'] not in _reais:
+        print('ATENÇÃO: vídeo fora do canal:', _m['slug'], _m['id'], '->', _mapa.get(_chave(_m['id']), 'não achei'))
+        _m['id'] = _mapa.get(_chave(_m['id']), _m['id'])
+
 
 def iso_dur(s):
     m, s = divmod(int(s), 60)
@@ -73,7 +82,7 @@ def head(title, desc, url, img, extra_ld):
 <meta property="og:url" content="{url}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://i.ytimg.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/tema.css?v=1"><script>(function(d,a){{try{{a=localStorage.getItem("jj_anima")}}catch(e){{}}if(!a&&matchMedia("(prefers-reduced-motion:reduce)").matches)d.classList.add("calmo")}})(document.documentElement)</script><link rel="stylesheet" href="/rola.css?v=1">
+<link rel="stylesheet" href="/tema.css?v=2"><script>(function(d,a){{try{{a=localStorage.getItem("jj_anima")}}catch(e){{}}if(!a&&matchMedia("(prefers-reduced-motion:reduce)").matches)d.classList.add("calmo")}})(document.documentElement)</script><link rel="stylesheet" href="/rola.css?v=1">
 <script type="application/ld+json">{ld}</script></head><body>
 <nav class="topo pg"><div class="wrap"><a class="lg" href="/"><img src="/img/logo-juju.webp?v=3" width="640" height="241" alt="Juju Jacaré – página inicial"></a><ul><li><a href="/#clipes">Clipes</a></li><li><a href="/musicas/">Letras</a></li><li><a href="/colorir/">Colorir</a></li><li><a href="/sobre/">Sobre</a></li></ul><div class="navr"><a class="btn vio" href="/jogos/">Jogos</a></div></div></nav>'''
 

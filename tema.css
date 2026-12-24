@@ -15,7 +15,7 @@ h1,h2,h3{color:var(--tit);line-height:1.12;text-wrap:balance}h1{font-size:clamp(
 @media(max-width:760px){.topo.pg .wrap{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:4px}.topo.pg ul{order:3;width:100%;justify-content:space-between;gap:8px;font-size:16px}.topo:not(.pg) ul{display:none}.topo .lg img{height:38px}.topo .btn{font-size:14px;padding:6px 12px}}
 /* cabeçalho de cena: céu, bicho e onda */
 .cab{position:relative;background:linear-gradient(#7fcdfb,#d9f3ff);padding:34px 0 54px;overflow:hidden}.cab>.wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}.cab p{margin:0;font-size:clamp(18px,2.4vw,22px);max-width:34em}
-.cab .bicho{width:clamp(110px,20vw,230px);flex:none;margin-bottom:-40px;position:relative;z-index:1}.cab .onda{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:34px;display:block}.cab .onda path{fill:var(--bg)}
+.cab .bicho{width:clamp(110px,20vw,230px);height:clamp(130px,21vw,240px);object-fit:contain;object-position:50% 100%;flex:none;margin-bottom:-40px;position:relative;z-index:1}.cab .onda{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:34px;display:block}.cab .onda path{fill:var(--bg)}
 main.pg{width:100%;max-width:940px;margin:0 auto;padding:22px 18px 50px}main.pg.lg{max-width:1140px}
 .cx{background:#fff;border:4px solid var(--ln);border-radius:28px;padding:18px 24px;margin:24px 0}.cx h2:first-child,.cx h3:first-child{margin-top:0}.cx>p:last-child{margin-bottom:4px}
 .letra{background:#fff;border:4px solid #dba30f;border-radius:28px;padding:10px 26px;font-size:20px}.letra b{color:#b3541a}.faq{border-color:#2f9a37}.faq h3{color:#23803a}.faq p{margin:0 0 12px}
