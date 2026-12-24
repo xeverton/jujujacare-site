@@ -25,7 +25,7 @@ function andar(n, x, y, k, fase, flip) { sombra(x, y, 105 * k); sp(n, x, y, BI[n
       if (!g.fase) barra(g.d / g.D);
       g.it.forEach(function (i) {
         if (i.ok) return; var x = i.x - g.d, y = g.y0 + (g.y1 - g.y0) * i.u; if (abs(x - g.bx) < 185 * g.k / .5 * .9 && abs(y - g.y) < 50) {
-          i.ok = 1; if (i.n === 'tronco') { g.bat = 1; som.bate(); som.splash(); solta(x, y, 16, ['#fff', '#bfe9ff', '#7ccdf2'], { r: 14 }); if (!FALANDO) falar('tronco'); } else { som.pega(); estrela(); solta(x, y - 20, 9, i.n === 'estrela' ? ['#ffd23f', '#fff'] : CF, { v: 300 }); }
+          i.ok = 1; if (i.n === 'tronco') { g.bat = 1; som.bate(); som.splash(); solta(x, y, 16, ['#fff', '#bfe9ff', '#7ccdf2'], { r: 14 }); if (!FALANDO) falar('cuidado'); } else { som.pega(); estrela(); solta(x, y - 20, 9, i.n === 'estrela' ? ['#ffd23f', '#fff'] : CF, { v: 300 }); }
         }
       });
       if (!g.fase && g.d >= g.D) { g.fase = 1; g.tr = T; falar('veio_' + g.am); }

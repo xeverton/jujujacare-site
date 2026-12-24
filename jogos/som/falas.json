@@ -191,10 +191,6 @@
 "Vamos passear de barquinho! Arraste o dedo para cima e para baixo e pegue as estrelas!",
 4.99
 ],
-"tronco": [
-"Opa! Cuidado com o tronco!",
-1.53
-],
 "barco_fim": [
 "Que passeio gostoso!",
 1.22
@@ -204,8 +200,8 @@
 3.99
 ],
 "ping_fim": [
-"Chegou! Que escorregão gostoso!",
-2.0
+"Que escorregão gostoso!",
+1.38
 ],
 "i_esconde": [
 "Os bichinhos se esconderam na moita! Toque no bichinho que eu pedir!",
@@ -236,8 +232,8 @@
 3.2
 ],
 "delicia": [
-"Hum, que delícia!",
-1.0
+"Que delícia!",
+0.7
 ],
 "outra": [
 "Essa não! Olhe o pedido do macaco!",
@@ -570,5 +566,9 @@
 "um": [
 "Um!",
 0.37
+],
+"cuidado": [
+"Cuidado com o tronco!",
+1.21
 ]
 }
