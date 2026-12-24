@@ -7,8 +7,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#5cc93b",
-  "theme_color": "#5cc93b",
+  "background_color": "#8fd6ff",
+  "theme_color": "#8fd6ff",
   "lang": "pt-BR",
   "categories": ["kids", "education", "music", "games"],
   "icons": [
@@ -19,7 +19,7 @@
   ],
   "shortcuts": [
     {"name": "Jogos do Juju", "short_name": "Jogos", "url": "/jogos/", "icons": [{"src": "/icon-192.png", "sizes": "192x192"}]},
-    {"name": "Que cor é?", "url": "/jogos/#cores", "icons": [{"src": "/icon-192.png", "sizes": "192x192"}]},
-    {"name": "Pinte o Juju", "url": "/jogos/#pintar", "icons": [{"src": "/icon-192.png", "sizes": "192x192"}]}
+    {"name": "Passeio de Barquinho", "url": "/jogos/#barco", "icons": [{"src": "/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Pintar com o Juju", "url": "/jogos/#pintar", "icons": [{"src": "/icon-192.png", "sizes": "192x192"}]}
   ]
 }

@@ -44,33 +44,14 @@ def limpa_letra(t):
     return h
 
 
-CSS = '''/* Vidro (Liquid Glass) só nas barras e botões */
-footer{background:linear-gradient(180deg,rgba(78,52,110,.92),rgba(51,32,74,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-.btn{position:relative;isolation:isolate;overflow:hidden;-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%)}
-.btn::before{content:"";position:absolute;z-index:-1;left:10%;right:10%;top:3px;height:45%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,0));pointer-events:none}
-.btn::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;box-shadow:inset 0 -6px 12px rgba(0,0,0,.12),inset 0 2px 0 rgba(255,255,255,.45);pointer-events:none}
+ONDA = '<svg class="onda" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q150 0 300 30T600 30T900 30T1200 30V60H0z"/></svg>'
+BICHOS = ['pinguim-pe', 'macaco', 'girafa', 'tartaruga', 'elefante', 'lia', 'theo', 'mel', 'davi', 'juju-oi-1']
 
-:root{--ol:#33204a;--g:#5cc93b;--y:#ffe14d;--bg:#fffbea;--fg:#33204a;--card:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1229;--fg:#f4ecff;--card:#2b1840}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 'Baloo 2',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:#2f9a37;font-weight:700}header{background:linear-gradient(160deg,#9be15d,#5cc93b);border-bottom:5px solid var(--ol)}
-header .w{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header img{height:48px}header nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-header nav a{background:#fff;color:#33204a;border:3px solid #33204a;border-radius:999px;padding:2px 14px;text-decoration:none;font-size:16px}
-main{max-width:900px;margin:0 auto;padding:18px 16px 50px}h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:8px 0 6px}
-.sub{opacity:.85;margin:0 0 16px}.vid{position:relative;aspect-ratio:16/9;border:5px solid #33204a;border-radius:20px;overflow:hidden;background:#000;cursor:pointer}
-.vid img{width:100%;height:100%;object-fit:cover;display:block}.vid iframe{width:100%;height:100%;border:0;display:block}
-.vid .pl{position:absolute;inset:0;margin:auto;width:84px;height:60px;background:#ff2b3d;border-radius:18px;border:4px solid #fff}
-.vid .pl:after{content:"";position:absolute;left:32px;top:14px;border-left:24px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent}
-.letra{background:var(--card);border:4px solid #33204a;border-radius:22px;padding:8px 20px;margin-top:20px;font-size:19px}
-.letra b{color:#ff8c1a}.faq h3{margin:14px 0 0;font-size:20px;color:#2f9a37}.ficha{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:var(--card);border:4px solid #33204a;border-radius:22px;padding:14px 20px}.ficha dt{font-weight:800}.ficha dd{margin:0}.fontes{font-size:16px}.faq p{margin:2px 0 10px}.cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-.cta a{background:#ffe14d;color:#33204a;border:4px solid #33204a;border-radius:999px;padding:6px 18px;text-decoration:none;box-shadow:0 4px 0 #33204a}
-.cta a.r{background:#ff2b3d;color:#fff}.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;padding:0;list-style:none}
-.lista a{display:block;background:var(--card);border:4px solid #33204a;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--fg)}
-.lista img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.lista span{display:block;padding:8px 12px;font-size:17px;line-height:1.25}
-footer{text-align:center;font-size:14px;opacity:.8;padding:20px}
-'''
-LOGO = '/jogos/img/logo.webp'
+
+def cab(titulo, texto, bicho):
+    return f'<header class="cab"><div class="wrap"><div><h1>{html.escape(titulo)}</h1><p>{html.escape(texto)}</p></div><img class="bicho boia" src="/v2/{bicho}.webp" alt=""></div>{ONDA}</header>'
+
+
 SAME = ['https://www.youtube.com/@Jujujacare', 'https://www.instagram.com/canaljujujacare/', 'https://www.tiktok.com/@canaljujujacare',
         'https://open.spotify.com/artist/6iXs2ZpaonFvPbIYgu13bF', 'https://music.apple.com/br/artist/juju-jacar%C3%A9/6823607772',
         'https://www.deezer.com/br/artist/422902472', 'https://music.youtube.com/channel/UCRRKTRxeTWUQI7A02zsxXKQ']
@@ -87,18 +68,17 @@ def head(title, desc, url, img, extra_ld):
     return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{url}"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="{url}"><meta name="theme-color" content="#8fd6ff"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="video.other"><meta property="og:site_name" content="Juju Jacaré"><meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="{url}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://i.ytimg.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
-<style>{CSS}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://i.ytimg.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tema.css?v=1">
 <script type="application/ld+json">{ld}</script></head><body>
-<header><div class="w"><a href="/"><img src="{LOGO}" alt="Juju Jacaré" width="130" height="48"></a>
-<nav><a href="/colorir/">🖍️ Colorir</a><a href="/musicas/">🎵 Letras</a><a href="/jogos/">🎮 Jogos</a><a href="/#clipes">🎬 Clipes</a></nav></div></header>'''
+<nav class="topo pg"><div class="wrap"><a class="lg" href="/"><img src="/img/logo-juju.webp?v=3" width="640" height="241" alt="Juju Jacaré – página inicial"></a><ul><li><a href="/#clipes">Clipes</a></li><li><a href="/musicas/">Letras</a></li><li><a href="/colorir/">Colorir</a></li><li><a href="/sobre/">Sobre</a></li></ul><div class="navr"><a class="btn vio" href="/jogos/">Jogos</a></div></div></nav>'''
 
 
-FOOT = '''<footer>© 2026 Juju Jacaré · Músicas infantis animadas · <a href="/sobre/">Sobre o Juju Jacaré</a> · <a href="/privacidade.html">Política de Privacidade</a></footer>
+FOOT = '''<footer class="pe"><p>© 2026 Juju Jacaré · Músicas infantis animadas · <a href="/sobre/">Sobre o Juju Jacaré</a> · <a href="/privacidade.html">Política de Privacidade</a></p></footer>
 <script>document.querySelectorAll('.vid[data-id]').forEach(function(v){v.addEventListener('click',function(){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.id+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Clipe"></iframe>';});});</script>
 <script src="/newsletter.js" defer></script>
 </body></html>'''
@@ -143,9 +123,9 @@ for m in DADOS:
     outras = ''.join(f'<li><a href="/musicas/{o["slug"]}/"><img loading="lazy" width="320" height="180" src="https://i.ytimg.com/vi/{o["id"]}/mqdefault.jpg" alt="{html.escape(o["nome"])}"><span>{html.escape(o["nome"])}</span></a></li>'
                      for o in DADOS if o is not m)
     pg = head(titulo, desc, url, thumb, ld) + f'''
-<main><article><h1>{html.escape(m['nome'])} 🐊</h1><p class="sub">{html.escape(desc)}</p>
+{cab(m['nome'], desc, BICHOS[DADOS.index(m) % len(BICHOS)])}<main class="pg"><article>
 <div class="vid" data-id="{m['id']}" role="button" aria-label="Assistir ao clipe {html.escape(m['nome'])}"><img fetchpriority="high" width="480" height="360" src="https://i.ytimg.com/vi/{m['id']}/hqdefault.jpg" alt="Clipe {html.escape(m['nome'])} do Juju Jacaré"><span class="pl"></span></div>
-<div class="cta"><a class="r" href="https://www.youtube.com/watch?v={m['id']}" target="_blank" rel="noopener">▶ Ver no YouTube</a><a href="/jogos/">🎮 Jogos grátis do Juju</a><a href="/musicas/">🎵 Todas as letras</a></div>
+<div class="cta"><a class="btn red" href="https://www.youtube.com/watch?v={m['id']}" target="_blank" rel="noopener">Ver no YouTube</a><a class="btn yel" href="/jogos/">Jogos grátis</a><a class="btn blu" href="/colorir/">Desenhos para colorir</a></div>
 <h2>Letra de “{html.escape(m['nome'])}”</h2><div class="letra">{m['letra_html']}</div>
 {ficha}
 {faq_html}
@@ -163,7 +143,7 @@ lista = ''.join(f'<li><a href="/musicas/{m["slug"]}/"><img loading="lazy" width=
 pg = head('Letras de Músicas Infantis com Clipes | Juju Jacaré',
           'Letras de músicas infantis com clipes: Natal Errado, Som Errado, Casa Errada, Filhote Errado, Número Errado, hora do banho, escovar os dentes e mais.',
           SITE + '/musicas/', SITE + '/og-juju.jpg', ld) + f'''
-<main><h1>Letras das músicas do Juju Jacaré 🎵</h1><p class="sub">Escolha uma música para ver a letra e cantar junto com o clipe!</p>
+{cab('Letras das músicas do Juju', 'Escolha uma música para ver a letra e cantar junto com o clipe.', 'juju-oi-1')}<main class="pg lg">
 <ul class="lista">{lista}</ul></main>''' + FOOT
 open(os.path.join(ROOT, 'musicas', 'index.html'), 'w', encoding='utf-8').write(pg)
 
@@ -193,8 +173,7 @@ rec = ''.join(f'<li><a href="/musicas/{m["slug"]}/">{html.escape(m["nome"])}</a>
 pg = head('Sobre o Juju Jacaré – Quem é, Quem Criou e Onde Ouvir | Juju Jacaré',
           'Quem é o Juju Jacaré, quem criou, para que idade são as músicas e onde ouvir: fatos, números do canal e perguntas frequentes sobre o personagem infantil.',
           SITE + '/sobre/', SITE + '/og-juju.jpg', ld) + f"""
-<main><article><h1>Sobre o Juju Jacaré 🐊</h1>
-<p class="sub">O Juju Jacaré é um canal infantil brasileiro de músicas animadas: um jacaré verde que canta, dança e ensina bons hábitos, cores, números e sons dos animais para crianças pequenas.</p>
+{cab('Sobre o Juju Jacaré', 'O Juju Jacaré é um canal infantil brasileiro de músicas animadas: um jacaré verde que canta, dança e ensina bons hábitos, cores, números e sons dos animais para crianças pequenas.', 'juju-oi-1')}<main class="pg"><article>
 <h2>Fatos sobre o Juju Jacaré</h2><dl class="ficha">{''.join(f'<dt>{k}</dt><dd>{html.escape(v)}</dd>' for k, v in fatos)}</dl>
 <h2>Perguntas frequentes</h2><div class="letra faq">{''.join(f'<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>' for q, a in SOBRE_FAQ)}</div>
 <h2>Músicas mais recentes</h2><ul>{rec}</ul>

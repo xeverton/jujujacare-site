@@ -2,196 +2,319 @@
  {
   "slug": "juju-oi",
   "titulo": "Juju dando oi",
-  "cat": "Personagens"
+  "cat": "Personagens",
+  "pinta": true
  },
  {
   "slug": "juju-danca",
   "titulo": "Juju dançando",
-  "cat": "Personagens"
+  "cat": "Personagens",
+  "pinta": true
  },
  {
-  "slug": "juju-e-pato",
-  "titulo": "Juju e o Pato",
-  "cat": "Personagens"
+  "slug": "macaco",
+  "titulo": "Macaquinho",
+  "cat": "Personagens",
+  "pinta": true
  },
  {
-  "slug": "juju-e-joaninha",
-  "titulo": "Juju e a Joaninha",
-  "cat": "Personagens"
+  "slug": "elefante",
+  "titulo": "Elefante",
+  "cat": "Personagens",
+  "pinta": true
  },
  {
-  "slug": "pato",
-  "titulo": "Pato",
-  "cat": "Personagens"
+  "slug": "girafa",
+  "titulo": "Girafa",
+  "cat": "Personagens",
+  "pinta": true
  },
  {
-  "slug": "formiga",
-  "titulo": "Formiguinha",
-  "cat": "Personagens"
+  "slug": "tartaruga",
+  "titulo": "Tartaruga",
+  "cat": "Personagens",
+  "pinta": true
  },
  {
-  "slug": "joaninha",
-  "titulo": "Joaninha",
-  "cat": "Personagens"
+  "slug": "pinguim",
+  "titulo": "Pinguim",
+  "cat": "Personagens",
+  "pinta": true
+ },
+ {
+  "slug": "caranguejo",
+  "titulo": "Caranguejo",
+  "cat": "Personagens",
+  "pinta": true
  },
  {
   "slug": "coelho",
   "titulo": "Coelhinho",
-  "cat": "Personagens"
- },
- {
-  "slug": "ursinha",
-  "titulo": "Ursinha",
-  "cat": "Personagens"
- },
- {
-  "slug": "borboleta",
-  "titulo": "Borboleta",
-  "cat": "Personagens"
- },
- {
-  "slug": "leao",
-  "titulo": "Leãozinho",
-  "cat": "Personagens"
+  "cat": "Personagens",
+  "pinta": true
  },
  {
   "slug": "urso",
   "titulo": "Ursinho",
-  "cat": "Personagens"
+  "cat": "Personagens",
+  "pinta": true
  },
  {
-  "slug": "peixes",
-  "titulo": "Peixinhos",
-  "cat": "Personagens"
+  "slug": "ursinha",
+  "titulo": "Ursinha",
+  "cat": "Personagens",
+  "pinta": true
+ },
+ {
+  "slug": "leao",
+  "titulo": "Leãozinho",
+  "cat": "Personagens",
+  "pinta": true
+ },
+ {
+  "slug": "formiga",
+  "titulo": "Formiguinha",
+  "cat": "Personagens",
+  "pinta": true
+ },
+ {
+  "slug": "joaninha",
+  "titulo": "Joaninha",
+  "cat": "Personagens",
+  "pinta": true
+ },
+ {
+  "slug": "borboleta",
+  "titulo": "Borboleta",
+  "cat": "Personagens",
+  "pinta": true
+ },
+ {
+  "slug": "pato",
+  "titulo": "Patinho",
+  "cat": "Personagens",
+  "pinta": true
+ },
+ {
+  "slug": "turminha",
+  "titulo": "Turminha do Juju",
+  "cat": "Personagens",
+  "pinta": true
+ },
+ {
+  "slug": "barquinho-do-juju",
+  "titulo": "O Barquinho do Juju",
+  "cat": "Historinhas",
+  "pinta": true
+ },
+ {
+  "slug": "elefante-chuveiro",
+  "titulo": "Chuveiro do Elefante",
+  "cat": "Historinhas",
+  "pinta": true
+ },
+ {
+  "slug": "macaco-no-galho",
+  "titulo": "Macaco no Galho",
+  "cat": "Historinhas",
+  "pinta": true
+ },
+ {
+  "slug": "girafa-comendo",
+  "titulo": "Girafa e as Folhinhas",
+  "cat": "Historinhas",
+  "pinta": true
+ },
+ {
+  "slug": "pegadas-na-areia",
+  "titulo": "Pegadas na Areia",
+  "cat": "Historinhas",
+  "pinta": true
+ },
+ {
+  "slug": "castelo-de-areia",
+  "titulo": "Castelo de Areia",
+  "cat": "Historinhas",
+  "pinta": true
+ },
+ {
+  "slug": "pinguim-escorrega",
+  "titulo": "Pinguim Escorregando",
+  "cat": "Historinhas",
+  "pinta": true
+ },
+ {
+  "slug": "tartaruga-e-caranguejo",
+  "titulo": "Tartaruga e Caranguejo",
+  "cat": "Historinhas",
+  "pinta": true
  },
  {
   "slug": "hora-do-banho",
   "titulo": "Hora do Banho",
-  "cat": "Bons hábitos"
+  "cat": "Bons hábitos",
+  "pinta": true
  },
  {
   "slug": "escovar-os-dentes",
   "titulo": "Escovar os Dentes",
-  "cat": "Bons hábitos"
+  "cat": "Bons hábitos",
+  "pinta": true
  },
  {
   "slug": "papou-tudo",
   "titulo": "Papou Tudo",
-  "cat": "Bons hábitos"
+  "cat": "Bons hábitos",
+  "pinta": true
  },
  {
   "slug": "joga-no-lixo",
   "titulo": "Joga no Lixo",
-  "cat": "Bons hábitos"
+  "cat": "Bons hábitos",
+  "pinta": true
+ },
+ {
+  "slug": "hora-de-dormir",
+  "titulo": "Hora de Dormir",
+  "cat": "Bons hábitos",
+  "pinta": true
  },
  {
   "slug": "festa",
   "titulo": "Festa do Juju",
-  "cat": "Diversão"
+  "cat": "Diversão",
+  "pinta": true
  },
  {
   "slug": "brinquedos",
   "titulo": "Brinquedos",
-  "cat": "Diversão"
+  "cat": "Diversão",
+  "pinta": true
  },
  {
   "slug": "funk-do-juju",
-  "titulo": "Funk do Juju",
-  "cat": "Diversão"
+  "titulo": "Juju DJ",
+  "cat": "Diversão",
+  "pinta": true
  },
  {
   "slug": "musica",
-  "titulo": "Música do Juju",
-  "cat": "Diversão"
+  "titulo": "Banda do Juju",
+  "cat": "Diversão",
+  "pinta": true
  },
  {
   "slug": "pula-pula",
   "titulo": "Pula-pula",
-  "cat": "Diversão"
+  "cat": "Diversão",
+  "pinta": true
  },
  {
   "slug": "livro",
   "titulo": "Hora da Historinha",
-  "cat": "Diversão"
+  "cat": "Diversão",
+  "pinta": true
  },
  {
   "slug": "frutas",
   "titulo": "Frutas",
-  "cat": "Natureza"
+  "cat": "Natureza",
+  "pinta": true
  },
  {
   "slug": "sol-e-nuvens",
   "titulo": "Sol e Nuvens",
-  "cat": "Natureza"
+  "cat": "Natureza",
+  "pinta": true
  },
  {
   "slug": "flores",
   "titulo": "Jardim de Flores",
-  "cat": "Natureza"
+  "cat": "Natureza",
+  "pinta": true
+ },
+ {
+  "slug": "peixes",
+  "titulo": "Fundo do Mar",
+  "cat": "Natureza",
+  "pinta": true
  },
  {
   "slug": "numero-1",
   "titulo": "1 – Um",
-  "cat": "Aprender"
+  "cat": "Aprender",
+  "pinta": true
  },
  {
   "slug": "numero-2",
   "titulo": "2 – Dois",
-  "cat": "Aprender"
+  "cat": "Aprender",
+  "pinta": true
  },
  {
   "slug": "numero-3",
   "titulo": "3 – Três",
-  "cat": "Aprender"
+  "cat": "Aprender",
+  "pinta": true
  },
  {
   "slug": "numero-4",
   "titulo": "4 – Quatro",
-  "cat": "Aprender"
+  "cat": "Aprender",
+  "pinta": true
  },
  {
   "slug": "numero-5",
   "titulo": "5 – Cinco",
-  "cat": "Aprender"
+  "cat": "Aprender",
+  "pinta": true
  },
  {
   "slug": "numero-6",
   "titulo": "6 – Seis",
-  "cat": "Aprender"
+  "cat": "Aprender",
+  "pinta": true
  },
  {
   "slug": "numero-7",
   "titulo": "7 – Sete",
-  "cat": "Aprender"
+  "cat": "Aprender",
+  "pinta": true
  },
  {
   "slug": "numero-8",
   "titulo": "8 – Oito",
-  "cat": "Aprender"
+  "cat": "Aprender",
+  "pinta": true
  },
  {
   "slug": "numero-9",
   "titulo": "9 – Nove",
-  "cat": "Aprender"
+  "cat": "Aprender",
+  "pinta": true
  },
  {
   "slug": "numero-10",
   "titulo": "10 – Dez",
-  "cat": "Aprender"
+  "cat": "Aprender",
+  "pinta": true
  },
  {
   "slug": "formas",
   "titulo": "Formas",
-  "cat": "Aprender"
+  "cat": "Aprender",
+  "pinta": true
  },
  {
   "slug": "cores",
   "titulo": "Pinte as Cores",
-  "cat": "Aprender"
+  "cat": "Aprender",
+  "pinta": false
  },
  {
   "slug": "caminho",
   "titulo": "Caminho do Juju",
-  "cat": "Aprender"
+  "cat": "Aprender",
+  "pinta": false
  }
 ]
