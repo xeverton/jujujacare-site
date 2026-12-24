@@ -25,7 +25,8 @@
 
 <link rel="icon" href="/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet"></noscript>
-<script>document.documentElement.classList.add("js")</script><link rel="preload" as="image" href="/v2/juju-barco-1.webp" fetchpriority="high">
+<script>(function(d,a){try{a=localStorage.getItem("jj_anima")}catch(e){}d.classList.add("js");if(!a&&matchMedia("(prefers-reduced-motion:reduce)").matches)d.classList.add("calmo")})(document.documentElement)</script><link rel="preload" as="image" href="/v2/juju-barco-1.webp" fetchpriority="high">
+<link rel="stylesheet" href="/rola.css?v=1">
 <style>
 :root{--tx:#24405a;--ol:#24405a;--g:#5cc93b;--gd:#23803a;--y:#ffd23f;--r:#ff3d52;--bg:#fffbea;--areia:#ffe3a8;--ceu:#8fd6ff;--rio:#4dbbe8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -155,7 +156,7 @@ footer a{color:#fff;font-weight:700}
 .fw{position:relative;overflow:hidden;height:clamp(125px,14vw,180px);background:var(--bg);margin-bottom:-1px}
 .fw .bf{position:absolute;left:0;bottom:15px;width:clamp(240px,34vw,430px);will-change:transform}.fw:after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='60' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpolygon fill='%234dbbe8' points='0,60 0,23.0 20,17.5 40,13.5 60,12.0 80,13.5 100,17.5 120,23.0 140,28.5 160,32.5 180,34.0 200,32.5 220,28.5 240,23.0 260,17.5 280,13.5 300,12.0 320,13.5 340,17.5 360,23.0 380,28.5 400,32.5 420,34.0 440,32.5 460,28.5 480,23.0 500,17.5 520,13.5 540,12.0 560,13.5 580,17.5 600,23.0 620,28.5 640,32.5 660,34.0 680,32.5 700,28.5 720,23.0 740,17.5 760,13.5 780,12.0 800,13.5 820,17.5 840,23.0 860,28.5 880,32.5 900,34.0 920,32.5 940,28.5 960,23.0 980,17.5 1000,13.5 1020,12.0 1040,13.5 1060,17.5 1080,23.0 1100,28.5 1120,32.5 1140,34.0 1160,32.5 1180,28.5 1200,23.0 1200,60'/%3E%3C/svg%3E") repeat-x 0 100%/600px 34px}
 footer .lgf{height:64px;width:auto;margin-bottom:12px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.passeio{height:auto}.palco{position:relative}.role,.siri,.pingu{display:none}.role i{animation:none}.js .rv{opacity:1;transform:none;transition:none}.trilha img{opacity:.9;transform:rotate(var(--r));transition:none}}
+html.calmo{scroll-behavior:auto}.calmo .passeio{height:auto}.calmo .palco{position:relative}.calmo .role,.calmo .siri,.calmo .pingu{display:none}.calmo .rv{opacity:1!important;transform:none!important;transition:none}.calmo .trilha img{opacity:.9;transform:rotate(var(--r));transition:none}
 #tv{position:fixed;inset:0;z-index:100;background:#2b1840;display:none;flex-direction:column;padding:14px;gap:12px}
 #tv.on{display:flex}
 #tv .top{display:flex;align-items:center;gap:12px;color:#fff}
@@ -331,6 +332,7 @@ addEventListener('appinstalled',function(){document.getElementById('inst').hidde
 document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
 document.addEventListener('contextmenu',function(e){if(!e.target.closest('input,textarea'))e.preventDefault();});
 document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e.target.tagName==='A')e.preventDefault();});})();</script>
-<script src="/passeio.js?v=1" defer></script>
+<script src="/passeio.js?v=2" defer></script>
+<script src="/rola.js?v=1" defer></script>
 <script src="/newsletter.js" defer></script>
 </body></html>

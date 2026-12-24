@@ -73,14 +73,14 @@ def head(title, desc, url, img, extra_ld):
 <meta property="og:url" content="{url}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://i.ytimg.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/tema.css?v=1">
+<link rel="stylesheet" href="/tema.css?v=1"><script>(function(d,a){{try{{a=localStorage.getItem("jj_anima")}}catch(e){{}}if(!a&&matchMedia("(prefers-reduced-motion:reduce)").matches)d.classList.add("calmo")}})(document.documentElement)</script><link rel="stylesheet" href="/rola.css?v=1">
 <script type="application/ld+json">{ld}</script></head><body>
 <nav class="topo pg"><div class="wrap"><a class="lg" href="/"><img src="/img/logo-juju.webp?v=3" width="640" height="241" alt="Juju Jacaré – página inicial"></a><ul><li><a href="/#clipes">Clipes</a></li><li><a href="/musicas/">Letras</a></li><li><a href="/colorir/">Colorir</a></li><li><a href="/sobre/">Sobre</a></li></ul><div class="navr"><a class="btn vio" href="/jogos/">Jogos</a></div></div></nav>'''
 
 
 FOOT = '''<footer class="pe"><p>© 2026 Juju Jacaré · Músicas infantis animadas · <a href="/sobre/">Sobre o Juju Jacaré</a> · <a href="/privacidade.html">Política de Privacidade</a></p></footer>
 <script>document.querySelectorAll('.vid[data-id]').forEach(function(v){v.addEventListener('click',function(){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.id+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Clipe"></iframe>';});});</script>
-<script src="/newsletter.js" defer></script>
+<script src="/rola.js?v=1" defer></script><script src="/newsletter.js" defer></script>
 </body></html>'''
 
 for m in DADOS:
