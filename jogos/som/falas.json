@@ -570,5 +570,17 @@
 "cuidado": [
 "Cuidado com o tronco!",
 1.21
+],
+"i_corre": [
+"Corre, Juju! Toque para pular, e deslize o dedo para baixo para escorregar!",
+3.88
+],
+"ops": [
+"Opa! Quase!",
+1.06
+],
+"recorde": [
+"Uau! Novo recorde! Você é muito rápido!",
+2.9
 ]
 }

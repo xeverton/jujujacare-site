@@ -114,7 +114,7 @@ function quadro(dt) {
   if (J && J.up) J.up(dt); cx.setTransform(DPR * S, 0, 0, DPR * S, 0, 0); if (J) { J.dr(); parts(dt); }
 }
 function abrir(id, nv) {
-  var g = JOGOS[id]; if (!g) return; JID = id; NV = nv || NIV[id] || 1; FIM = false; EST = 0; PA = []; TIMERS = []; $('#est').lastChild.textContent = '0'; barra(0); $('#nv').textContent = 'Fase ' + NV;
+  var g = JOGOS[id]; if (!g) return; JID = id; NV = nv || NIV[id] || 1; FIM = false; EST = 0; PA = []; TIMERS = []; $('#est').lastChild.textContent = '0'; barra(0); $('#nv').textContent = 'Fase ' + NV; var h2 = $('#fim h2'); if (h2.dataset.o) h2.textContent = h2.dataset.o; $('#f-prox').hidden = !!g.livre;
   document.body.className = 'jogando j-' + id; $('#fim').classList.remove('on'); $('#carrega').classList.add('on'); $('#barra').style.visibility = g.livre ? 'hidden' : ''; $('#nv').style.display = g.livre ? 'none' : ''; $('#est').style.display = g.livre ? 'none' : '';
   medir(); var id0 = id; carrega(g.sp.concat(['juju-fala'])).then(function () {
     if (JID !== id0) return; $('#carrega').classList.remove('on'); T = 0; J = g; g.ini(NV); if (g.fala) falar(typeof g.fala === 'function' ? g.fala() : g.fala, g.fala2 && g.fala2()); if (!rodando) { rodando = true; ult = performance.now(); RAF = requestAnimationFrame(passo); }

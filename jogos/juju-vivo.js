@@ -11,6 +11,10 @@ function jujuVivo(id, x, y, s, m, o) {
     b.olhos = 0; b.acena = 0; b.arr.a = 0; b.fel.a = .3; b.tilt.a = 0; b.incl.a = 0; b.b.a = 0; b.dan += ((m === 'danca' ? 1 : 0) - b.dan) * .15; if (b.dan < .02) b.dan = 0;
     if (o.mx !== undefined) { ex = (JVP.x - o.mx) / (770 * o.ms); ey = (JVP.y - o.my) / (770 * o.ms) + .75; } else { ex = (JVP.x - x) / (770 * s); ey = (JVP.y - y) / (770 * s) + .75; }
     if (m === 'anda') { vel = j.vx / s; b.v.a = j.vx < 0 ? -1 : 1; b.pose('baixo'); b.olha(b.v.a * .4, 0); b.b.a = .25 + .2 * sin(T * 5); }
+    else if (m === 'corre') { vel = 430 + j.vx * .42; b.v.a = 1; b.pose('baixo'); b.olha(.45, .1); b.incl.a = .07; b.b.a = .3 + .2 * sin(T * 7); b.fel.a = .35; if (j.vx < 40) vel = 0; }
+    else if (m === 'pulo') { b.v.a = .8; b.pose('cima'); b.olha(.4, .2); b.b.a = .75; b.fel.a = .5; b.arr.a = .25; }
+    else if (m === 'desliza') { b.v.a = .55; b.pose('cima'); b.olha(.3, .3); b.b.a = .6; b.fel.a = .6; }
+    else if (m === 'tombo') { b.v.a = .5; b.pose('ombro'); b.arr.a = 1; b.fel.a = 0; b.b.a = .8; b.tilt.a = .14 * sin(T * 22); b.incl.a = .08 * sin(T * 17); }
     else if (m === 'barco') { b.v.a = .85; b.pose('aceno', PS.longe); b.acena = sin(T * .8) > .3 ? 1 : 0; b.olha(.5, (o.ly || 0)); b.b.a = .25 + .2 * sin(T * 4); b.tilt.a = .03 * sin(T * 2); }
     else if (m === 'festa') { b.v.a = o.v || 0; b.pose('cima'); b.fel.a = .7; b.arr.a = .25; b.b.a = .6 + .25 * sin(T * 9); if (b.pu <= 0 && u % .8 < dt * 1.5) b.pula(520); b.olhos = u % 1.6 > 1 ? 1 : 0; }
     else if (m === 'achou') { b.v.a = 0; b.pose('cima'); b.fel.a = .8; b.b.a = .8; b.olhos = u > .35 ? 1 : 0; b.tilt.a = .06 * sin(T * 12); }
