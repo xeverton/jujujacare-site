@@ -95,10 +95,10 @@ function andar(n, x, y, k, fase, flip) { sombra(x, y, 105 * k); if (n === 'juju'
 
 /* ============ 3. CADÊ O BICHINHO? ============ */
 (function () {
-  var g, TD = ['macaco', 'elefante', 'girafa', 'tartaruga', 'pinguim', 'caranguejo', 'juju'];
+  var g, TU = ['theo', 'murilo', 'chico', 'felipe', 'liz', 'lizp'], TD = ['macaco', 'elefante', 'girafa', 'tartaruga', 'pinguim', 'caranguejo', 'juju'].concat(TU); function fig(n) { return TU.indexOf(n) >= 0 ? 't-' + n : n; }
   JOGOS.esconde = {
-    sp: TD.concat(['moita', 'nuvem', 'arvore']), fala: 'i_esconde', fala2: function () { return 'cade_' + g.al; },
-    ini: function (nv) { g = { n: 0, tot: min(10, 4 + nv), bs: TD.slice(0, 7), t: 0, w: 0 }; g.bs = mix(TD).slice(0, min(7, 3 + nv)); g.m = []; this.muda(); g.al = pick(g.bs); g.dur = max(1.5, 3.4 - nv * .22); },
+    sp: TD.map(fig).concat(['moita', 'nuvem', 'arvore']), fala: 'i_esconde', fala2: function () { return 'cade_' + g.al; },
+    ini: function (nv) { g = { n: 0, tot: min(10, 4 + nv), bs: TD, t: 0, w: 0 }; var q3 = min(8, 3 + nv), k3 = Math.ceil(q3 / 2); g.bs = mix(TU).slice(0, k3).concat(mix(TD.slice(0, 7)).slice(0, q3 - k3)); g.m = []; this.muda(); g.al = pick(g.bs); g.dur = max(1.5, 3.4 - nv * .22); },
     muda: function () {
       if (!g) return; var P = W < 900 ? [[.27, .42], [.73, .46], [.5, .62], [.25, .79], [.75, .82], [.5, .96]] : [[.27, .58], [.6, .56], [.86, .62], [.14, .93], [.44, .94], [.74, .95]];
       g.k = W < 900 ? .52 : .6; g.m = P.map(function (p, i) { return { x: p[0] * W, y: lp(TOPO, H - 14, p[1]), k: g.k * (W < 900 ? .82 + p[1] * .24 : .76 + p[1] * .24), b: (g.m[i] || {}).b, u: (g.m[i] || {}).u || 0, t: (g.m[i] || {}).t || 0, sai: 0, tr: 0 }; });
@@ -116,13 +116,13 @@ function andar(n, x, y, k, fase, flip) { sombra(x, y, 105 * k); if (n === 'juju'
     dr: function () {
       ceu('#8fd6ff', '#eafaff', H * .45); repete('nuvem', TOPO + 110, .55, T * 9, 480); var y0 = lp(TOPO, H, W < 900 ? .24 : .3); morro(y0, 90, '#b9e59a', 60, .006); repete('arvore', y0 + 26, .7, 120, 300); cx.fillStyle = dg(y0, H, '#93d871', '#6cc24e'); cx.fillRect(0, y0 + 6, W, H);
       g.m.forEach(function (m) {
-        if (m.b) { var b = BI[m.b], a = b.alt * b.s, k = m.k / .55 * .86, topo = 135 * m.k / .55, vis = max(a * k, topo + min(a * k * .8, 150)), y = m.y - vis * volta(m.u) + a * k; cx.save(); cx.beginPath(); cx.rect(m.x - 320, m.y - 700, 640, 700 - 4); cx.clip(); var pu = m.ok ? 26 * abs(sin((T - m.ok) * 9)) : 0; if (m.b === 'juju') juju('juju', m.x, y - pu, b.s * k, T * 3, 0, m.ok ? 'achou' : 'espia', { vel: 0, id: 'esc' + Math.round(m.x) }); else sp(m.b, m.x, y - pu, b.s * k, m.ok ? T * 10 : T * 3, { rot: .04 * sin(T * 4 + m.x) }); cx.restore(); }
+        if (m.b) { var b = BI[m.b], a = b.alt * b.s, k = m.k / .55 * .86, topo = 135 * m.k / .55, vis = max(a * k, topo + min(a * k * .8, 150)), y = m.y - vis * volta(m.u) + a * k; cx.save(); cx.beginPath(); cx.rect(m.x - 320, m.y - 700, 640, 700 - 4); cx.clip(); var pu = m.ok ? 26 * abs(sin((T - m.ok) * 9)) : 0; if (m.b === 'juju') juju('juju', m.x, y - pu, b.s * k, T * 3, 0, m.ok ? 'achou' : 'espia', { vel: 0, id: 'esc' + Math.round(m.x) }); else sp(fig(m.b), m.x, y - pu, b.s * k, m.ok ? T * 10 : T * 3, { rot: .04 * sin(T * 4 + m.x) }); cx.restore(); }
         var q = m.tr > 0 ? sin(m.tr * 34) * m.tr * .1 : .008 * sin(T * 1.6 + m.x); sombra(m.x, m.y, 200 * m.k / .55); sp('moita', m.x, m.y, m.k, 0, { rot: q });
       });
       cartao(g.al);
     }
   };
-  function cartao(n) { var x = 78, y = TOPO + 74, b = BI[n]; cx.fillStyle = '#fff'; rr(x - 62, y - 62, 124, 124, 30); cx.fill(); cx.lineWidth = 7; cx.strokeStyle = '#dba30f'; cx.stroke(); cx.save(); rr(x - 58, y - 58, 116, 116, 27); cx.clip(); var h = b.alt * b.s, k = min(1.02, 104 / h); sp(n, x, y + 50, b.s * k); cx.restore(); }
+  function cartao(n) { var x = 78, y = TOPO + 74, b = BI[n]; cx.fillStyle = '#fff'; rr(x - 62, y - 62, 124, 124, 30); cx.fill(); cx.lineWidth = 7; cx.strokeStyle = '#dba30f'; cx.stroke(); cx.save(); rr(x - 58, y - 58, 116, 116, 27); cx.clip(); var h = b.alt * b.s, k = min(1.02, 104 / h); if (TU.indexOf(n) >= 0) sp(fig(n), x, y + 178, .52); else sp(n, x, y + 50, b.s * k); cx.restore(); }
   JOGOS._cartao = cartao;
 })();
 
@@ -248,10 +248,10 @@ function dedo(x, y) { var q = (T * 1.1) % 1; cx.strokeStyle = 'rgba(255,255,255,
 
 /* ============ 8. MEMÓRIA ============ */
 (function () {
-  var g, FC = ['juju', 'macaco', 'elefante', 'girafa', 'tartaruga', 'pinguim', 'caranguejo', 'banana', 'maca', 'morango', 'peixe'], FU = { juju: '#d9f5cd', macaco: '#ffe7cf', elefante: '#dde9fb', girafa: '#fff1c4', tartaruga: '#ecf7cf', pinguim: '#dfe4f7', caranguejo: '#ffdcd2', banana: '#fff4c2', maca: '#ffdbe0', morango: '#ffdfe6', peixe: '#ffeacb' };
+  var g, FC = ['juju', 'a-theo', 'a-murilo', 'a-chico', 'a-felipe', 'a-liz', 'a-lizp', 'macaco', 'elefante', 'girafa', 'tartaruga', 'pinguim', 'caranguejo', 'banana', 'maca', 'morango', 'peixe'], FU = { 'a-theo': '#dfe7ff', 'a-murilo': '#d9f0ff', 'a-chico': '#ffe9cc', 'a-felipe': '#e2f6d5', 'a-liz': '#ffe0ec', 'a-lizp': '#ece0ff', juju: '#d9f5cd', macaco: '#ffe7cf', elefante: '#dde9fb', girafa: '#fff1c4', tartaruga: '#ecf7cf', pinguim: '#dfe4f7', caranguejo: '#ffdcd2', banana: '#fff4c2', maca: '#ffdbe0', morango: '#ffdfe6', peixe: '#ffeacb' };
   JOGOS.memoria = {
-    sp: FC.concat(['estrela', 'nuvem']), fala: 'i_memoria',
-    ini: function (nv) { var n = [3, 4, 6, 8, 10][min(nv - 1, 4)]; g = { n: n, ab: [], ok: 0, c: mix(mix(FC).slice(0, n).reduce(function (a, b) { return a.concat([b, b]); }, [])).map(function (b, i) { return { b: b, u: 0, a: 0, i: i }; }) }; this.muda(); },
+    _c: function () { return g.c; }, sp: FC.concat(['estrela', 'nuvem']), fala: 'i_memoria',
+    ini: function (nv) { var n = [3, 4, 6, 8, 10][min(nv - 1, 4)]; g = { n: n, ab: [], ok: 0, c: mix((function () { var a = mix(FC.slice(0, 7)), b = mix(FC.slice(7)), h = Math.ceil(n * .6); return a.slice(0, h).concat(b.slice(0, n - h)); })().reduce(function (a, b) { return a.concat([b, b]); }, [])).map(function (b, i) { return { b: b, u: 0, a: 0, i: i }; }) }; this.muda(); },
     muda: function () { if (!g) return; var N = g.c.length, bs = 0; for (var c = 2; c <= N; c++) { if (N % c && !(N === 8 && c === 3) && !(N === 20 && c === 6)) continue; var l = Math.ceil(N / c), q = min((W - 50) / c, (H - TOPO - 40) / l / 1.16, 250); if (q > bs) { bs = q; g.co = c; g.li = l; } } g.q = bs; g.x0 = (W - g.co * bs) / 2; g.y0 = TOPO + (H - TOPO - g.li * bs * 1.16) / 2; },
     xy: function (i) { return [g.x0 + (i % g.co + .5) * g.q, g.y0 + (Math.floor(i / g.co) + .5) * g.q * 1.16]; },
     dn: function (x, y) {
@@ -271,8 +271,8 @@ function dedo(x, y) { var q = (T * 1.1) % 1; cx.strokeStyle = 'rgba(255,255,255,
 
 /* ============ 9. QUEBRA-CABEÇA ============ */
 (function () {
-  var g, CE = ['barco', 'praia', 'banho', 'neve', 'jardim', 'arvore'], FI = {};
-  function img(n, f) { if (FI[n]) return f(FI[n]); var i = new Image(); i.onload = function () { FI[n] = i; f(i); }; i.src = 'v3/cena-' + n + '.webp?v=3'; }
+  var g, CE = ['jardim', 'bola', 'acampar', 'patinete', 'pintura', 'barco', 'praia', 'banho', 'neve', 'arvore'], FI = {};
+  function img(n, f) { if (FI[n]) return f(FI[n]); var i = new Image(); i.onload = function () { FI[n] = i; f(i); }; i.src = 'v3/cena-' + n + '.webp?v=5'; }
   function lado(c, x0, y0, x1, y1, s) { if (!s) { c.lineTo(x1, y1); return; } var dx = x1 - x0, dy = y1 - y0, nx = dy * s, ny = -dx * s, P = function (u, v) { return [x0 + dx * u + nx * v, y0 + dy * u + ny * v]; }, B = function (a, b, d) { c.bezierCurveTo(a[0], a[1], b[0], b[1], d[0], d[1]); }; c.lineTo.apply(c, P(.36, 0)); B(P(.44, .02), P(.38, .1), P(.36, .13)); B(P(.31, .26), P(.69, .26), P(.64, .13)); B(P(.62, .1), P(.56, .02), P(.64, 0)); c.lineTo(x1, y1); }
   function monta(im) {
     var gr = [[2, 2], [3, 2], [3, 3], [4, 3], [4, 4], [5, 4]][min(NV - 1, 5)], c = gr[0], l = gr[1], w = 960 / c, h = 720 / l, V = [], Z = []; for (var j = 0; j < l; j++) { V[j] = []; Z[j] = []; for (var i = 0; i < c; i++) { V[j][i] = i < c - 1 ? pick([-1, 1]) : 0; Z[j][i] = j < l - 1 ? pick([-1, 1]) : 0; } }
@@ -281,7 +281,7 @@ function dedo(x, y) { var q = (T * 1.1) % 1; cx.strokeStyle = 'rgba(255,255,255,
     g.or = mix(g.p.map(function (p, i) { return i; })); JOGOS.quebra.muda(1); g.pr = 1; g.t0 = T;
   }
   JOGOS.quebra = {
-    sp: ['estrela', 'nuvem'], fala: 'i_quebra2', ini: function () { g = { p: [], n: 0 }; var u = pega('jj2_ce', 0) % CE.length; guarda('jj2_ce', u + 1); img(CE[u], monta); },
+    _p: function () { return g.p; }, sp: ['estrela', 'nuvem'], fala: 'i_quebra2', ini: function () { g = { p: [], n: 0 }; var u = pega('jj2_ce', 0) % CE.length; guarda('jj2_ce', u + 1); img(CE[u], monta); },
     muda: function () {
       if (!g || !g.im) return; var p = W < 900, bw = p ? W - 60 : min(W * .54, (H - TOPO - 50) * 4 / 3), bh; if (p) bw = min(bw, (H * .46) * 4 / 3); bh = bw * .75; g.bk = bw / 960; g.bx = p ? (W - bw) / 2 : max(24, W * .3 - bw / 2); g.by = p ? TOPO + 14 : TOPO + (H - TOPO - bh) / 2; 
       var ax = p ? 20 : g.bx + bw + 24, ay = p ? g.by + bh + 24 : TOPO + 10, aw = p ? W - 40 : W - ax - 16, ah = H - ay - 16, n = g.p.length, me = [1, 1, 0]; for (var c = 1; c <= n; c++) { var q = min(aw / c / g.p[0].w, ah / Math.ceil(n / c) / g.p[0].h) * .82; if (q > me[2]) me = [c, Math.ceil(n / c), q]; } g.ek = min(me[2], g.bk);

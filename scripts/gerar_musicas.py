@@ -54,11 +54,12 @@ def limpa_letra(t):
 
 
 ONDA = '<svg class="onda" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q150 0 300 30T600 30T900 30T1200 30V60H0z"/></svg>'
-BICHOS = ['pinguim-pe', 'macaco', 'girafa', 'tartaruga', 'elefante', 'lia', 'theo', 'mel', 'davi', 'juju-oi-1']
+BICHOS = ['pinguim-pe', 'macaco', 'girafa', 'tartaruga', 'elefante', 'liz', 'theo', 'lizp', 'murilo', 'juju-oi-1']
 
 
+def ver_(b): return 5 if b in ('theo', 'murilo', 'chico', 'felipe', 'liz', 'lizp') else 3
 def cab(titulo, texto, bicho):
-    return f'<header class="cab"><div class="wrap"><div><h1>{html.escape(titulo)}</h1><p>{html.escape(texto)}</p></div><img class="bicho boia" src="/v2/{bicho}.webp?v=3" data-anim="/v2/{bicho}-v.webp?v=3" alt=""></div>{ONDA}</header>'
+    return f'<header class="cab"><div class="wrap"><div><h1>{html.escape(titulo)}</h1><p>{html.escape(texto)}</p></div><img class="bicho boia" src="/v2/{bicho}.webp?v={ver_(bicho)}" data-anim="/v2/{bicho}-v.webp?v={ver_(bicho)}" alt=""></div>{ONDA}</header>'
 
 
 SAME = ['https://www.youtube.com/@Jujujacare', 'https://www.instagram.com/canaljujujacare/', 'https://www.tiktok.com/@canaljujujacare',
@@ -83,14 +84,14 @@ def head(title, desc, url, img, extra_ld):
 <meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://i.ytimg.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/tema.css?v=2"><script>(function(d,a){{try{{a=localStorage.getItem("jj_anima")}}catch(e){{}}if(!a&&matchMedia("(prefers-reduced-motion:reduce)").matches)d.classList.add("calmo")}})(document.documentElement)</script><link rel="stylesheet" href="/rola.css?v=1">
-<script type="application/ld+json">{ld}</script></head><body>
+<script type="application/ld+json">{ld}</script><link rel="stylesheet" href="/moderno.css?v=1"></head><body>
 <nav class="topo pg"><div class="wrap"><a class="lg" href="/"><img src="/img/logo-juju.webp?v=4" width="640" height="241" alt="Juju Jacaré – página inicial"></a><ul><li><a href="/#clipes">Clipes</a></li><li><a href="/musicas/">Letras</a></li><li><a href="/colorir/">Colorir</a></li><li><a href="/sobre/">Sobre</a></li></ul><div class="navr"><a class="btn vio" href="/jogos/">Jogos</a></div></div></nav>'''
 
 
 VIVO = '<script src="/juju.js?v=2" defer></script><script src="/vivo.js?v=8" defer></script>'  # Juju que se mexe (só onde ele aparece no topo)
 FOOT = '''<footer class="pe"><p>© 2026 Juju Jacaré · Músicas infantis animadas · <a href="/sobre/">Sobre o Juju Jacaré</a> · <a href="/privacidade.html">Política de Privacidade</a></p></footer>
 <script>document.querySelectorAll('.vid[data-id]').forEach(function(v){v.addEventListener('click',function(){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.id+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Clipe"></iframe>';});});</script>
-{VIVO}<script src="/rola.js?v=4" defer></script><script src="/newsletter.js?v=2" defer></script>
+{VIVO}<script src="/rola.js?v=5" defer></script><script src="/newsletter.js?v=2" defer></script>
 </body></html>'''
 
 for m in DADOS:

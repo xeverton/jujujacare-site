@@ -109,7 +109,43 @@
  },
  {
   "slug": "turminha",
-  "titulo": "Turminha do Juju",
+  "titulo": "Turma do Juju",
+  "cat": "Personagens",
+  "pinta": true
+ },
+ {
+  "slug": "theo",
+  "titulo": "Theo no Acampamento",
+  "cat": "Personagens",
+  "pinta": true
+ },
+ {
+  "slug": "murilo",
+  "titulo": "Murilo e as Estrelas",
+  "cat": "Personagens",
+  "pinta": true
+ },
+ {
+  "slug": "chico",
+  "titulo": "Chico Joga Bola",
+  "cat": "Personagens",
+  "pinta": true
+ },
+ {
+  "slug": "felipe",
+  "titulo": "Felipe no Patinete",
+  "cat": "Personagens",
+  "pinta": true
+ },
+ {
+  "slug": "liz-santana",
+  "titulo": "Liz Santana no Jardim",
+  "cat": "Personagens",
+  "pinta": true
+ },
+ {
+  "slug": "liz-pinho",
+  "titulo": "Liz Pinho Pintora",
   "cat": "Personagens",
   "pinta": true
  },

@@ -27,7 +27,7 @@ var IM = {};
 function carrega(ns) {
   return Promise.all(ns.map(function (n) {
     if (IM[n]) return IM[n].p; var o = IM[n] = { i: new Image() };
-    o.p = new Promise(function (r) { o.i.onload = function () { (o.i.decode ? o.i.decode() : Promise.resolve()).then(r, r); }; o.i.onerror = r; }); o.i.src = 'v3/' + n + '.webp?v=' + (/^cena/.test(n) ? 4 : /^juju/.test(n) ? 3 : 2); return o.p;
+    o.p = new Promise(function (r) { o.i.onload = function () { (o.i.decode ? o.i.decode() : Promise.resolve()).then(r, r); }; o.i.onerror = r; }); o.i.src = 'v3/' + n + '.webp?v=' + (/^cena/.test(n) ? 5 : /^juju|^[ta]-|^bola|-costas|-pat$/.test(n) ? 3 : 2); return o.p;
   }));
 }
 function sp(n, x, y, s, f, o) {
@@ -38,7 +38,8 @@ function sp(n, x, y, s, f, o) {
 /* bichos: altura visual parecida e passo do ciclo (unidades do sprite por volta) */
 var BI = {
   elefante: { s: .58, passo: 150, alt: 407, cor: '#8fb0dd' }, girafa: { s: .52, passo: 120, alt: 608, cor: '#ffcf5a' }, macaco: { s: .56, passo: 110, alt: 444, cor: '#a9693a' },
-  tartaruga: { s: .72, passo: 100, alt: 234, cor: '#b9dc6a' }, pinguim: { s: .62, passo: 100, alt: 368, cor: '#46598f' }, caranguejo: { s: .78, passo: 70, alt: 250, cor: '#ff6a4a' }, juju: { s: .52, passo: 110, alt: 534, cor: '#5cc93b' }
+  tartaruga: { s: .72, passo: 100, alt: 234, cor: '#b9dc6a' }, pinguim: { s: .62, passo: 100, alt: 368, cor: '#46598f' }, caranguejo: { s: .78, passo: 70, alt: 250, cor: '#ff6a4a' }, juju: { s: .52, passo: 110, alt: 534, cor: '#5cc93b' },
+  theo: { s: .6, passo: 110, alt: 484, cor: '#5a6474' }, murilo: { s: .6, passo: 110, alt: 460, cor: '#3b6fc4' }, chico: { s: .6, passo: 110, alt: 484, cor: '#f3ead8' }, felipe: { s: .6, passo: 110, alt: 484, cor: '#d9c7a0' }, liz: { s: .6, passo: 110, alt: 460, cor: '#f3a7bd' }, lizp: { s: .56, passo: 110, alt: 514, cor: '#c9b3e0' }
 };
 function sombra(x, y, r, a) { cx.fillStyle = 'rgba(12,30,60,' + (a || .16) + ')'; cx.beginPath(); cx.ellipse(x, y, r, r * .15, 0, 0, TAU); cx.fill(); }
 
@@ -90,7 +91,7 @@ var som = {
 var VZ = new Audio(), FILA = [], FALANDO = false, ULT = null; VZ.preload = 'auto';
 function falar() { FILA = [].slice.call(arguments).filter(Boolean); prox(); }
 function depois(k) { if (FALANDO) FILA.push(k); else falar(k); }
-function prox() { var k = FILA.shift(); if (!k) { FALANDO = false; return; } if (MUDO) { FALANDO = false; FILA = []; return; } FALANDO = true; VZ.src = 'som/' + k + '.mp3?v=3'; var p = VZ.play(); if (p) p.catch(function () { FALANDO = false; }); }
+function prox() { var k = FILA.shift(); if (!k) { FALANDO = false; return; } if (MUDO) { FALANDO = false; FILA = []; return; } FALANDO = true; VZ.src = 'som/' + k + '.mp3?v=4'; var p = VZ.play(); if (p) p.catch(function () { FALANDO = false; }); }
 VZ.onended = prox; VZ.onerror = prox;
 function calar() { FILA = []; FALANDO = false; try { VZ.pause(); } catch (e) {} }
 function mudo() { MUDO = !MUDO; guarda('jj2_mudo', MUDO); if (MG) MG.gain.value = MUDO ? 0 : 1; if (MUDO) calar(); $('#b-som').setAttribute('aria-pressed', MUDO); $('#b-som').className = 'rd' + (MUDO ? ' off' : ''); }
