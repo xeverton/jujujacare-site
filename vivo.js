@@ -13,7 +13,7 @@ function nota(f0,f1,d,g,tp){if(mudo||!ac())return;var o=AC.createOscillator(),v=
 var SX={boing:function(){nota(180,520,.16,.2);setTimeout(function(){nota(420,240,.18,.14);},120);},risada:function(){[0,110,220,330,440].forEach(function(m,i){setTimeout(function(){nota(520-i*25,680-i*30,.08,.12,'triangle');},m);});},palma:function(){nota(900,1500,.07,.16,'triangle');setTimeout(function(){nota(1300,1900,.1,.12);},70);},pulo:function(){nota(240,620,.2,.16);},folha:function(){nota(300,140,.12,.1,'triangle');},gira:function(){nota(300,900,.45,.12);}};
 /* ---------- molas e poses ---------- */
 function Mola(x,k,d){this.x=this.a=x;this.v=0;this.k=k||170;this.d=d||20;}
-Mola.prototype.p=function(dt){var n=Math.ceil(dt/.009),h=dt/n;while(n--){this.v+=(this.k*(this.a-this.x)-this.d*this.v)*h;this.x+=this.v*h;}return this.x;};
+Mola.prototype.p=function(dt){var n=max(1,Math.ceil(dt/.009)),h=dt/n;while(n-->0){this.v+=(this.k*(this.a-this.x)-this.d*this.v)*h;this.x+=this.v*h;}return this.x;};
 var P=function(){return [].slice.call(arguments);},esq=function(p){return [760-p[0],p[1],760-p[2],p[3],PI-p[4],p[5],p[6],p[7]];};
 var PS={baixo:P(212,552,196,645,1.75,.6,1,0),aceno:P(196,452,146,374,4.3,1,1,0),ombro:P(196,500,140,452,3.75,1,1,0),cima:P(188,440,128,348,4.2,1,1,0),peito:P(215,560,276,508,.6,.5,1,0),olhos:P(120,372,262,196,5.48,.25,1.5,1),abraco:P(160,500,104,424,4.25,1,1.1,0),tras:P(200,482,158,526,2.0,.6,1,0),frente:P(262,556,338,560,-.05,.7,1,0),longe:P(566,492,622,440,-.8,1,1,0),longet:P(528,545,520,610,1.7,.6,1,0)};
 /* ---------- o boneco ---------- */
@@ -37,7 +37,7 @@ Boneco.prototype.des=function(cx,x,y,s,sombra){var z=this,t=z.t,V=cl(z.v.x,-1,1)
   J.desenha(cx,x,y,s,t,V,f(e,0),f(d,1),{anda:cl(z.an.x),ph:z.ph,m:m,larg:.35*sin(t*9)*(m>.1?1:0),look:[z.lx.x,z.ly.x],pisca:pis,yaw:(1-abs(V))*(.16*sin(t*1.4)+z.dan*.22*B+z.lx.x*.45),pitch:-.12*m+z.ly.x*.25,tilt:z.tilt.x+.03*sin(t*2.3)+z.dan*.05*B,incl:z.incl.x-z.dan*.05*B+z.an.x*V*.045,resp:.5+.5*sin(t*2.1),sq:cl(z.sq.x,-.16,.2),rab:z.rab.x,cach:z.cach.x,vento:z.ven.x,quad:z.quad.x,bate:z.dan?[max(0,B)*z.dan,max(0,-B)*z.dan]:[0,0],arreg:z.arr.x,feliz:cl(z.fel.x),boch:cl(z.fel.x*.8+.15*m),pulo:pu,sombra:sombra!==false});};
 /* ---------- quem está olhando / tocando ---------- */
 var DEDO={x:0,y:0,t:-1e9};['pointermove','pointerdown'].forEach(function(n){addEventListener(n,function(e){DEDO.x=e.clientX;DEDO.y=e.clientY;DEDO.t=performance.now();},{passive:true});});
-var LACO=[],ult=0,vivo=false;function roda(ms){var dt=min(.05,(ms-ult)/1000||.016);ult=ms;var tem=false;LACO.forEach(function(o){if(o.vis){tem=true;o.f(dt,ms);}});if(tem)requestAnimationFrame(roda);else vivo=false;}
+var LACO=[],ult=0,vivo=false;function roda(ms){var dt=max(.001,min(.05,(ms-ult)/1000||.016));ult=ms;var tem=false;LACO.forEach(function(o){if(o.vis){tem=true;o.f(dt,ms);}});if(tem)requestAnimationFrame(roda);else vivo=false;}
 function liga(){if(!vivo){vivo=true;ult=performance.now();requestAnimationFrame(roda);}}
 function entra(el,f){var o={vis:false,f:f};LACO.push(o);if(CALMO){f(.3,0);var fim=0;el.addEventListener('click',function(){o.vis=true;liga();clearTimeout(fim);fim=setTimeout(function(){o.vis=false;},el.id==='campo'?20000:4000);},true);return o;}new IntersectionObserver(function(L){o.vis=L[L.length-1].isIntersecting;if(o.vis)liga();},{rootMargin:'60px'}).observe(el);return o;}
 /* toques que valem para qualquer Juju */
