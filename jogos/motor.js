@@ -27,11 +27,11 @@ var IM = {};
 function carrega(ns) {
   return Promise.all(ns.map(function (n) {
     if (IM[n]) return IM[n].p; var o = IM[n] = { i: new Image() };
-    o.p = new Promise(function (r) { o.i.onload = function () { (o.i.decode ? o.i.decode() : Promise.resolve()).then(r, r); }; o.i.onerror = r; }); o.i.src = 'v3/' + n + '.webp?v=' + (/^juju|^cena/.test(n) ? 3 : 1); return o.p;
+    o.p = new Promise(function (r) { o.i.onload = function () { (o.i.decode ? o.i.decode() : Promise.resolve()).then(r, r); }; o.i.onerror = r; }); o.i.src = 'v3/' + n + '.webp?v=' + (/^cena/.test(n) ? 4 : /^juju/.test(n) ? 3 : 2); return o.p;
   }));
 }
 function sp(n, x, y, s, f, o) {
-  var m = SP[n], im = IM[n]; if (!m || !im || !im.i.naturalWidth) return; f = ((Math.floor(f || 0) % m[6]) + m[6]) % m[6];
+  var m = SP[n], im = IM[n]; if (!m || !im || !im.i.naturalWidth) return; f = ((Math.floor((f || 0) * (m[6] === 16 ? 2 : 1)) % m[6]) + m[6]) % m[6];
   cx.save(); cx.translate(x, y); if (o) { if (o.rot) cx.rotate(o.rot); if (o.al !== undefined) cx.globalAlpha *= o.al; if (o.flip) cx.scale(-1, 1); if (o.sx) cx.scale(o.sx, o.sy || 1); }
   cx.scale(s, s); cx.drawImage(im.i, (f % m[7]) * m[4], Math.floor(f / m[7]) * m[5], m[4], m[5], m[0], m[1], m[2], m[3]); cx.restore();
 }

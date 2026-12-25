@@ -58,7 +58,7 @@ BICHOS = ['pinguim-pe', 'macaco', 'girafa', 'tartaruga', 'elefante', 'lia', 'the
 
 
 def cab(titulo, texto, bicho):
-    return f'<header class="cab"><div class="wrap"><div><h1>{html.escape(titulo)}</h1><p>{html.escape(texto)}</p></div><img class="bicho boia" src="/v2/{bicho}.webp?v=2" alt=""></div>{ONDA}</header>'
+    return f'<header class="cab"><div class="wrap"><div><h1>{html.escape(titulo)}</h1><p>{html.escape(texto)}</p></div><img class="bicho boia" src="/v2/{bicho}.webp?v=3" data-anim="/v2/{bicho}-v.webp?v=3" alt=""></div>{ONDA}</header>'
 
 
 SAME = ['https://www.youtube.com/@Jujujacare', 'https://www.instagram.com/canaljujujacare/', 'https://www.tiktok.com/@canaljujujacare',
@@ -87,10 +87,10 @@ def head(title, desc, url, img, extra_ld):
 <nav class="topo pg"><div class="wrap"><a class="lg" href="/"><img src="/img/logo-juju.webp?v=4" width="640" height="241" alt="Juju Jacaré – página inicial"></a><ul><li><a href="/#clipes">Clipes</a></li><li><a href="/musicas/">Letras</a></li><li><a href="/colorir/">Colorir</a></li><li><a href="/sobre/">Sobre</a></li></ul><div class="navr"><a class="btn vio" href="/jogos/">Jogos</a></div></div></nav>'''
 
 
-VIVO = '<script src="/juju.js?v=2" defer></script><script src="/vivo.js?v=7" defer></script>'  # Juju que se mexe (só onde ele aparece no topo)
+VIVO = '<script src="/juju.js?v=2" defer></script><script src="/vivo.js?v=8" defer></script>'  # Juju que se mexe (só onde ele aparece no topo)
 FOOT = '''<footer class="pe"><p>© 2026 Juju Jacaré · Músicas infantis animadas · <a href="/sobre/">Sobre o Juju Jacaré</a> · <a href="/privacidade.html">Política de Privacidade</a></p></footer>
 <script>document.querySelectorAll('.vid[data-id]').forEach(function(v){v.addEventListener('click',function(){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.id+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Clipe"></iframe>';});});</script>
-{VIVO}<script src="/rola.js?v=2" defer></script><script src="/newsletter.js?v=2" defer></script>
+{VIVO}<script src="/rola.js?v=3" defer></script><script src="/newsletter.js?v=2" defer></script>
 </body></html>'''
 
 for m in DADOS:

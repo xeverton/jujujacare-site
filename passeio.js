@@ -1,4 +1,4 @@
-var MB={"elefante":{"x":-179.2,"y":-349.2,"w":450.0,"h":354.2,"px":[324,255]},"macaco":{"x":-161.1,"y":-332.5,"w":326.4,"h":344.4,"px":[235,248]},"girafa":{"x":-130.6,"y":-557.5,"w":334.7,"h":563.9,"px":[241,406]},"moita":{"x":-475.0,"y":-356.7,"w":965.0,"h":395.0,"px":[579,237]}};
+var MB={"elefante":{"x":-198.9,"y":-372.8,"w":531.7,"h":378.3,"px":[404,288]},"macaco":{"x":-160.0,"y":-349.4,"w":323.3,"h":355.0,"px":[259,284]},"girafa":{"x":-165.6,"y":-561.7,"w":437.8,"h":567.8,"px":[333,432]},"moita":{"x":-475.0,"y":-356.7,"w":965.0,"h":395.0,"px":[579,237]}};
 /* Passeio de barquinho do Juju: tudo que se move com a rolagem da página inicial */
 (function(){
 var D=document,$=function(q,r){return (r||D).querySelector(q);},$$=function(q,r){return [].slice.call((r||D).querySelectorAll(q));};
