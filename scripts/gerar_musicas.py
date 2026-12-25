@@ -57,7 +57,7 @@ ONDA = '<svg class="onda" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-
 BICHOS = ['pinguim-pe', 'macaco', 'girafa', 'tartaruga', 'elefante', 'liz', 'theo', 'lizp', 'murilo', 'juju-oi-1']
 
 
-def ver_(b): return 6 if b in ('theo', 'murilo', 'chico', 'felipe', 'liz', 'lizp') else 3
+def ver_(b): return 7 if b in ('theo', 'murilo', 'chico', 'felipe', 'liz', 'lizp') else 3
 def cab(titulo, texto, bicho):
     return f'<header class="cab"><div class="wrap"><div><h1>{html.escape(titulo)}</h1><p>{html.escape(texto)}</p></div><img class="bicho boia" src="/v2/{bicho}.webp?v={ver_(bicho)}" data-anim="/v2/{bicho}-v.webp?v={ver_(bicho)}" alt=""></div>{ONDA}</header>'
 
