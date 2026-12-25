@@ -95,6 +95,7 @@ nav ul{display:flex;gap:24px;list-style:none;font-weight:700}nav ul a{text-decor
 .bts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px}
 .smd{text-align:center;margin-top:18px}.smd button{background:none;border:0;font-weight:700;font-size:16px;color:#4a6076;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px 14px}
 @media(max-width:700px){#campo{height:clamp(360px,54svh,440px)}.bts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bts .btn{justify-content:center;padding:12px 8px;font-size:17.500px;gap:7px}.bts .btn svg{width:22px;height:22px}.fl{border-radius:24px;padding:6px 18px}}
+#maquina{display:block;width:100%;height:clamp(330px,46vw,500px);cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none}.maq .pq{border-color:#ffb52e;box-shadow:0 12px 0 #f0c987;background:#dff0ff}
 /* ---------- seções ---------- */
 section.s{position:relative;padding:76px 0 90px}
 .corte{position:absolute;left:0;bottom:100%;width:100%;display:block;margin-bottom:-1px}
@@ -231,6 +232,9 @@ html.calmo{scroll-behavior:auto}.calmo .passeio{height:auto}.calmo .palco{positi
 </div></section>
 
 <section id="clipes" class="s"><div class="wrap">
+<div class="maq"><h2 class="rv">O Juju mudou!</h2><p class="sub rv">Ele entrou na máquina e saiu na versão 2.0. Olha só!</p>
+<div class="pq rv"><canvas id="maquina" role="img" aria-label="Animação: o Juju antigo entra numa máquina e sai transformado no Juju versão 2.0">Juju antigo entrando na máquina e saindo na versão 2.0</canvas></div>
+<div class="allbtn rv" style="margin:26px 0 84px"><button class="btn vio" type="button" id="maq-de-novo">Transformar de novo</button></div></div>
 <div id="clipes-novos"><h2 class="rv">Clipes novos <span class="v2">Versão 2.0</span></h2><p class="sub rv">Com o Juju e a turminha de visual novo!</p><div class="allbtn rv"><button class="btn red" type="button" onclick="tvDe(true)">Assistir os novos em sequência</button></div>
 <div id="lanc" hidden>
 <div class="comp rv" style="--gi:-2deg"><button class="thumb" id="lanc-btn" aria-label="Assistir ao lançamento mais recente do Juju Jacaré"><img id="lanc-img" width="480" height="270" alt="Lançamento mais recente do Juju Jacaré"><span class="play" aria-hidden="true"></span></button>
@@ -358,7 +362,7 @@ document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length
 document.addEventListener('contextmenu',function(e){if(!e.target.closest('input,textarea'))e.preventDefault();});
 document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e.target.tagName==='A')e.preventDefault();});})();</script>
 <script src="/juju.js?v=2" defer></script>
-<script src="/vivo.js?v=5" defer></script>
+<script src="/vivo.js?v=6" defer></script>
 <script src="/passeio.js?v=3" defer></script>
 <script src="/rola.js?v=2" defer></script>
 <script src="/newsletter.js?v=2" defer></script>
