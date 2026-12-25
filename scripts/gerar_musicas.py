@@ -90,7 +90,7 @@ def head(title, desc, url, img, extra_ld):
 VIVO = '<script src="/juju.js?v=2" defer></script><script src="/vivo.js?v=8" defer></script>'  # Juju que se mexe (só onde ele aparece no topo)
 FOOT = '''<footer class="pe"><p>© 2026 Juju Jacaré · Músicas infantis animadas · <a href="/sobre/">Sobre o Juju Jacaré</a> · <a href="/privacidade.html">Política de Privacidade</a></p></footer>
 <script>document.querySelectorAll('.vid[data-id]').forEach(function(v){v.addEventListener('click',function(){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.id+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Clipe"></iframe>';});});</script>
-{VIVO}<script src="/rola.js?v=3" defer></script><script src="/newsletter.js?v=2" defer></script>
+{VIVO}<script src="/rola.js?v=4" defer></script><script src="/newsletter.js?v=2" defer></script>
 </body></html>'''
 
 for m in DADOS:

@@ -45,7 +45,7 @@ function cena(p,t){
     o.q.style.opacity=ez((q-.24)/.06)*(1-ez((q-.44)/.05));T(o.q,0,Math.sin(t*4)*6,mob?.62:.9);
     var b=bichos[i];b.style.visibility=voa>0?'visible':'hidden';
     if(voa>0){var e=ez(voa),sx=(x-bx)/S-SEAT[i][0],sy=(bank-alt-by)/S-SEAT[i][1],ss=o.ps/S;
-      T(b,mix(sx,0,e),mix(sy,0,e)-Math.sin(Math.PI*voa)*(H*.20/S)+(voa>=1?Math.sin(t*2.6+i*2)*7:0),mix(ss,1,e),Math.sin(Math.PI*voa)*-.25+(voa>=1?Math.sin(t*2+i)*.018:0));}
+      if(o.n==='girafa')b.firstElementChild.style.clipPath=voa>=1?'inset(0 0 21% 0)':'';T(b,mix(sx,0,e),mix(sy,0,e)-Math.sin(Math.PI*voa)*(H*.20/S)+(voa>=1?Math.sin(t*2.6+i*2)*7:0),mix(ss,1,e),Math.sin(Math.PI*voa)*-.25+(voa>=1?Math.sin(t*2+i)*.018:0));}
   });
   var f=ez(p/.075);tit.style.opacity=1-f;tit.style.transform='translate3d(0,'+(-f*H*.18).toFixed(1)+'px,0)';tit.style.visibility=f>=1?'hidden':'visible';role.style.opacity=1-ez(p/.03);
   cards.forEach(function(c,i){var a=i<3?INI+SEG*i+SEG*.50:INI+SEG*3+.055,z=i<3?INI+SEG*(i+1)+SEG*.02:9,v=ez((p-a)/.028)*(1-ez((p-z)/.03));
@@ -73,7 +73,7 @@ function quadro(ms){
 var io=window.IntersectionObserver&&!CALMO?new IntersectionObserver(function(L){L.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
 window.jjOlha=function(){$$('.rv:not(.on)').forEach(function(e){if(io)io.observe(e);else e.classList.add('on');});};jjOlha();
 medidas();pegadas();
-if(CALMO){cena(0,0);bichos.forEach(function(b){b.style.visibility='visible';b.style.transform='none';});moitas.forEach(function(o){o.e.style.display='none';});cards.forEach(function(c){c.style.display='none';});}
+if(CALMO){cena(0,0);bichos.forEach(function(b){b.style.visibility='visible';b.style.transform='none';});bichos.forEach(function(b){if(b.dataset.b==='girafa')b.firstElementChild.style.clipPath='inset(0 0 21% 0)';});moitas.forEach(function(o){o.e.style.display='none';});cards.forEach(function(c){c.style.display='none';});}
 else{p=leP();requestAnimationFrame(quadro);
   /* animações (webp) só depois que a página abriu */
   var troca=function(){if(navigator.connection&&navigator.connection.saveData)return;
