@@ -232,10 +232,10 @@ html.calmo{scroll-behavior:auto}.calmo .passeio{height:auto}.calmo .palco{positi
 </div></section>
 
 <section id="turma" class="s turma"><div class="wrap"><h2 class="rv">Turma do Juju</h2><p class="sub rv">Toque em cada um para ouvir!</p><div class="ams"><button class="am rv" type="button" data-oi="theo" style="--b:#8f9fe8;--at:0.00s" aria-label="Ouvir Theo"><span class="ro"><img src="/v2/theo-q.webp?v=1" width="209" height="360" alt="" loading="lazy" style="translate:-33.1% 0"></span><b>Theo</b></button><button class="am rv" type="button" data-oi="murilo" style="--b:#4aa8f0;--at:0.06s" aria-label="Ouvir Murilo"><span class="ro"><img src="/v2/murilo-q.webp?v=1" width="195" height="342" alt="" loading="lazy" style="translate:-66.7% 0"></span><b>Murilo</b></button><button class="am rv" type="button" data-oi="chico" style="--b:#ff9f43;--at:0.12s" aria-label="Ouvir Chico"><span class="ro"><img src="/v2/chico-q.webp?v=1" width="227" height="360" alt="" loading="lazy" style="translate:-36.3% 0"></span><b>Chico</b></button><button class="am rv" type="button" data-oi="felipe" style="--b:#5fc04f;--at:0.18s" aria-label="Ouvir Felipe"><span class="ro"><img src="/v2/felipe-q.webp?v=1" width="229" height="360" alt="" loading="lazy" style="translate:-32.8% 0"></span><b>Felipe</b></button><button class="am rv" type="button" data-oi="liz" style="--b:#ff7fb4;--at:0.24s" aria-label="Ouvir Liz Santana"><span class="ro"><img src="/v2/liz-q.webp?v=1" width="222" height="342" alt="" loading="lazy" style="translate:-54.6% 0"></span><b>Liz Santana</b></button><button class="am rv" type="button" data-oi="lizp" style="--b:#a274e0;--at:0.30s" aria-label="Ouvir Liz Pinho"><span class="ro"><img src="/v2/lizp-q.webp?v=1" width="218" height="382" alt="" loading="lazy" style="translate:-32.2% 0"></span><b>Liz Pinho</b></button></div></div></section>
-<!--OI--><script>(function(){var OI={"theo":{"n":29,"w":209,"h":360},"murilo":{"n":30,"w":195,"h":342},"chico":{"n":31,"w":227,"h":360},"felipe":{"n":32,"w":229,"h":360},"liz":{"n":37,"w":222,"h":342},"lizp":{"n":25,"w":218,"h":382}},A=null,R=0,D=document;
-function carrega(n){var o=OI[n];if(!o.i){o.i=new Image();o.i.src='/v2/'+n+'-oi.webp?v=1';}return o;}
+<!--OI--><script>(function(){var OI={"theo":{"n":29,"w":209,"h":360},"murilo":{"n":30,"w":195,"h":342},"chico":{"n":31,"w":227,"h":360},"felipe":{"n":32,"w":229,"h":360},"liz":{"n":37,"w":222,"h":342},"lizp":{"n":33,"w":218,"h":382}},A=null,R=0,D=document;
+function carrega(n){var o=OI[n];if(!o.i){o.i=new Image();o.i.src='/v2/'+n+'-oi.webp?v=2';}return o;}
 function para(){cancelAnimationFrame(R);if(A){A.a.onended=null;A.a.pause();A.b.classList.remove('toca');if(A.c)A.c.remove();A.m.style.visibility='';A=null;}}
-D.querySelectorAll('.am').forEach(function(b){var n=b.dataset.oi,m=b.querySelector('img');b.addEventListener('click',function(){para();var o=carrega(n),a=new Audio('/vivo/oi-'+n+'.mp3?v=1'),q={a:a,b:b,m:m,c:null},t0=0;A=q;b.classList.add('toca');a.play().catch(function(){});
+D.querySelectorAll('.am').forEach(function(b){var n=b.dataset.oi,m=b.querySelector('img');b.addEventListener('click',function(){para();var o=carrega(n),a=new Audio('/vivo/oi-'+n+'.mp3?v=2'),q={a:a,b:b,m:m,c:null},t0=0;A=q;b.classList.add('toca');a.play().catch(function(){});
 function passo(){if(A!==q)return;R=requestAnimationFrame(passo);if(!o.i.complete||!o.i.naturalWidth)return;var agora=performance.now();if(!q.c){var c=D.createElement('canvas');c.width=o.w;c.height=o.h;c.style.cssText=m.style.cssText;m.parentNode.appendChild(c);q.c=c;q.x=c.getContext('2d');m.style.visibility='hidden';t0=agora-a.currentTime*1000;}
 var t=a.currentTime>0&&!a.ended?a.currentTime:(agora-t0)/1000;if(a.currentTime>0&&!a.ended)t0=agora-t*1000;var f=Math.floor(t*12.5);if(f>=o.n)return para();if(f!==q.f){q.f=f;q.x.clearRect(0,0,o.w,o.h);q.x.drawImage(o.i,f%8*o.w,Math.floor(f/8)*o.h,o.w,o.h,0,0,o.w,o.h);}}
 R=requestAnimationFrame(passo);});});
@@ -370,7 +370,7 @@ document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length
 document.addEventListener('contextmenu',function(e){if(!e.target.closest('input,textarea'))e.preventDefault();});
 document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e.target.tagName==='A')e.preventDefault();});})();</script>
 <script src="/juju.js?v=2" defer></script>
-<script src="/vivo.js?v=10" defer></script>
+<script src="/vivo.js?v=11" defer></script>
 <script src="/passeio.js?v=5" defer></script>
 <script src="/rola.js?v=5" defer></script>
 <script src="/newsletter.js?v=2" defer></script>
