@@ -60,7 +60,7 @@ function avulso(img,o){var cv=D.createElement('canvas'),cx=cv.getContext('2d'),b
     b.anima(dt,0);cx.setTransform(q,0,0,q,0,0);cx.clearRect(0,0,W,H);b.des(cx,o.x,o.y,o.s,o.sombra);});return b;}
 /* ---------- Brinque com o Juju ---------- */
 function campo(cv){var cx=cv.getContext('2d'),b=new Boneco(),W=0,H=0,s=.5,chao=0,fundo=null,x=0,tx=0,acao='',t0=0,nar=0,ocio=0,part=[],GR=[],jogo=null,LN='theo murilo chico felipe liz lizp'.split(' '),DU=[['theo','murilo'],['chico','felipe'],['liz','lizp']],NM={theo:'Theo',murilo:'Murilo',chico:'Chico',felipe:'Felipe',liz:'Liz Santana',lizp:'Liz Pinho'},IMG={},T=0,aviso=D.getElementById('campo-fala'),bot=D.querySelectorAll('[data-faz]'),primeiro=true,nuv=0,dq=0;
-  ['moita','nuvem'].forEach(function(n){var i=new Image();i.src='/v2/'+n+'.webp?v=2';IMG[n]=i;});LN.forEach(function(n){['f','a'].forEach(function(q){var i=new Image();i.src='/v2/'+n+'-'+q+'.webp?v=5';IMG[n+q]=i;});});
+  ['moita','nuvem'].forEach(function(n){var i=new Image();i.src='/v2/'+n+'.webp?v=2';IMG[n]=i;});LN.forEach(function(n){['f','a'].forEach(function(q){var i=new Image();i.src='/v2/'+n+'-'+q+'.webp?v=6';IMG[n+q]=i;});});
   var moi=[0,1].map(function(i){return {lado:i,sc:new Mola(1,190,17),tr:0,quem:null,h:new Mola(0,150,14),fora:0};}),fila=[];
   function diz(tx_){if(aviso.textContent!==tx_){aviso.textContent=tx_;aviso.classList.remove('pp');void aviso.offsetWidth;aviso.classList.add('pp');}}
   function mx(i){return W*(i?.835:.165);}

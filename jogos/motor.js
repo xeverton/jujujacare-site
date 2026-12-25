@@ -27,7 +27,7 @@ var IM = {};
 function carrega(ns) {
   return Promise.all(ns.map(function (n) {
     if (IM[n]) return IM[n].p; var o = IM[n] = { i: new Image() };
-    o.p = new Promise(function (r) { o.i.onload = function () { (o.i.decode ? o.i.decode() : Promise.resolve()).then(r, r); }; o.i.onerror = r; }); o.i.src = 'v3/' + n + '.webp?v=' + (/^cena/.test(n) ? 5 : /^juju|^[ta]-|^bola|-costas|-pat$/.test(n) ? 3 : 2); return o.p;
+    o.p = new Promise(function (r) { o.i.onload = function () { (o.i.decode ? o.i.decode() : Promise.resolve()).then(r, r); }; o.i.onerror = r; }); o.i.src = 'v3/' + n + '.webp?v=' + (/^cena/.test(n) ? 5 : /^[ta]-/.test(n) ? 4 : /^juju|^bola|-costas|-pat$/.test(n) ? 3 : 2); return o.p;
   }));
 }
 function sp(n, x, y, s, f, o) {
@@ -91,7 +91,7 @@ var som = {
 var VZ = new Audio(), FILA = [], FALANDO = false, ULT = null; VZ.preload = 'auto';
 function falar() { FILA = [].slice.call(arguments).filter(Boolean); prox(); }
 function depois(k) { if (FALANDO) FILA.push(k); else falar(k); }
-function prox() { var k = FILA.shift(); if (!k) { FALANDO = false; return; } if (MUDO) { FALANDO = false; FILA = []; return; } FALANDO = true; VZ.src = 'som/' + k + '.mp3?v=4'; var p = VZ.play(); if (p) p.catch(function () { FALANDO = false; }); }
+function prox() { var k = FILA.shift(); if (!k) { FALANDO = false; return; } if (MUDO) { FALANDO = false; FILA = []; return; } FALANDO = true; VZ.src = 'som/' + k + '.mp3?v=5'; var p = VZ.play(); if (p) p.catch(function () { FALANDO = false; }); }
 VZ.onended = prox; VZ.onerror = prox;
 function calar() { FILA = []; FALANDO = false; try { VZ.pause(); } catch (e) {} }
 function mudo() { MUDO = !MUDO; guarda('jj2_mudo', MUDO); if (MG) MG.gain.value = MUDO ? 0 : 1; if (MUDO) calar(); $('#b-som').setAttribute('aria-pressed', MUDO); $('#b-som').className = 'rd' + (MUDO ? ' off' : ''); }

@@ -1,1 +1,742 @@
-{"oi": ["Oi, amiguinho! Eu sou o Juju Jacaré! Vamos brincar? Escolha um jogo!", 3.96], "i_memoria": ["Vamos jogar memória! Toque em duas cartas. Se as figuras forem iguais, você ganha uma estrela!", 5.06], "q_cor": ["Qual é a cor?", 0.56], "q_quantos": ["Quantos tem?", 0.53], "c_maca": ["É vermelho!", 0.64], "c_sol": ["É amarelo!", 0.66], "c_ceu": ["É azul!", 0.48], "c_juju": ["É verde!", 0.71], "c_laranja": ["É laranja!", 0.61], "c_uva": ["É roxo!", 0.51], "c_nuvem": ["É branco!", 0.6], "c_carvao": ["É preto!", 0.6], "c_flor": ["É rosa!", 0.53], "n1": ["É um só!", 0.63], "n2": ["Dois!", 0.46], "n3": ["Três!", 0.47], "n4": ["Quatro!", 0.43], "n5": ["Cinco!", 0.53], "n6": ["Seis!", 0.48], "ok1": ["Muito bem!", 0.63], "ok2": ["Isso mesmo!", 0.76], "ok3": ["Você acertou!", 0.75], "ok4": ["Uau, que legal!", 0.93], "no1": ["Quase! Tente de novo!", 1.15], "no2": ["Hum, não é esse. Tenta outro!", 1.75], "win": ["Parabéns! Você conseguiu! Vamos jogar de novo?", 2.83], "m_par": ["Achou o par!", 0.65], "b_fim": ["Que banho divertido!", 1.07], "p_salvo": ["Que desenho lindo! Ficou salvo!", 1.66], "q_sombra": ["Qual é a sombra?", 0.75], "f_circulo": ["Cadê o círculo?", 0.9], "f_quadrado": ["Cadê o quadrado?", 0.89], "f_triangulo": ["Cadê o triângulo?", 1.07], "f_estrela": ["Cadê a estrela?", 0.92], "f_coracao": ["Cadê o coração?", 0.92], "q_fim": ["Montou! Que figura bonita!", 1.69], "c_marrom": ["É marrom!", 0.58], "n7": ["Sete!", 0.47], "n8": ["Oito!", 0.41], "n9": ["Nove!", 0.46], "n10": ["Dez!", 0.39], "f_losango": ["Cadê o losango?", 0.87], "f_oval": ["Cadê o oval?", 0.7], "f_retangulo": ["Cadê o retângulo?", 1.01], "lv_up": ["Uau! Subiu de nível! Agora ficou mais difícil!", 2.94], "q_peca": ["Encaixou!", 0.65], "oi2": ["Oi, amiguinho! Escolha uma brincadeira!", 2.39], "i_barco": ["Vamos passear de barquinho! Arraste o dedo para cima e para baixo e pegue as estrelas!", 4.99], "barco_fim": ["Que passeio gostoso!", 1.22], "i_pinguim": ["Escorrega, pinguim! Toque na tela para pular e pegue os peixinhos!", 3.99], "ping_fim": ["Que escorregão gostoso!", 1.38], "i_esconde": ["Os bichinhos se esconderam na moita! Toque no bichinho que eu pedir!", 3.46], "i_pegadas": ["Olha as pegadas na areia! Quem será que passou por aqui?", 2.92], "quempassou": ["E agora, quem passou por aqui?", 1.62], "naofoi": ["Não foi! Olhe a pegada de novo!", 1.86], "i_banho2": ["Quanta lama! Passe o dedo na sujeira, para o elefante jogar água!", 3.48], "limpo": ["Limpinho e cheiroso!", 1.31], "i_macaco": ["O macaco está com fome! Toque nas frutas que ele pedir!", 3.2], "delicia": ["Que delícia!", 0.7], "outra": ["Essa não! Olhe o pedido do macaco!", 2.16], "i_bolhas2": ["Olha quantas bolhas! Estoure só as bolhas que eu pedir!", 3.09], "i_banda": ["Vamos montar uma banda! Toque nos bichinhos para eles começarem a tocar!", 3.81], "banda_fim": ["Uau! A banda está completa!", 1.83], "i_pintar2": ["Escolha um desenho, depois escolha uma cor e toque para pintar!", 3.62], "i_quebra2": ["Vamos montar o quebra-cabeça! Arraste as pecinhas até o lugar certo!", 4.41], "cade_macaco": ["Cadê o macaco?", 0.93], "achou_macaco": ["Achou o macaco!", 0.97], "esse_macaco": ["Esse é o macaco!", 1.07], "foi_macaco": ["Foi o macaco!", 0.88], "veio_macaco": ["Olha! O macaco veio passear com a gente!", 2.48], "cade_elefante": ["Cadê o elefante?", 1.01], "achou_elefante": ["Achou o elefante!", 1.01], "esse_elefante": ["Esse é o elefante!", 1.09], "foi_elefante": ["Foi o elefante!", 1.04], "veio_elefante": ["Olha! O elefante veio passear com a gente!", 2.6], "cade_girafa": ["Cadê a girafa?", 0.95], "achou_girafa": ["Achou a girafa!", 1.0], "esse_girafa": ["Essa é a girafa!", 1.16], "foi_girafa": ["Foi a girafa!", 0.81], "veio_girafa": ["Olha! A girafa veio passear com a gente!", 2.41], "cade_tartaruga": ["Cadê a tartaruga?", 1.23], "achou_tartaruga": ["Achou a tartaruga!", 1.18], "esse_tartaruga": ["Essa é a tartaruga!", 1.16], "foi_tartaruga": ["Foi a tartaruga!", 1.11], "veio_tartaruga": ["Olha! A tartaruga veio passear com a gente!", 2.39], "cade_pinguim": ["Cadê o pinguim?", 0.95], "achou_pinguim": ["Achou o pinguim!", 0.88], "esse_pinguim": ["Esse é o pinguim!", 0.97], "foi_pinguim": ["Foi o pinguim!", 0.86], "veio_pinguim": ["Olha! O pinguim veio passear com a gente!", 2.37], "cade_caranguejo": ["Cadê o caranguejo?", 1.0], "achou_caranguejo": ["Achou o caranguejo!", 1.11], "esse_caranguejo": ["Esse é o caranguejo!", 1.04], "foi_caranguejo": ["Foi o caranguejo!", 0.95], "veio_caranguejo": ["Olha! O caranguejo veio passear com a gente!", 2.44], "cade_juju": ["Cadê o Juju?", 0.82], "achou_juju": ["Achou o Juju!", 0.81], "esse_juju": ["Esse é o Juju!", 0.97], "foi_juju": ["Foi o Juju!", 0.63], "quer_banana_1": ["O macaco quer uma banana!", 1.55], "quer_banana_2": ["O macaco quer duas bananas!", 1.93], "quer_banana_3": ["O macaco quer três bananas!", 1.88], "quer_banana_4": ["O macaco quer quatro bananas!", 2.06], "quer_banana_5": ["O macaco quer cinco bananas!", 1.93], "quer_banana_6": ["O macaco quer seis bananas!", 1.93], "quer_maca_1": ["O macaco quer uma maçã!", 1.45], "quer_maca_2": ["O macaco quer duas maçãs!", 1.95], "quer_maca_3": ["O macaco quer três maçãs!", 1.83], "quer_maca_4": ["O macaco quer quatro maçãs!", 2.09], "quer_maca_5": ["O macaco quer cinco maçãs!", 1.88], "quer_maca_6": ["O macaco quer seis maçãs!", 1.88], "quer_laranja_1": ["O macaco quer uma laranja!", 1.6], "quer_laranja_2": ["O macaco quer duas laranjas!", 1.88], "quer_laranja_3": ["O macaco quer três laranjas!", 1.9], "quer_laranja_4": ["O macaco quer quatro laranjas!", 1.97], "quer_laranja_5": ["O macaco quer cinco laranjas!", 1.95], "quer_laranja_6": ["O macaco quer seis laranjas!", 1.88], "quer_pera_1": ["O macaco quer uma pera!", 1.44], "quer_pera_2": ["O macaco quer duas peras!", 1.83], "quer_pera_3": ["O macaco quer três peras!", 2.0], "quer_pera_4": ["O macaco quer quatro peras!", 1.93], "quer_pera_5": ["O macaco quer cinco peras!", 1.88], "quer_pera_6": ["O macaco quer seis peras!", 1.93], "quer_morango_1": ["O macaco quer um morango!", 1.39], "quer_morango_2": ["O macaco quer dois morangos!", 1.76], "quer_morango_3": ["O macaco quer três morangos!", 2.02], "quer_morango_4": ["O macaco quer quatro morangos!", 1.95], "quer_morango_5": ["O macaco quer cinco morangos!", 2.02], "quer_morango_6": ["O macaco quer seis morangos!", 1.88], "bol_vermelho": ["Agora, estoure as bolhas vermelhas!", 2.29], "bol_azul": ["Agora, estoure as bolhas azuis!", 2.11], "bol_amarelo": ["Agora, estoure as bolhas amarelas!", 2.46], "bol_verde": ["Agora, estoure as bolhas verdes!", 2.06], "bol_laranja": ["Agora, estoure as bolhas laranjas!", 2.13], "bol_roxo": ["Agora, estoure as bolhas roxas!", 2.11], "bol_rosa": ["Agora, estoure as bolhas rosas!", 2.02], "bof_circulo": ["Agora, estoure os círculos!", 1.81], "bof_quadrado": ["Agora, estoure os quadrados!", 2.04], "bof_triangulo": ["Agora, estoure os triângulos!", 1.93], "bof_estrela": ["Agora, estoure as estrelas!", 1.83], "bof_coracao": ["Agora, estoure os corações!", 1.95], "um": ["Um!", 0.37], "cuidado": ["Cuidado com o tronco!", 1.21], "i_corre": ["Corre, Juju! Toque para pular, e deslize o dedo para baixo para escorregar!", 3.88], "ops": ["Opa! Quase!", 1.06], "recorde": ["Uau! Novo recorde! Você é muito rápido!", 2.9], "i_gol": ["Quando a seta apontar para o alvo, toque na tela para o Chico chutar!", 3.3], "gol_sim": ["Foi gol! Que chutão!", 1.35], "gol_nao": ["Defendi! Tenta outra vez!", 1.81], "i_pat": ["Vamos de patinete com o Felipe! Toque de um lado ou do outro para desviar!", 3.9], "pat_fim": ["Chegamos! Que passeio gostoso!", 2.0], "quem_corre": ["Quem vai correr hoje?", 1.09], "cade_theo": ["Cadê o Theo?", 0.81], "achou_theo": ["Achou o Theo! Muito bem!", 1.65], "esse_theo": ["Esse é o Theo!", 0.93], "cade_murilo": ["Cadê o Murilo?", 0.85], "achou_murilo": ["Achou o Murilo!", 0.97], "esse_murilo": ["Esse é o Murilo!", 1.0], "cade_chico": ["Cadê o Chico?", 0.86], "achou_chico": ["Achou o Chico!", 0.9], "esse_chico": ["Esse é o Chico!", 1.0], "cade_felipe": ["Cadê o Felipe?", 0.93], "achou_felipe": ["Achou o Felipe!", 1.0], "esse_felipe": ["Esse é o Felipe!", 0.93], "cade_liz": ["Cadê a Liz Santana?", 1.25], "achou_liz": ["Achou a Liz Santana!", 1.23], "esse_liz": ["Essa é a Liz Santana!", 1.39], "cade_lizp": ["Cadê a Liz Pinho?", 1.09], "achou_lizp": ["Achou a Liz Pinho!", 1.04], "esse_lizp": ["Essa é a Liz Pinho!", 1.11], "gol_alvo": ["Acertou o alvo! Que chute lindo!", 2.09], "gol_fora": ["Quase! Tenta outra vez!", 1.53], "gol_fim": ["Você é o craque do time! Parabéns!", 2.09], "i_est": ["Vamos contar as estrelas com o Murilo! Toque nos números, na ordem certa!", 3.83], "est_prox": ["Mais um desenho no céu!", 1.39], "des_casa": ["Olha! É uma casa!", 1.33], "des_coracao": ["Olha! É um coração!", 1.41], "des_peixe": ["Olha! É um peixe!", 1.32], "des_barco": ["Olha! É um barco!", 1.3], "des_foguete": ["Olha! É um foguete!", 1.23], "des_coroa": ["Olha! É uma coroa!", 1.3], "des_estrela": ["Olha! É uma estrela!", 1.39], "des_borboleta": ["Olha! É uma borboleta!", 1.57], "des_pipa": ["Olha! É uma pipa!", 1.3], "des_arvore": ["Olha! É uma árvore!", 1.23]}
+{
+"oi": [
+"Oi, amiguinho! Eu sou o Juju Jacaré! Vamos brincar? Escolha um jogo!",
+3.96
+],
+"i_memoria": [
+"Vamos jogar memória! Toque em duas cartas. Se as figuras forem iguais, você ganha uma estrela!",
+5.06
+],
+"q_cor": [
+"Qual é a cor?",
+0.56
+],
+"q_quantos": [
+"Quantos tem?",
+0.53
+],
+"c_maca": [
+"É vermelho!",
+0.64
+],
+"c_sol": [
+"É amarelo!",
+0.66
+],
+"c_ceu": [
+"É azul!",
+0.48
+],
+"c_juju": [
+"É verde!",
+0.71
+],
+"c_laranja": [
+"É laranja!",
+0.61
+],
+"c_uva": [
+"É roxo!",
+0.51
+],
+"c_nuvem": [
+"É branco!",
+0.6
+],
+"c_carvao": [
+"É preto!",
+0.6
+],
+"c_flor": [
+"É rosa!",
+0.53
+],
+"n1": [
+"É um só!",
+0.63
+],
+"n2": [
+"Dois!",
+0.46
+],
+"n3": [
+"Três!",
+0.47
+],
+"n4": [
+"Quatro!",
+0.43
+],
+"n5": [
+"Cinco!",
+0.53
+],
+"n6": [
+"Seis!",
+0.48
+],
+"ok1": [
+"Muito bem!",
+0.63
+],
+"ok2": [
+"Isso mesmo!",
+0.76
+],
+"ok3": [
+"Você acertou!",
+0.75
+],
+"ok4": [
+"Uau, que legal!",
+0.93
+],
+"no1": [
+"Quase! Tente de novo!",
+1.15
+],
+"no2": [
+"Hum, não é esse. Tenta outro!",
+1.75
+],
+"win": [
+"Parabéns! Você conseguiu! Vamos jogar de novo?",
+2.83
+],
+"m_par": [
+"Achou o par!",
+0.65
+],
+"b_fim": [
+"Que banho divertido!",
+1.07
+],
+"p_salvo": [
+"Que desenho lindo! Ficou salvo!",
+1.66
+],
+"q_sombra": [
+"Qual é a sombra?",
+0.75
+],
+"f_circulo": [
+"Cadê o círculo?",
+0.9
+],
+"f_quadrado": [
+"Cadê o quadrado?",
+0.89
+],
+"f_triangulo": [
+"Cadê o triângulo?",
+1.07
+],
+"f_estrela": [
+"Cadê a estrela?",
+0.92
+],
+"f_coracao": [
+"Cadê o coração?",
+0.92
+],
+"q_fim": [
+"Montou! Que figura bonita!",
+1.69
+],
+"c_marrom": [
+"É marrom!",
+0.58
+],
+"n7": [
+"Sete!",
+0.47
+],
+"n8": [
+"Oito!",
+0.41
+],
+"n9": [
+"Nove!",
+0.46
+],
+"n10": [
+"Dez!",
+0.39
+],
+"f_losango": [
+"Cadê o losango?",
+0.87
+],
+"f_oval": [
+"Cadê o oval?",
+0.7
+],
+"f_retangulo": [
+"Cadê o retângulo?",
+1.01
+],
+"lv_up": [
+"Uau! Subiu de nível! Agora ficou mais difícil!",
+2.94
+],
+"q_peca": [
+"Encaixou!",
+0.65
+],
+"oi2": [
+"Oi, amiguinho! Escolha uma brincadeira!",
+2.39
+],
+"i_barco": [
+"Vamos passear de barquinho! Arraste o dedo para cima e para baixo e pegue as estrelas!",
+4.99
+],
+"barco_fim": [
+"Que passeio gostoso!",
+1.22
+],
+"i_pinguim": [
+"Escorrega, pinguim! Toque na tela para pular e pegue os peixinhos!",
+3.99
+],
+"ping_fim": [
+"Que escorregão gostoso!",
+1.38
+],
+"i_esconde": [
+"A turma se escondeu na moita! Toque em quem eu pedir!",
+3.11
+],
+"i_pegadas": [
+"Olha as pegadas na areia! Quem será que passou por aqui?",
+2.92
+],
+"quempassou": [
+"E agora, quem passou por aqui?",
+1.62
+],
+"naofoi": [
+"Não foi esse! Tenta outro!",
+1.72
+],
+"i_banho2": [
+"Quanta lama! Passe o dedo na sujeira, para o elefante jogar água!",
+3.48
+],
+"limpo": [
+"Limpinho e cheiroso!",
+1.31
+],
+"i_macaco": [
+"O macaco está com fome! Toque nas frutas que ele pedir!",
+3.2
+],
+"delicia": [
+"Que delícia!",
+0.7
+],
+"outra": [
+"Essa não! Olhe o pedido do macaco!",
+2.16
+],
+"i_bolhas2": [
+"Olha quantas bolhas! Estoure só as bolhas que eu pedir!",
+3.09
+],
+"i_banda": [
+"Vamos montar uma banda! Toque nos bichinhos para eles começarem a tocar!",
+3.81
+],
+"banda_fim": [
+"Uau! A banda está completa!",
+1.83
+],
+"i_pintar2": [
+"Escolha um desenho, depois escolha uma cor e toque para pintar!",
+3.62
+],
+"i_quebra2": [
+"Vamos montar o quebra-cabeça! Arraste as pecinhas até o lugar certo!",
+4.41
+],
+"cade_macaco": [
+"Cadê o macaco?",
+0.93
+],
+"achou_macaco": [
+"Achou o macaco!",
+0.97
+],
+"esse_macaco": [
+"Esse é o macaco!",
+1.07
+],
+"foi_macaco": [
+"Foi o macaco!",
+0.88
+],
+"veio_macaco": [
+"Olha! O macaco veio passear com a gente!",
+2.48
+],
+"cade_elefante": [
+"Cadê o elefante?",
+1.01
+],
+"achou_elefante": [
+"Achou o elefante!",
+1.01
+],
+"esse_elefante": [
+"Esse é o elefante!",
+1.09
+],
+"foi_elefante": [
+"Foi o elefante!",
+1.04
+],
+"veio_elefante": [
+"Olha! O elefante veio passear com a gente!",
+2.6
+],
+"cade_girafa": [
+"Cadê a girafa?",
+0.95
+],
+"achou_girafa": [
+"Achou a girafa!",
+1.0
+],
+"esse_girafa": [
+"Essa é a girafa!",
+1.16
+],
+"foi_girafa": [
+"Foi a girafa!",
+0.81
+],
+"veio_girafa": [
+"Olha! A girafa veio passear com a gente!",
+2.41
+],
+"cade_tartaruga": [
+"Cadê a tartaruga?",
+1.23
+],
+"achou_tartaruga": [
+"Achou a tartaruga!",
+1.18
+],
+"esse_tartaruga": [
+"Essa é a tartaruga!",
+1.16
+],
+"foi_tartaruga": [
+"Foi a tartaruga!",
+1.11
+],
+"veio_tartaruga": [
+"Olha! A tartaruga veio passear com a gente!",
+2.39
+],
+"cade_pinguim": [
+"Cadê o pinguim?",
+0.95
+],
+"achou_pinguim": [
+"Achou o pinguim!",
+0.88
+],
+"esse_pinguim": [
+"Esse é o pinguim!",
+0.97
+],
+"foi_pinguim": [
+"Foi o pinguim!",
+0.86
+],
+"veio_pinguim": [
+"Olha! O pinguim veio passear com a gente!",
+2.37
+],
+"cade_caranguejo": [
+"Cadê o caranguejo?",
+1.0
+],
+"achou_caranguejo": [
+"Achou o caranguejo!",
+1.11
+],
+"esse_caranguejo": [
+"Esse é o caranguejo!",
+1.04
+],
+"foi_caranguejo": [
+"Foi o caranguejo!",
+0.95
+],
+"veio_caranguejo": [
+"Olha! O caranguejo veio passear com a gente!",
+2.44
+],
+"cade_juju": [
+"Cadê o Juju?",
+0.82
+],
+"achou_juju": [
+"Achou o Juju!",
+0.81
+],
+"esse_juju": [
+"Esse é o Juju!",
+0.97
+],
+"foi_juju": [
+"Foi o Juju!",
+0.63
+],
+"quer_banana_1": [
+"O macaco quer uma banana!",
+1.55
+],
+"quer_banana_2": [
+"O macaco quer duas bananas!",
+1.93
+],
+"quer_banana_3": [
+"O macaco quer três bananas!",
+1.88
+],
+"quer_banana_4": [
+"O macaco quer quatro bananas!",
+2.06
+],
+"quer_banana_5": [
+"O macaco quer cinco bananas!",
+1.93
+],
+"quer_banana_6": [
+"O macaco quer seis bananas!",
+1.93
+],
+"quer_maca_1": [
+"O macaco quer uma maçã!",
+1.45
+],
+"quer_maca_2": [
+"O macaco quer duas maçãs!",
+1.95
+],
+"quer_maca_3": [
+"O macaco quer três maçãs!",
+1.83
+],
+"quer_maca_4": [
+"O macaco quer quatro maçãs!",
+2.09
+],
+"quer_maca_5": [
+"O macaco quer cinco maçãs!",
+1.88
+],
+"quer_maca_6": [
+"O macaco quer seis maçãs!",
+1.88
+],
+"quer_laranja_1": [
+"O macaco quer uma laranja!",
+1.6
+],
+"quer_laranja_2": [
+"O macaco quer duas laranjas!",
+1.88
+],
+"quer_laranja_3": [
+"O macaco quer três laranjas!",
+1.9
+],
+"quer_laranja_4": [
+"O macaco quer quatro laranjas!",
+1.97
+],
+"quer_laranja_5": [
+"O macaco quer cinco laranjas!",
+1.95
+],
+"quer_laranja_6": [
+"O macaco quer seis laranjas!",
+1.88
+],
+"quer_pera_1": [
+"O macaco quer uma pera!",
+1.44
+],
+"quer_pera_2": [
+"O macaco quer duas peras!",
+1.83
+],
+"quer_pera_3": [
+"O macaco quer três peras!",
+2.0
+],
+"quer_pera_4": [
+"O macaco quer quatro peras!",
+1.93
+],
+"quer_pera_5": [
+"O macaco quer cinco peras!",
+1.88
+],
+"quer_pera_6": [
+"O macaco quer seis peras!",
+1.93
+],
+"quer_morango_1": [
+"O macaco quer um morango!",
+1.39
+],
+"quer_morango_2": [
+"O macaco quer dois morangos!",
+1.76
+],
+"quer_morango_3": [
+"O macaco quer três morangos!",
+2.02
+],
+"quer_morango_4": [
+"O macaco quer quatro morangos!",
+1.95
+],
+"quer_morango_5": [
+"O macaco quer cinco morangos!",
+2.02
+],
+"quer_morango_6": [
+"O macaco quer seis morangos!",
+1.88
+],
+"bol_vermelho": [
+"Agora, estoure as bolhas vermelhas!",
+2.29
+],
+"bol_azul": [
+"Agora, estoure as bolhas azuis!",
+2.11
+],
+"bol_amarelo": [
+"Agora, estoure as bolhas amarelas!",
+2.46
+],
+"bol_verde": [
+"Agora, estoure as bolhas verdes!",
+2.06
+],
+"bol_laranja": [
+"Agora, estoure as bolhas laranjas!",
+2.13
+],
+"bol_roxo": [
+"Agora, estoure as bolhas roxas!",
+2.11
+],
+"bol_rosa": [
+"Agora, estoure as bolhas rosas!",
+2.02
+],
+"bof_circulo": [
+"Agora, estoure os círculos!",
+1.81
+],
+"bof_quadrado": [
+"Agora, estoure os quadrados!",
+2.04
+],
+"bof_triangulo": [
+"Agora, estoure os triângulos!",
+1.93
+],
+"bof_estrela": [
+"Agora, estoure as estrelas!",
+1.83
+],
+"bof_coracao": [
+"Agora, estoure os corações!",
+1.95
+],
+"um": [
+"Um!",
+0.37
+],
+"cuidado": [
+"Desvia da madeira!",
+1.04
+],
+"i_corre": [
+"Corre, Juju! Toque para pular, e deslize o dedo para baixo para escorregar!",
+3.88
+],
+"ops": [
+"Quase! Vamos de novo!",
+1.25
+],
+"recorde": [
+"Uau! Novo recorde! Você é muito rápido!",
+2.9
+],
+"i_gol": [
+"Quando a seta apontar para o alvo, toque na tela para o Chico chutar!",
+3.3
+],
+"gol_sim": [
+"Foi gol! Que chutão!",
+1.35
+],
+"gol_nao": [
+"Defendi! Tenta outra vez!",
+1.81
+],
+"i_pat": [
+"Vamos de patinete com o Felipe! Toque de um lado ou do outro para desviar!",
+3.9
+],
+"pat_fim": [
+"Chegamos! Que passeio gostoso!",
+2.0
+],
+"quem_corre": [
+"Quem vai correr hoje?",
+1.09
+],
+"cade_theo": [
+"Cadê o Theo?",
+0.81
+],
+"achou_theo": [
+"Achou o Theo! Muito bem!",
+1.65
+],
+"esse_theo": [
+"Esse é o Theo!",
+0.93
+],
+"cade_murilo": [
+"Cadê o Murilo?",
+0.85
+],
+"achou_murilo": [
+"Achou o Murilo!",
+0.97
+],
+"esse_murilo": [
+"Esse é o Murilo!",
+1.0
+],
+"cade_chico": [
+"Cadê o Chico?",
+0.86
+],
+"achou_chico": [
+"Achou o Chico!",
+0.9
+],
+"esse_chico": [
+"Esse é o Chico!",
+1.0
+],
+"cade_felipe": [
+"Cadê o Felipe?",
+0.93
+],
+"achou_felipe": [
+"Achou o Felipe!",
+1.0
+],
+"esse_felipe": [
+"Esse é o Felipe!",
+0.93
+],
+"cade_liz": [
+"Cadê a Liz Santana?",
+1.25
+],
+"achou_liz": [
+"Achou a Liz Santana!",
+1.23
+],
+"esse_liz": [
+"Essa é a Liz Santana!",
+1.39
+],
+"cade_lizp": [
+"Cadê a Liz Pinho?",
+1.09
+],
+"achou_lizp": [
+"Achou a Liz Pinho!",
+1.04
+],
+"esse_lizp": [
+"Essa é a Liz Pinho!",
+1.11
+],
+"gol_alvo": [
+"Acertou o alvo! Que chute lindo!",
+2.09
+],
+"gol_fora": [
+"Foi pra fora! Tenta outra vez!",
+2.06
+],
+"gol_fim": [
+"Você é o craque do time! Parabéns!",
+2.09
+],
+"i_est": [
+"Vamos contar as estrelas com o Murilo! Toque nos números, na ordem certa!",
+3.83
+],
+"est_prox": [
+"Mais um desenho no céu!",
+1.39
+],
+"des_casa": [
+"Olha! É uma casa!",
+1.33
+],
+"des_coracao": [
+"Olha! É um coração!",
+1.41
+],
+"des_peixe": [
+"Olha! É um peixe!",
+1.32
+],
+"des_barco": [
+"Olha! É um barco!",
+1.3
+],
+"des_foguete": [
+"Olha! É um foguete!",
+1.23
+],
+"des_coroa": [
+"Olha! É uma coroa!",
+1.3
+],
+"des_estrela": [
+"Olha! É uma estrela!",
+1.39
+],
+"des_borboleta": [
+"Olha! É uma borboleta!",
+1.57
+],
+"des_pipa": [
+"Olha! É uma pipa!",
+1.3
+],
+"des_arvore": [
+"Olha! É uma árvore!",
+1.23
+]
+}
