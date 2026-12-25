@@ -58,7 +58,7 @@ BICHOS = ['pinguim-pe', 'macaco', 'girafa', 'tartaruga', 'elefante', 'lia', 'the
 
 
 def cab(titulo, texto, bicho):
-    return f'<header class="cab"><div class="wrap"><div><h1>{html.escape(titulo)}</h1><p>{html.escape(texto)}</p></div><img class="bicho boia" src="/v2/{bicho}.webp" alt=""></div>{ONDA}</header>'
+    return f'<header class="cab"><div class="wrap"><div><h1>{html.escape(titulo)}</h1><p>{html.escape(texto)}</p></div><img class="bicho boia" src="/v2/{bicho}.webp?v=2" alt=""></div>{ONDA}</header>'
 
 
 SAME = ['https://www.youtube.com/@Jujujacare', 'https://www.instagram.com/canaljujujacare/', 'https://www.tiktok.com/@canaljujujacare',
@@ -87,9 +87,10 @@ def head(title, desc, url, img, extra_ld):
 <nav class="topo pg"><div class="wrap"><a class="lg" href="/"><img src="/img/logo-juju.webp?v=3" width="640" height="241" alt="Juju Jacaré – página inicial"></a><ul><li><a href="/#clipes">Clipes</a></li><li><a href="/musicas/">Letras</a></li><li><a href="/colorir/">Colorir</a></li><li><a href="/sobre/">Sobre</a></li></ul><div class="navr"><a class="btn vio" href="/jogos/">Jogos</a></div></div></nav>'''
 
 
+VIVO = '<script src="/juju.js?v=1" defer></script><script src="/vivo.js?v=1" defer></script>'  # Juju que se mexe (só onde ele aparece no topo)
 FOOT = '''<footer class="pe"><p>© 2026 Juju Jacaré · Músicas infantis animadas · <a href="/sobre/">Sobre o Juju Jacaré</a> · <a href="/privacidade.html">Política de Privacidade</a></p></footer>
 <script>document.querySelectorAll('.vid[data-id]').forEach(function(v){v.addEventListener('click',function(){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.id+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Clipe"></iframe>';});});</script>
-<script src="/rola.js?v=1" defer></script><script src="/newsletter.js" defer></script>
+{VIVO}<script src="/rola.js?v=2" defer></script><script src="/newsletter.js?v=2" defer></script>
 </body></html>'''
 
 for m in DADOS:
@@ -142,7 +143,7 @@ for m in DADOS:
 </article>
 <h2>Outras músicas do Juju Jacaré</h2><ul class="lista">{outras}</ul></main>''' + FOOT
     os.makedirs(os.path.join(ROOT, 'musicas', m['slug']), exist_ok=True)
-    open(os.path.join(ROOT, 'musicas', m['slug'], 'index.html'), 'w', encoding='utf-8').write(pg)
+    open(os.path.join(ROOT, 'musicas', m['slug'], 'index.html'), 'w', encoding='utf-8').write(pg.replace('{VIVO}', VIVO if 'class="bicho boia" src="/v2/juju-oi' in pg else ''))
     urls.append((url, '0.8'))
 
 # índice das letras
@@ -154,7 +155,7 @@ pg = head('Letras de Músicas Infantis com Clipes | Juju Jacaré',
           SITE + '/musicas/', SITE + '/og-juju.jpg', ld) + f'''
 {cab('Letras das músicas do Juju', 'Escolha uma música para ver a letra e cantar junto com o clipe.', 'juju-oi-1')}<main class="pg lg">
 <ul class="lista">{lista}</ul></main>''' + FOOT
-open(os.path.join(ROOT, 'musicas', 'index.html'), 'w', encoding='utf-8').write(pg)
+open(os.path.join(ROOT, 'musicas', 'index.html'), 'w', encoding='utf-8').write(pg.replace('{VIVO}', VIVO if 'class="bicho boia" src="/v2/juju-oi' in pg else ''))
 
 # ---------- página /sobre/ (entidade citável) ----------
 import subprocess
@@ -189,7 +190,7 @@ pg = head('Sobre o Juju Jacaré – Quem é, Quem Criou e Onde Ouvir | Juju Jaca
 <h2>Onde encontrar o Juju</h2><ul>{''.join(f'<li><a href="{u}" rel="me noopener" target="_blank">{n}</a></li>' for n, u in zip(['YouTube', 'Instagram', 'TikTok', 'Spotify', 'Apple Music', 'Deezer', 'YouTube Music'], SAME))}</ul>
 </article></main>""" + FOOT
 os.makedirs(os.path.join(ROOT, 'sobre'), exist_ok=True)
-open(os.path.join(ROOT, 'sobre', 'index.html'), 'w', encoding='utf-8').write(pg)
+open(os.path.join(ROOT, 'sobre', 'index.html'), 'w', encoding='utf-8').write(pg.replace('{VIVO}', VIVO if 'class="bicho boia" src="/v2/juju-oi' in pg else ''))
 
 # ---------- llms.txt (resumo do site para IAs; opcional) ----------
 open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write(

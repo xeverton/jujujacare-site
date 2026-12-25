@@ -18,6 +18,7 @@ function medidas(){W=pal.clientWidth;H=pal.clientHeight;mob=W<=700||H>W*1.1;
 /* linha do tempo do passeio: 0..1 */
 var INI=.09,SEG=.235;
 function cena(p,t){
+  window.jjP=p;
   var cy=H*(mob?.90:.90),bank=H*(mob?.617:.760),lev=0,i;
   for(i=0;i<3;i++)lev+=ez((p-(INI+SEG*i+SEG*.56))/(SEG*.24));
   /* câmera: perto do Juju, abre nas paradas (moita livre à direita) e junta todo mundo no fim */
@@ -75,7 +76,7 @@ medidas();pegadas();
 if(CALMO){cena(0,0);bichos.forEach(function(b){b.style.visibility='visible';b.style.transform='none';});moitas.forEach(function(o){o.e.style.display='none';});cards.forEach(function(c){c.style.display='none';});}
 else{p=leP();requestAnimationFrame(quadro);
   /* animações (webp) só depois que a página abriu */
-  var troca=function(){if(navigator.connection&&navigator.connection.saveData)return;var j=$('.jb'),a=new Image();a.onload=function(){j.src=a.src;};a.src='/v2/juju-barco.webp';
+  var troca=function(){if(navigator.connection&&navigator.connection.saveData)return;
     var o=new IntersectionObserver(function(L){L.forEach(function(x){if(x.isIntersecting){x.target.src=x.target.dataset.anim;o.unobserve(x.target);}});},{rootMargin:'200px'});$$('[data-anim]').forEach(function(e){o.observe(e);});};
   if(D.readyState==='complete')setTimeout(troca,300);else addEventListener('load',function(){setTimeout(troca,300);});}
 var rw=innerWidth;addEventListener('resize',function(){medidas();if(innerWidth!==rw){rw=innerWidth;pegadas();}if(CALMO)cena(0,0);});

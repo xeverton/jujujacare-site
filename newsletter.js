@@ -6,7 +6,7 @@
   function set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
   var st=get();
   var css='#jjn{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(22,64,107,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}'+
-  '#jjn.on{opacity:1}#jjn .bx{position:relative;width:100%;max-width:420px;background:#fffbea;border:4px solid #1c84bb;border-radius:30px;box-shadow:0 8px 0 #1c84bb;padding:96px 24px 22px;text-align:center;font-family:inherit;transform:translateY(30px) scale(.94);transition:transform .45s cubic-bezier(.2,.9,.3,1.3)}'+
+  '#jjn.on{opacity:1}#jjn .bx{position:relative;width:100%;max-width:420px;background:#fffbea;border:4px solid #1c84bb;border-radius:30px;box-shadow:0 8px 0 #1c84bb;padding:112px 24px 22px;text-align:center;font-family:inherit;transform:translateY(30px) scale(.94);transition:transform .45s cubic-bezier(.2,.9,.3,1.3)}'+
   '#jjn.on .bx{transform:none}#jjn img.jj{position:absolute;left:50%;top:-86px;width:170px;height:auto;transform:translateX(-50%);animation:jjb 1.6s ease-in-out infinite alternate}'+
   '@keyframes jjb{to{transform:translateX(-50%) translateY(-8px) rotate(-3deg)}}'+
   '#jjn h2{margin:0 0 6px;font-size:26px;line-height:1.15;color:#16406b}#jjn p{margin:0 0 14px;font-size:16px;color:#24405a}'+
@@ -17,10 +17,10 @@
   '#jjn .no{display:inline-block;margin-top:10px;font-size:14px;color:#4b647c;background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit}#jjn .ok{font-size:18px;color:#1d6b33;font-weight:800}#jjn .err{color:#c0392b;font-size:14px;min-height:18px;margin:-4px 0 8px}';
   function open(force){
     if(document.getElementById('jjn'))return;
-    if(document.body.classList.contains('jogando')){setTimeout(open,6000);return}
+    if(document.body.classList.contains('jogando')||(window.jjOcupado&&window.jjOcupado())){setTimeout(open,6000);return}
     var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
     var d=document.createElement('div');d.id='jjn';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Receba as novidades do Juju Jacaré');
-    d.innerHTML='<div class="bx"><img class="jj" src="/img/juju-news.webp" alt=""><button class="x" aria-label="Fechar">×</button>'+
+    d.innerHTML='<div class="bx"><img class="jj" src="/img/juju-news.webp?v=2" alt=""><button class="x" aria-label="Fechar">×</button>'+
       '<h2>Clipe novo do Juju no seu e-mail! 💌</h2><p>Papais e mamães: avisamos sempre que sair música nova do Juju Jacaré. Sem spam, só alegria. 🐊</p>'+
       '<form novalidate><input type="text" name="NOME" placeholder="Seu nome" autocomplete="given-name">'+
       '<input type="email" name="EMAIL" placeholder="Seu melhor e-mail" autocomplete="email" required>'+
