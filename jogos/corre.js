@@ -56,7 +56,7 @@
       g.it.forEach(function (i) { var x = i.x - g.x; if (x < -90 || x > W + 90) return; sp(i.n, x, y0 - i.h + 6 * sin(T * 4 + i.x), i.n === 'estrela' ? .52 : .4, 0, { rot: .12 * sin(T * 3 + i.x) }); });
       g.ob.forEach(function (o) { var x = o.x - g.x; if (x < -240 || x > W + 260) return; if (o.alto) (o.t === 'abelha' ? abelha : galho)(x, y0 - 196 + (o.t === 'abelha' ? 7 * sin(T * 5 + o.f) : 0), T + o.f); else { sombra(x, y0 + 4, o.c[3] * 1.2); sp(o.c[0], x, y0 + 6, o.c[1], T * 9 + o.f * 5, o.c[0] === 'tartaruga' ? { flip: 1 } : 0); } });
       jacare(y0); vidas(); botoes();
-      var mt = Math.floor(m); cx.textAlign = 'center'; cx.lineJoin = 'round'; escreve(mt + ' m', W / 2, TOPO + 46, 58, '#fff', '#16406b', 12); if (T > 2.8 || g.ret) escreve('Recorde: ' + max(REC, mt) + ' m', W / 2, TOPO + 92, 26, '#fff', '#16406b', 7);
+      var mt = Math.floor(m); cx.textAlign = 'center'; cx.lineJoin = 'round'; if (T > 2.8 || g.ret) escreve(mt + ' m', W / 2, TOPO + 46, 58, '#fff', '#16406b', 12); if (T > 2.8 || g.ret) escreve('Recorde: ' + max(REC, mt) + ' m', W / 2, TOPO + 92, 26, '#fff', '#16406b', 7);
       if (T < 3) { var k = T < .5 ? volta(T / .5) : 1, al = cl((3 - T) * 2); cx.globalAlpha = al; cx.save(); cx.translate(W / 2, y0 - (g.ret ? 380 : 318)); cx.scale(k, k); escreve('CORRE, JUJU!', 0, 0, g.ret ? 84 : 92, '#ffd23f', '#b3331b', 18); cx.restore(); cx.globalAlpha = 1; }
     }
   };
