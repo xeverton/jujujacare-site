@@ -35,6 +35,7 @@ Boneco.prototype.des=function(cx,x,y,s,sombra){var z=this,t=z.t,V=cl(z.v.x,-1,1)
   var f=function(q,j){return {cot:[q[0],q[1]],pun:[q[2],q[3]],a:q[4],abre:cl(q[5]),s:q[6],cima:q[7],lado:cl(z.pm[j].x,-1,1),onda:[0,1,2].map(function(k){return (z.acena*(j?0:1)+z.dan*.4)*sin(t*13-.9-k*.55)+.1*sin(t*1.7+k*.9);})};};
   var pis=max(cl(1.15-abs(t-z.pis)/.1),cl(abs(z.v.v)/9-.55),cl(z.fecha.x)),pu=z.pu+z.dan*abs(B)*14,m=cl(z.b.x);z.mao=[[x+(e[2]-380)*s,y-(794-e[3]+pu)*s],[x+(d[2]-380)*s,y-(794-d[3]+pu)*s]];
   J.desenha(cx,x,y,s,t,V,f(e,0),f(d,1),{anda:cl(z.an.x),ph:z.ph,m:m,larg:.35*sin(t*9)*(m>.1?1:0),look:[z.lx.x,z.ly.x],pisca:pis,yaw:(1-abs(V))*(.16*sin(t*1.4)+z.dan*.22*B+z.lx.x*.45),pitch:-.12*m+z.ly.x*.25,tilt:z.tilt.x+.03*sin(t*2.3)+z.dan*.05*B,incl:z.incl.x-z.dan*.05*B+z.an.x*V*.045,resp:.5+.5*sin(t*2.1),sq:cl(z.sq.x,-.16,.2),rab:z.rab.x,cach:z.cach.x,vento:z.ven.x,quad:z.quad.x,bate:z.dan?[max(0,B)*z.dan,max(0,-B)*z.dan]:[0,0],arreg:z.arr.x,feliz:cl(z.fel.x),boch:cl(z.fel.x*.8+.15*m),pulo:pu,sombra:sombra!==false});};
+window.JujuBoneco=Boneco;window.JujuPoses={p:PS,esq:esq};
 /* ---------- quem está olhando / tocando ---------- */
 var DEDO={x:0,y:0,t:-1e9};['pointermove','pointerdown'].forEach(function(n){addEventListener(n,function(e){DEDO.x=e.clientX;DEDO.y=e.clientY;DEDO.t=performance.now();},{passive:true});});
 var LACO=[],ult=0,vivo=false;function roda(ms){var dt=max(.001,min(.05,(ms-ult)/1000||.016));var bruto=ms-ult;ult=ms;if(bruto>0&&bruto<400){med=med?med*.93+bruto*.07:bruto;if(++nq>45){nq=0;if(med>27&&QL>.8){QL=.75;DPR=DP0*QL;}}}var tem=false;LACO.forEach(function(o){if(o.vis){tem=true;o.f(dt,ms);}});if(tem)requestAnimationFrame(roda);else vivo=false;}
@@ -211,7 +212,7 @@ function maquina(cv){var cx=cv.getContext('2d'),b=new Boneco(),W=0,H=0,k=1,dq=0,
 /* ---------- liga tudo ---------- */
 function inicio(){var i=D.querySelector('.passeio .jb'),c=D.getElementById('campo');
   if(i&&!CALMO)avulso(i,{w:588,h:565,x:285,y:560,s:.70,sombra:false,lado:1,guia:function(b){var p=window.jjP||0;if(p<.03||p>.95)return false;b.v.a=1;b.olha(.5,-.1);b.pose(PS.tras,PS.longe);b.tilt.a=.03*sin(b.t*2);return true;}});
-  D.querySelectorAll('.siga .jj,.bicho.boia').forEach(function(e){if(CALMO)return;var w=442,h=460;avulso(e,{w:w,h:h,x:245,y:448,s:.56,sombra:false,lado:-1,css:'aspect-ratio:442/460;'});});
+  D.querySelectorAll('.siga .jj,.bicho.boia,#oi img').forEach(function(e){if(CALMO)return;var w=442,h=460;avulso(e,{w:w,h:h,x:245,y:448,s:.56,sombra:false,lado:-1,css:'aspect-ratio:442/460;'});});
   if(c)campo(c);c=D.getElementById('maquina');if(c)maquina(c);}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',inicio);else inicio();
 })();
