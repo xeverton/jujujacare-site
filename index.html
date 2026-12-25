@@ -117,6 +117,8 @@ h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;text-align:center;margin-bo
 .novo{display:inline-block;background:#d81f49;color:#fff;border-radius:999px;padding:2px 16px;font-weight:800;font-size:16px;transform:rotate(-3deg);margin-bottom:8px}
 .comp .jx{position:absolute;right:-34px;bottom:calc(100% - 34px);width:170px;pointer-events:none}
 @media(max-width:700px){.comp{grid-template-columns:1fr;text-align:center}.comp .jx{right:-6px;width:110px;bottom:calc(100% - 16px)}}
+.v2{display:inline-block;background:#ffcf33;color:#5a2f00;border:4px solid #fff;box-shadow:0 0 0 4px #e0a100;border-radius:999px;padding:0 .55em;font-size:.62em;line-height:1.5;vertical-align:.18em;transform:rotate(-2deg);white-space:nowrap;margin-left:.15em}
+.gn{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),420px));justify-content:center}.gn:empty{display:none}#lanc{margin-bottom:44px}.st{text-align:center;font-size:clamp(24px,3vw,32px);margin:52px 0 22px}#clipes-antigos{margin-top:84px;padding-top:60px;border-top:6px dotted #f0c987}
 .allbtn{display:flex;justify-content:center;margin:-10px 0 32px}
 .shorts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,44%),1fr));gap:18px}
 .short{position:relative;display:block;aspect-ratio:9/16;border:5px solid var(--c);border-radius:26px;overflow:hidden;background:#123;box-shadow:0 7px 0 color-mix(in srgb,var(--c) 45%,transparent);text-decoration:none}
@@ -229,13 +231,16 @@ html.calmo{scroll-behavior:auto}.calmo .passeio{height:auto}.calmo .palco{positi
 </div></section>
 
 <section id="clipes" class="s"><div class="wrap">
-<div id="lanc" hidden><h2 class="rv">Clipe novo do Juju</h2><p class="sub rv">Fresquinho, para cantar junto!</p>
+<div id="clipes-novos"><h2 class="rv">Clipes novos <span class="v2">Versão 2.0</span></h2><p class="sub rv">Com o Juju e a turminha de visual novo!</p><div class="allbtn rv"><button class="btn red" type="button" onclick="tvDe(true)">Assistir os novos em sequência</button></div>
+<div id="lanc" hidden>
 <div class="comp rv" style="--gi:-2deg"><button class="thumb" id="lanc-btn" aria-label="Assistir ao lançamento mais recente do Juju Jacaré"><img id="lanc-img" width="480" height="270" alt="Lançamento mais recente do Juju Jacaré"><span class="play" aria-hidden="true"></span></button>
 <div><span class="novo">NOVO!</span><h3 id="lanc-t"></h3><p>Dá o play e canta junto! Se gostar, se inscreve no canal para não perder o próximo.</p></div></div></div>
-<h2 class="rv">Todos os clipes</h2><p class="sub rv">Toque em um clipe para assistir.</p><div class="allbtn rv"><button class="btn grn" type="button" onclick="tvOpen(0)">Assistir tudo em sequência</button></div>
+<div class="grid gn" id="grid-novos"></div>
+<div id="shorts-novos-box" hidden><h3 class="st rv">Curtinhos 2.0</h3><div class="shorts" id="shorts-novos"></div></div></div>
+<div id="clipes-antigos"><h2 class="rv">Clipes antigos</h2><p class="sub rv">Do comecinho do canal, com o primeiro visual do Juju.</p><div class="allbtn rv"><button class="btn grn" type="button" onclick="tvDe(false)">Assistir os antigos em sequência</button></div>
 <div class="grid" id="grid"></div><div class="allbtn" id="mais" hidden style="margin:36px 0 0"><button class="btn yel" type="button">Mostrar mais clipes</button></div>
-<div id="shorts-box" hidden><h2 class="rv" style="margin-top:80px">Vídeos curtinhos</h2><p class="sub rv">Os Shorts do Juju, rapidinhos para assistir no celular.</p>
-<div class="shorts" id="shorts"></div></div>
+<div id="shorts-box" hidden><h3 class="st rv">Curtinhos antigos</h3>
+<div class="shorts" id="shorts"></div></div></div>
 </div></section>
 
 <section id="jogos" class="s praia"><svg class="corte" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" style="height:46px"><path fill="#ffe3a8" d="M0 60V28C100 4 200 4 300 28s200 24 300 0 200-24 300 0 200 24 300 0v32z"/></svg><div class="trilha" aria-hidden="true"></div>
@@ -289,6 +294,9 @@ function play(b){b.addEventListener('click',function(){var f=document.createElem
 f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
 f.allowFullscreen=true;f.title=b.getAttribute('aria-label')||'';b.replaceChildren(f);b.style.cursor='default';},{once:true});}
 
+/* Juju 2.0: tudo a partir de 22/12/2026, menos os Shorts agendados das músicas antigas */
+function eh2(v){return v.date>='2026-12-22T13:00'&&!/Beb[êe] Errado [23]|Fala o som certo/i.test(v.title);}
+function tvDe(n){var k=TV.findIndex(function(v){return eh2(v)===n;});tvOpen(k<0?0:k);}
 var TV=[],tvI=0,tvP=null,tvApi=false;
 function tvList(all){TV=all.filter(function(v){return !v.short;});
   var l=document.getElementById('tv-l');l.innerHTML='';
@@ -320,21 +328,23 @@ function tvClose(){if(document.getElementById('tv').classList.contains('full'))t
 window.onYouTubeIframeAPIReady=function(){if(window.__tvPending){window.__tvPending=false;tvPlay(tvI);}};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')tvClose();});
 fetch('videos.json?v='+Date.now()).then(function(r){return r.json();}).then(function(all){
-  tvList(all);
+  all=all.filter(eh2).concat(all.filter(function(v){return !eh2(v);}));tvList(all);
   var longs=all.filter(function(v){return !v.short;}), shorts=all.filter(function(v){return v.short;});
   var novo=longs.shift();
   if(novo){var t=clean(novo.title),b=document.getElementById('lanc-btn');b.dataset.id=novo.id;b.setAttribute('aria-label','Assistir '+t);
     document.getElementById('lanc-img').src=thumb(novo.id);document.getElementById('lanc-img').alt=t;
     document.getElementById('lanc-t').textContent=t;document.getElementById('lanc').hidden=false;play(b);}
-  var g=document.getElementById('grid');
-  longs.forEach(function(v,k){var t=clean(v.title);var a=document.createElement('article');a.className='vid rv';a.style.setProperty('--gi',(k%2?2:-2)+'deg');a.style.setProperty('--at',(k%3*.07)+'s');if(k>=12)a.hidden=true;a.style.setProperty('--c',COLS[k%COLS.length]);
+  var novos=longs.filter(eh2);longs=longs.filter(function(v){return !eh2(v);});
+  function cards(L,g,max){L.forEach(function(v,k){var t=clean(v.title);var a=document.createElement('article');a.className='vid rv';a.style.setProperty('--gi',(k%2?2:-2)+'deg');a.style.setProperty('--at',(k%3*.07)+'s');if(k>=max)a.hidden=true;a.style.setProperty('--c',COLS[k%COLS.length]);
     a.innerHTML='<button class="thumb" data-id="'+esc(v.id)+'" aria-label="Assistir '+esc(t)+'"><img loading="lazy" src="'+thumb(v.id)+'" alt="'+esc(t)+'"><span class="play" aria-hidden="true"></span></button><div class="vinfo"><h3>'+esc(t)+'</h3></div>';
-    a.dataset.vid=v.id;g.appendChild(a);play(a.querySelector('.thumb'));vivo(a.querySelector('img'),a);});
-  if(shorts.length){var s=document.getElementById('shorts');
-    shorts.slice(0,8).forEach(function(v,k){var t=clean(v.title);var a=document.createElement('a');a.className='short rv';a.style.setProperty('--at',(k%4*.06)+'s');a.style.setProperty('--c',COLS[k%COLS.length]);
+    a.dataset.vid=v.id;g.appendChild(a);play(a.querySelector('.thumb'));vivo(a.querySelector('img'),a);});}
+  cards(novos,document.getElementById('grid-novos'),99);cards(longs,document.getElementById('grid'),12);
+  function curtos(L,id){if(!L.length)return;var s=document.getElementById(id);
+    L.slice(0,8).forEach(function(v,k){var t=clean(v.title);var a=document.createElement('a');a.className='short rv';a.style.setProperty('--at',(k%4*.06)+'s');a.style.setProperty('--c',COLS[k%COLS.length]);
       a.href='https://www.youtube.com/shorts/'+v.id;a.target='_blank';a.rel='noopener';
       a.innerHTML='<img loading="lazy" src="'+thumb(v.id)+'" alt="'+esc(t)+'"><span class="play" aria-hidden="true"></span><b>'+esc(t)+'</b>';a.dataset.vid=v.id;s.appendChild(a);vivo(a.querySelector('img'),a);});
-    document.getElementById('shorts-box').hidden=false;}
+    document.getElementById(id+'-box').hidden=false;}
+  curtos(shorts.filter(eh2),'shorts-novos');curtos(shorts.filter(function(v){return !eh2(v);}),'shorts');
   var mb=document.getElementById('mais');if(longs.length>12){mb.hidden=false;mb.firstChild.onclick=function(){document.querySelectorAll('#grid .vid[hidden]').forEach(function(e){e.hidden=false;});mb.remove();window.jjOlha&&jjOlha();};}
   window.jjOlha&&jjOlha();
 });
