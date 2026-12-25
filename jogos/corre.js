@@ -4,12 +4,12 @@
   var TC = ['theo', 'murilo', 'chico', 'felipe', 'liz', 'lizp'], TQ = ['juju'].concat(TC), QUEM = pega('jj2_quem', 'juju'), g, REC = pega('jj2_corre', 0), CH = [['tronco', .74, 74, 62], ['pedra', .98, 78, 60], ['caranguejo', .42, 92, 60], ['tartaruga', .44, 92, 78], ['tambor', .66, 82, 46]], FRU = ['banana', 'maca', 'morango', 'laranja'], S0 = .3, h2 = null;
   function som2() { chiado(.28, .1, 1500, 0, 'lowpass'); }
   JOGOS.corre = {
-    livre: 1, sp: TC.map(function (n) { return 'a-' + n; }).concat(['abelha', 'tronco', 'pedra', 'caranguejo', 'tartaruga', 'tambor', 'estrela', 'nuvem', 'arvore', 'moita', 'juju'], FRU), fala: 'quem_corre',
+    livre: 1, sp: TC.map(function (n) { return 'a-' + n; }).concat(TC.map(function (n) { return 'r-' + n; })).concat(['abelha', 'tronco', 'pedra', 'caranguejo', 'tartaruga', 'tambor', 'estrela', 'nuvem', 'arvore', 'moita', 'juju'], FRU), fala: 'quem_corre',
     ini: function () {
-      g = { esc: 1, x: 0, v: 330, y: 0, vy: 0, no: 1, ab: 0, abT: 0, seg: 0, vida: 3, inv: 0, ob: [], it: [], prox: 900, n: 0, tom: 0, bt: 0, fl: [] }; $('#est').style.display = ''; h2 = $('#fim h2'); if (!h2.dataset.o) h2.dataset.o = h2.textContent;
+      g = { esc: 1, x: 0, v: 330, y: 0, vy: 0, no: 1, ab: 0, abT: 0, seg: 0, vida: 3, inv: 0, ob: [], it: [], prox: 900, n: 0, tom: 0, bt: 0, fl: [] }; $('#nv').style.display = '';
       for (var i = 0; i < 26; i++) g.fl.push([rnd(0, 1), rnd(0, 1), rnd(2, 5), rnd(0, 6)]); this.muda();
     },
-    sai: function () { if (h2) h2.textContent = h2.dataset.o; },
+    morre: function () { g.fim = T; g.novo = 0; },
     muda: function () { if (!g) return; g.ret = W < H; g.b = g.ret ? H * .60 : H * .70; g.px = g.ret ? W * .27 : W * .24; g.by = g.ret ? H - 128 : H - 92; },
     pula: function () { if (g.fim) return; if (g.no) { g.vy = -1010; g.no = 0; g.ab = 0; g.abT = 0; g.seg = 0; som.pula(); solta(g.px, g.b, 7, ['#fff', '#f3e2bd'], { v: 220, r: 10 }); } else g.bt = .13; },
     abaixa: function (seg) { if (g.fim) return; if (!g.ab) som2(); g.ab = 1; g.abT = max(g.abT, .62); g.seg = seg ? 1 : 0; if (!g.no) g.vy = max(g.vy, 1100); },
@@ -19,10 +19,10 @@
     tecla: function (k) { if (g.esc) { if (k === ' ') { var p = vaga(TQ.indexOf(QUEM)); this.dn(p[0], p[1]); } return; } if (k === ' ' || k === 'ArrowUp') this.pula(); if (k === 'ArrowDown') this.abaixa(0); },
     up: function (dt) {
       if (g.esc) { g.par = 1; return; } if (T < 1.2 && !g.foi) { g.par = 1; } else { g.foi = 1; g.par = 0; }
-      if (!g.fim) g.v = min(780, 330 + g.x / 60 * .62); var v = g.par ? 0 : g.v * (g.tom > 0 ? .35 : 1) * (g.fim ? max(0, 1 - (T - g.fim) * 1.6) : 1); g.vv = v; g.x += v * dt; g.inv = max(0, g.inv - dt); g.tom = max(0, g.tom - dt); g.bt = max(0, g.bt - dt);
+      if (!g.fim) g.v = min(780, 330 + g.x / 60 * .62); var v = g.par ? 0 : g.v * (g.tom > 0 ? .35 : 1) * (g.fim ? max(0, 1 - (T - g.fim) * 1.6) : 1); g.vv = v; g.x += v * dt; g.pas = (g.pas || 0) + min(v, 540) * dt / 21; g.inv = max(0, g.inv - dt); g.tom = max(0, g.tom - dt); g.bt = max(0, g.bt - dt);
       if (!g.no) { g.vy += (g.ab ? 4200 : 2180) * dt; g.y += g.vy * dt; if (g.y >= 0) { g.y = 0; g.no = 1; g.vy = 0; solta(g.px, g.b, 6, ['#fff', '#f3e2bd'], { v: 200, r: 9 }); if (g.bt > 0 && !g.ab) this.pula(); } }
-      if (g.ab) { g.abT -= dt; if (g.abT <= 0 && !g.seg) g.ab = 0; else if (g.no && Math.random() < .5) PA.push({ x: g.px + 40, y: g.b, vx: -160, vy: -rnd(30, 150), r: rnd(6, 12), c: '#f3e2bd', t: 0, d: .45, g: 500, k: 0 }); }
-      var m = g.x / 60, X = g.x + W;
+      if (g.ab) { g.abT -= dt; if (g.abT <= 0 && !g.seg) g.ab = 0; else if (g.no) { for (var q = 0; q < 2; q++) PA.push({ x: g.px + rnd(-95, 45), y: g.b + rnd(-2, 12), vx: -g.v * rnd(.35, .8), vy: -rnd(20, 130), r: rnd(16, 38), c: pick(['#fff6e0', '#f3e2bd', '#e6cf9c']), t: 0, d: rnd(.4, .75), g: -60, k: 0 }); if (Math.random() < .35) PA.push({ x: g.px + 80, y: g.b + 4, vx: rnd(60, 240), vy: -rnd(60, 220), r: rnd(6, 11), c: '#cfa863', t: 0, d: .4, g: 900, k: 0 }); } }
+      var m = g.x / 60, X = g.x + W, mt = Math.floor(m); if (mt > (g.mm || 0) && !g.fim) { pontos(mt - (g.mm || 0)); g.mm = mt; if (mt > REC) { REC = mt; guarda('jj2_corre', REC); } var fs = 1 + Math.floor(mt / 150); if (fs !== g.fs) { g.fs = fs; $('#nv').textContent = 'Fase ' + fs; } }
       if (!g.fim && X > g.prox) {
         g.n++; var alto = m > 90 && Math.random() < (m > 250 ? .42 : .33), a = [m < 140 ? 3 : 5];
         if (alto) { g.ob.push({ alto: 1, t: Math.random() < .6 ? 'abelha' : 'galho', x: g.prox + 200, f: rnd(0, 6) }); if (Math.random() < .7) for (var i = 0; i < 3; i++) g.it.push({ n: FRU[g.n % 4], x: g.prox + 110 + i * 90, h: 44 }); }
@@ -33,15 +33,11 @@
       g.ob.forEach(function (o) {
         var x = o.x - g.x; if (o.c && (o.c[0] === 'caranguejo') && !g.par) o.x -= 34 * dt; if (g.inv > 0 || g.fim || o.ok) return;
         var bate = o.alto ? abs(x - x0 - (g.ab ? 10 : 0)) < 62 && pe + topo > 152 && pe < 330 : abs(x - x0) < o.c[3] * .62 + 16 && pe < o.c[2] * .62;
-        if (bate) { o.ok = 1; g.vida--; g.inv = 1.7; g.tom = .55; som.bate(); solta(x0 + 40, g.b + g.y - 90, 16, ['#ffd23f', '#fff', '#ff8fc0'], { r: 14 }); if (g.vida <= 0) JOGOS.corre.acaba(); else if (!FALANDO) falar('ops'); }
+        if (bate) { o.ok = 1; g.inv = 1.7; g.tom = .55; som.bate(); solta(x0 + 40, g.b + g.y - 90, 16, ['#ffd23f', '#fff', '#ff8fc0'], { r: 14 }); perde('ops'); }
       });
       g.it.forEach(function (i) { if (i.ok) return; var x = i.x - g.x; if (abs(x - x0 - 10) < 74 && i.h > pe - 20 && i.h < pe + topo + 26) { i.ok = 1; som.pega(); estrela(i.n === 'estrela' ? 2 : 1); solta(x, g.b - i.h, 8, ['#ffd23f', '#fff', '#ff8fc0'], { v: 280 }); } });
       g.ob = g.ob.filter(function (o) { return o.x > g.x - 300; }); g.it = g.it.filter(function (o) { return !o.ok && o.x > g.x - 200; });
       var c1 = Math.floor(m / 100); if (c1 > (g.c1 || 0) && !g.fim) { g.c1 = c1; som.certo(); txt(W / 2, g.b - 330, c1 * 100 + ' m!', '#ffd23f'); }
-    },
-    acaba: function () {
-      var m = Math.floor(g.x / 60), novo = m > REC; g.fim = T; g.novo = novo; if (novo) { REC = m; guarda('jj2_corre', REC); festa(W * .5, H * .3, 40); som.ganha(); }
-      var id = JID; daqui(1.5, function () { FIM = true; falar(novo ? 'recorde' : 'win'); h2.innerHTML = 'Você correu ' + m + ' metros!' + (novo ? '<br><span style="color:#e3263d">Novo recorde!</span>' : '<br><span style="font-size:.7em">Recorde: ' + REC + ' metros</span>'); $('#f-est').textContent = EST; $('#fim').classList.add('on'); $('#f-novo').focus({ preventScroll: true }); });
     },
     dr: function () {
       var m = g.x / 60, no = .5 - .5 * cos(m / 420 * PI), y0 = g.b, n1 = cl((no - .35) / .4); /* dia -> noite -> dia */
@@ -55,16 +51,19 @@
       if (n1 > 0) { cx.fillStyle = 'rgba(24,34,90,' + n1 * .26 + ')'; cx.fillRect(0, y0 - 26, W, H); }
       g.it.forEach(function (i) { var x = i.x - g.x; if (x < -90 || x > W + 90) return; sp(i.n, x, y0 - i.h + 6 * sin(T * 4 + i.x), i.n === 'estrela' ? .52 : .4, 0, { rot: .12 * sin(T * 3 + i.x) }); });
       g.ob.forEach(function (o) { var x = o.x - g.x; if (x < -240 || x > W + 260) return; if (o.alto) (o.t === 'abelha' ? abelha : galho)(x, y0 - 196 + (o.t === 'abelha' ? 7 * sin(T * 5 + o.f) : 0), T + o.f); else { sombra(x, y0 + 4, o.c[3] * 1.2); sp(o.c[0], x, y0 + 6, o.c[1], T * 9 + o.f * 5, o.c[0] === 'tartaruga' ? { flip: 1 } : 0); } });
-      if (g.esc) return escolhe(); jacare(y0); vidas(); botoes();
+      if (g.esc) return escolhe(); jacare(y0); botoes();
       var mt = Math.floor(m); cx.textAlign = 'center'; cx.lineJoin = 'round'; if (T > 2.8 || g.ret) escreve(mt + ' m', W / 2, TOPO + 46, 58, '#fff', '#16406b', 12); if (T > 2.8 || g.ret) escreve('Recorde: ' + max(REC, mt) + ' m', W / 2, TOPO + 92, 26, '#fff', '#16406b', 7);
       if (T < 3) { var k = T < .5 ? volta(T / .5) : 1, al = cl((3 - T) * 2); cx.globalAlpha = al; cx.save(); cx.translate(W / 2, y0 - (g.ret ? 380 : 318)); cx.scale(k, k); escreve('CORRE, ' + { juju: 'JUJU', theo: 'THEO', murilo: 'MURILO', chico: 'CHICO', felipe: 'FELIPE', liz: 'LIZ', lizp: 'LIZ' }[QUEM] + '!', 0, 0, g.ret ? 76 : 92, '#ffd23f', '#b3331b', 18); cx.restore(); cx.globalAlpha = 1; }
     }
   };
   function escreve(t, x, y, z, c, o, l) { cx.font = '800 ' + z + 'px "Baloo 2",sans-serif'; cx.textAlign = 'center'; cx.lineJoin = 'round'; cx.strokeStyle = o; cx.lineWidth = l; cx.strokeText(t, x, y); cx.fillStyle = c; cx.fillText(t, x, y); }
   function jacare(y0) {
-    g.a = (g.a || 0) + ((g.ab ? 1 : 0) - (g.a || 0)) * .28; var a = g.a, x = g.px, y = y0 + 6 + g.y; sombra(x, y0 + 8, 78 * cl(1 + g.y / 500, .4, 1), .2); if (g.inv > 0 && !g.fim && Math.floor(T * 14) % 2) cx.globalAlpha = .45;
+    g.a = (g.a || 0) + ((g.ab ? 1 : 0) - (g.a || 0)) * .28; var a = g.a, x = g.px, y = y0 + 6 + g.y; sombra(x + 20 * a, y0 + 8, (78 + 44 * a) * cl(1 + g.y / 500, .4, 1), .2); if (g.inv > 0 && !g.fim && Math.floor(T * 14) % 2) cx.globalAlpha = .45;
     var md = g.fim ? (T - g.fim < .7 ? 'tombo' : g.novo ? 'festa' : 'quieto') : g.tom > 0 ? 'tombo' : g.par ? 'quieto' : g.ab ? 'desliza' : !g.no ? 'pulo' : 'corre';
-    if (QUEM !== 'juju') { var f = md === 'corre' ? T * 17 : md === 'pulo' ? 2 : md === 'festa' || md === 'quieto' ? 6 : 3, pu = md === 'festa' ? 26 * abs(sin(T * 8)) : 0; sp('a-' + QUEM, x + 62 * a, y - 58 * a - pu, .49, f, { rot: -1.24 * a + (md === 'corre' ? .07 : md === 'pulo' ? -.06 : md === 'tombo' ? .16 * sin(T * 22) : 0) }); cx.globalAlpha = 1; return; }
+    if (QUEM !== 'juju') {
+      var no = g.no && g.ab, f = md === 'tombo' ? 15 : md === 'quieto' ? 16 : no ? 12 + Math.floor(T * 9) % 2 : !g.no ? 14 : (g.pas || 0) % 12;
+      sp('r-' + QUEM, x + (no ? 14 : 0), y + (no ? 4 : 0), .49, f, { rot: !g.no && g.ab ? .1 : 0 }); cx.globalAlpha = 1; return;
+    }
     juju('juju', x + 62 * a, y - 58 * a, S0 / .67, T * 12, 0, md, { id: 'corre', vel: g.vv || 0, rot: -1.24 * a, v: 0 }); cx.globalAlpha = 1;
   }
   function vaga(i) { var r = g.ret, R = r ? min(W * .136, (H - TOPO) * .1) : min(W / 16.5, H * .16), l = r ? [[.5, 0], [.2, 1], [.5, 1], [.8, 1], [.2, 2], [.5, 2], [.8, 2]][i] : [i, 0]; return r ? [W * l[0], TOPO + 250 + l[1] * R * 2.75, R] : [W * (.08 + .14 * i), H * .56, R]; }

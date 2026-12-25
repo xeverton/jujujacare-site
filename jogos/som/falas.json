@@ -738,5 +738,29 @@
 "des_arvore": [
 "Olha! É uma árvore!",
 1.23
+],
+"fim_jogo": [
+"Acabaram as vidas! Olha quantos pontos você fez!",
+3.18
+],
+"fase_ok": [
+"Fase completa! Agora vem a próxima!",
+2.18
+],
+"rank_ok": [
+"Pronto! Seu nome está no ranking!",
+1.76
+],
+"perdeu": [
+"Essa não! Você perdeu uma vida!",
+1.95
+],
+"tempo": [
+"O tempo acabou! Você perdeu uma vida!",
+2.27
+],
+"rank_novo": [
+"Que legal! Você bateu o recorde!",
+1.86
 ]
 }

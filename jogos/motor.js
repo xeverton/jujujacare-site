@@ -13,7 +13,9 @@ function volta(u) { u = cl(u); var c = 1.9; return 1 + (c + 1) * Math.pow(u - 1,
 var CALMO = matchMedia('(prefers-reduced-motion:reduce)').matches;
 function guarda(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 function pega(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
-var NIV = pega('jj2_nv', {}), TOTAL = pega('jj2_est', 0);
+/* toda partida comeca do zero: fase 1, 3 vidas e 0 ponto (ver ranking.js) */
+var VID = 3, PTS = 0, INV = 0, MORTO = false, RELO = 0, RELO0 = 0;
+function temVida(id) { return !(JOGOS[id] && JOGOS[id].semrank); }
 
 function medir() {
   var w = innerWidth, h = innerHeight; DPR = min(TETO, devicePixelRatio || 1); S = min(w, h) / 720; if (w / h > 2.2) S = w / 1584;
@@ -27,7 +29,7 @@ var IM = {};
 function carrega(ns) {
   return Promise.all(ns.map(function (n) {
     if (IM[n]) return IM[n].p; var o = IM[n] = { i: new Image() };
-    o.p = new Promise(function (r) { o.i.onload = function () { (o.i.decode ? o.i.decode() : Promise.resolve()).then(r, r); }; o.i.onerror = r; }); o.i.src = 'v3/' + n + '.webp?v=' + (/^cena/.test(n) ? 5 : /^[ta]-/.test(n) ? 5 : /^juju|^bola|-costas|-pat$/.test(n) ? 3 : 2); return o.p;
+    o.p = new Promise(function (r) { o.i.onload = function () { (o.i.decode ? o.i.decode() : Promise.resolve()).then(r, r); }; o.i.onerror = r; }); o.i.src = 'v3/' + n + '.webp?v=' + (/^cena/.test(n) ? 5 : /^[tar]-/.test(n) ? 6 : /^juju|^bola|-costas|-pat$/.test(n) ? 3 : 2); return o.p;
   }));
 }
 function sp(n, x, y, s, f, o) {
@@ -91,7 +93,7 @@ var som = {
 var VZ = new Audio(), FILA = [], FALANDO = false, ULT = null; VZ.preload = 'auto';
 function falar() { FILA = [].slice.call(arguments).filter(Boolean); prox(); }
 function depois(k) { if (FALANDO) FILA.push(k); else falar(k); }
-function prox() { var k = FILA.shift(); if (!k) { FALANDO = false; return; } if (MUDO) { FALANDO = false; FILA = []; return; } FALANDO = true; VZ.src = 'som/' + k + '.mp3?v=5'; var p = VZ.play(); if (p) p.catch(function () { FALANDO = false; }); }
+function prox() { var k = FILA.shift(); if (!k) { FALANDO = false; return; } if (MUDO) { FALANDO = false; FILA = []; return; } FALANDO = true; VZ.src = 'som/' + k + '.mp3?v=6'; var p = VZ.play(); if (p) p.catch(function () { FALANDO = false; }); }
 VZ.onended = prox; VZ.onerror = prox;
 function calar() { FILA = []; FALANDO = false; try { VZ.pause(); } catch (e) {} }
 function mudo() { MUDO = !MUDO; guarda('jj2_mudo', MUDO); if (MG) MG.gain.value = MUDO ? 0 : 1; if (MUDO) calar(); $('#b-som').setAttribute('aria-pressed', MUDO); $('#b-som').className = 'rd' + (MUDO ? ' off' : ''); }
@@ -100,7 +102,16 @@ $('#b-som').className = 'rd' + (MUDO ? ' off' : '');
 /* ---- placar */
 function barra(u) { $('#barra i').style.width = cl(u) * 100 + '%'; $('#barra').setAttribute('aria-valuenow', Math.round(cl(u) * 100)); }
 var EST = 0;
-function estrela(n) { EST += n || 1; TOTAL += n || 1; guarda('jj2_est', TOTAL); var e = $('#est'); e.lastChild.textContent = EST; e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); }
+function pontos(n) { PTS += n; var e = $('#est'); e.lastChild.textContent = PTS; }
+function coracoes() { var e = $('#vd'), h = ''; for (var i = 0; i < 3; i++) h += '<svg viewBox="0 0 24 24" class="' + (i < VID ? '' : 'off') + '"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z"/></svg>'; e.innerHTML = h; e.setAttribute('aria-label', VID + (VID === 1 ? ' vida' : ' vidas')); }
+/* perde uma vida. fala = voz (ou nada). Volta true se ainda da para continuar */
+function perde(fala) {
+  if (FIM || T < INV || !temVida(JID)) return true; INV = T + .9; VID--; coracoes(); var e = $('#vd'); e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); PA.push({ x: W / 2, y: TOPO + 150, vx: 0, vy: -60, r: 44, c: '#ff5a78', t: 0, d: 1.1, g: 0, s: VID ? '-1 vida' : 'Fim!' });
+  if (VID > 0) { if (fala) falar(fala); return true; } FIM = true; som.erro(); calar(); if (J && J.morre) J.morre(); else MORTO = true; var id = JID; setTimeout(function () { if (JID === id) fimDeJogo('vidas'); }, 1300); return false;
+}
+/* tempo da fase (banho, memoria e quebra-cabeca): acabou o tempo, perde uma vida e ganha mais um tempo */
+function relogio(s) { RELO = RELO0 = s; }
+function estrela(n) { EST += n || 1; pontos((n || 1) * 10); var e = $('#est'); e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); }
 
 /* ---- laço */
 var J = null, JID = '', NV = 1, T = 0, ult = 0, rodando = false, RAF = 0, FIM = false, TIMERS = [];
@@ -112,22 +123,21 @@ function passo(n) {
 }
 function quadro(dt) {
   T += dt; for (var i = TIMERS.length - 1; i >= 0; i--) if (T >= TIMERS[i].t) { var q = TIMERS.splice(i, 1)[0]; q.f(); }
-  if (J && J.up) J.up(dt); cx.setTransform(DPR * S, 0, 0, DPR * S, 0, 0); if (J) { J.dr(); parts(dt); }
+  if (J && J.up && !MORTO) J.up(dt); if (RELO0 && !FIM && T > 1) { RELO -= dt; $('#nv').textContent = 'Fase ' + NV + ' · ' + Math.max(0, Math.ceil(RELO)) + 's'; $('#nv').classList.toggle('pressa', RELO < 10); if (RELO <= 0) { RELO = RELO0 * .6; perde('tempo'); } } cx.setTransform(DPR * S, 0, 0, DPR * S, 0, 0); if (J) { J.dr(); parts(dt); }
 }
 function abrir(id, nv) {
-  var g = JOGOS[id]; if (!g) return; JID = id; NV = nv || NIV[id] || 1; FIM = false; EST = 0; PA = []; TIMERS = []; $('#est').lastChild.textContent = '0'; barra(0); $('#nv').textContent = 'Fase ' + NV; var h2 = $('#fim h2'); if (h2.dataset.o) h2.textContent = h2.dataset.o; $('#f-prox').hidden = !!g.livre;
-  document.body.className = 'jogando j-' + id; $('#fim').classList.remove('on'); $('#carrega').classList.add('on'); $('#barra').style.visibility = g.livre ? 'hidden' : ''; $('#nv').style.display = g.livre ? 'none' : ''; $('#est').style.display = g.livre ? 'none' : '';
+  var g = JOGOS[id]; if (!g) return; JID = id; if (!nv) { nv = 1; VID = 3; PTS = 0; } NV = nv; INV = 0; MORTO = false; RELO = RELO0 = 0; FIM = false; EST = 0; $('#rank').hidden = true; $('#nv').classList.remove('pressa'); PA = []; TIMERS = []; $('#est').lastChild.textContent = PTS; coracoes(); barra(0); $('#nv').textContent = 'Fase ' + NV; 
+  document.body.className = 'jogando j-' + id; $('#fim').classList.remove('on'); $('#carrega').classList.add('on'); $('#barra').style.visibility = g.livre ? 'hidden' : ''; $('#nv').style.display = g.livre ? 'none' : ''; $('#est').style.display = $('#vd').style.display = temVida(id) ? '' : 'none';
   medir(); var id0 = id; carrega(g.sp.concat(['juju-fala'])).then(function () {
     if (JID !== id0) return; $('#carrega').classList.remove('on'); T = 0; J = g; g.ini(NV); if (g.fala) falar(typeof g.fala === 'function' ? g.fala() : g.fala, g.fala2 && g.fala2()); if (!rodando) { rodando = true; ult = performance.now(); RAF = requestAnimationFrame(passo); }
   });
   if (location.hash !== '#' + id) history.pushState({ j: id }, '', '#' + id); scrollTo(0, 0);
 }
-function fechar(semHist) { if (J && J.sai) J.sai(); rodando = false; cancelAnimationFrame(RAF); J = null; JID = ''; calar(); document.body.className = ''; $('#fim').classList.remove('on'); $('#carrega').classList.remove('on'); $('#pintura').hidden = true; if (!semHist && location.hash) history.replaceState(null, '', location.pathname + location.search); niveis(); }
+function fechar(semHist) { if (J && J.sai) J.sai(); rodando = false; cancelAnimationFrame(RAF); J = null; JID = ''; calar(); document.body.className = ''; $('#fim').classList.remove('on'); $('#carrega').classList.remove('on'); $('#pintura').hidden = true; $('#rank').hidden = true; if (!semHist && location.hash) history.replaceState(null, '', location.pathname + location.search); lideres(); }
 function ganhou(fala) {
-  if (FIM) return; FIM = true; barra(1); som.ganha(); festa(W * .3, H * .35, 40); festa(W * .7, H * .35, 40); if (fala) falar(fala); estrela(3); NIV[JID] = min(20, NV + 1); guarda('jj2_nv', NIV); var id = JID;
-  setTimeout(function () { if (JID !== id) return; $('#f-est').textContent = EST; $('#fim').classList.add('on'); $('#f-prox').focus({ preventScroll: true }); }, 1900);
+  if (FIM) return; FIM = true; barra(1); som.ganha(); festa(W * .3, H * .35, 40); festa(W * .7, H * .35, 40); if (fala && fala !== 'win') falar(fala, 'fase_ok'); else falar('fase_ok'); var bonus = 50 + (RELO0 ? Math.ceil(max(0, RELO)) * 2 : 0); pontos(bonus); RELO0 = 0; var id = JID;
+  setTimeout(function () { if (JID !== id) return; $('#fim h2').textContent = 'Fase ' + NV + ' completa!'; $('#f-est').textContent = PTS + ' pontos'; $('#f-bon').textContent = 'Bônus da fase: +' + bonus; $('#f-vid').innerHTML = $('#vd').innerHTML; $('#fim').classList.add('on'); $('#f-prox').focus({ preventScroll: true }); }, 1900);
 }
-function niveis() { document.querySelectorAll('[data-nv]').forEach(function (e) { var n = NIV[e.dataset.nv] || 1; e.textContent = n > 1 ? 'Fase ' + n : ''; }); $('#total').textContent = TOTAL; }
 
 /* ---- toque */
 function pos(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / S, (e.clientY - r.top) / S]; }
@@ -136,6 +146,6 @@ cv.addEventListener('pointerdown', function (e) { ac(); if (!J || FIM || DED !==
 cv.addEventListener('pointermove', function (e) { if (!J || (DED !== null && e.pointerId !== DED)) return; var p = pos(e); J.mv && J.mv(p[0], p[1], DED !== null); });
 function solto(e) { if (e.pointerId !== DED) return; DED = null; if (J && J.up2) { var p = pos(e); J.up2(p[0], p[1]); } }
 cv.addEventListener('pointerup', solto); cv.addEventListener('pointercancel', solto);
-addEventListener('keydown', function (e) { if (!J) return; if (e.key === 'Escape') { fechar(); return; } if (J.tecla && !FIM && /^(Arrow|\s| )/.test(e.key)) { ac(); J.tecla(e.key); e.preventDefault(); } });
+addEventListener('keydown', function (e) { if (!J) return; if (e.key === 'Escape' && !(e.target.closest && e.target.closest('input'))) { fechar(); return; } if (e.target.closest && e.target.closest('input')) return; if (J.tecla && !FIM && /^(Arrow|\s| )/.test(e.key)) { ac(); J.tecla(e.key); e.preventDefault(); } });
 addEventListener('resize', function () { if (J || JID) medir(); });
 document.addEventListener('visibilitychange', function () { if (document.hidden) { calar(); if (AC) AC.suspend(); rodando = false; cancelAnimationFrame(RAF); } else if (J) { ac(); rodando = true; ult = performance.now(); RAF = requestAnimationFrame(passo); } });

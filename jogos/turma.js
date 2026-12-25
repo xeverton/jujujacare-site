@@ -4,7 +4,7 @@ function letra(t, x, y, z, c, o, l) { cx.font = '800 ' + z + 'px "Baloo 2",sans-
 
 /* ============ CHUTE A GOL ============ */
 (function () {
-  var g, VAL = { 0: 10, 1: 20, 2: 50 }, COR = { 10: '#3fb8ef', 20: '#ff9f2e', 50: '#ff4a5c' }, TO = ['t-theo', 't-murilo', 't-felipe', 't-liz', 't-lizp'], BR = pega('jj2_gol', 0);
+  var g, VAL = { 0: 10, 1: 20, 2: 50 }, COR = { 10: '#3fb8ef', 20: '#ff9f2e', 50: '#ff4a5c' }, TO = ['t-theo', 't-murilo', 't-felipe', 't-liz', 't-lizp'], BR = 0;
   function alvos() { var C = mix([-2, -1, 1, 2]).slice(0, 2); C.push(0); g.al = C.map(function (c) { return { c: c, u: c * .178, v: c === 0 ? .8 : pick(NV < 2 ? [.62] : [.3, .74]), p: VAL[abs(c)], t: T, ok: 0 }; }); }
   function pt(u, v) { return [g.gx + u * g.gw, g.gy - v * g.gh]; }
   function ra_() { return 52 / g.gw * (g.p ? 1 : 1.05) + .012; }
@@ -25,10 +25,10 @@ function letra(t, x, y, z, c, o, l) { cx.font = '800 ' + z + 'px "Baloo 2",sans-
       }
       if (g.f === 2 && T - g.t0 >= .55) {
         g.f = 3; g.t0 = T; var P = pt(g.ax, g.fy), pega_ = !g.fora && abs(g.ax - g.gk) < .085 && g.fy < .68;
-        if (pega_) { g.r = 'def'; som.pop(); falar('gol_nao'); g.def = T; }
-        else if (g.fora) { g.r = 'fora'; som.erro(); falar('gol_fora'); }
-        else { var n = g.al0 ? g.al0.p : 5; g.r = 'gol'; g.net = T; g.tor = T; g.pts += n; if (g.pts > BR) { BR = g.pts; guarda('jj2_gol', BR); } estrela(g.al0 ? (n === 50 ? 3 : n === 20 ? 2 : 1) : 1); som.certo(); chiado(.5, .16, 900); festa(P[0], P[1], g.al0 ? 34 : 16); txt(P[0], P[1] - 40, '+' + n, '#ffd23f'); if (g.al0) g.al0.ok = T; falar(g.al0 && n === 50 ? 'gol_alvo' : 'gol_sim'); barra(g.pts / g.meta); }
-        var fim = g.pts >= g.meta; daqui(fim ? 1.7 : 1.75, function () { if (fim) { ganhou('gol_fim'); g.tor = T + 99; return; } g.f = 0; g.r = ''; if (g.al0) alvos(); g.fa = rnd(0, 6); });
+        if (pega_) { g.r = 'def'; som.pop(); perde('gol_nao'); g.def = T; }
+        else if (g.fora) { g.r = 'fora'; som.erro(); perde('gol_fora'); }
+        else { var n = g.al0 ? g.al0.p : 5; g.r = 'gol'; g.net = T; g.tor = T; g.pts += n; pontos(n); som.certo(); chiado(.5, .16, 900); festa(P[0], P[1], g.al0 ? 34 : 16); txt(P[0], P[1] - 40, '+' + n, '#ffd23f'); if (g.al0) g.al0.ok = T; falar(g.al0 && n === 50 ? 'gol_alvo' : 'gol_sim'); barra(g.pts / g.meta); }
+        var fim = g.pts >= g.meta; daqui(fim ? 1.7 : 1.75, function () { if (FIM) return; if (fim) { ganhou('gol_fim'); g.tor = T + 99; return; } g.f = 0; g.r = ''; if (g.al0) alvos(); g.fa = rnd(0, 6); });
       }
     },
     dr: function () {
@@ -78,9 +78,9 @@ function letra(t, x, y, z, c, o, l) { cx.font = '800 ' + z + 'px "Baloo 2",sans-
   JOGOS.patinete = {
     sp: TC2.concat(['felipe-pat', 'arvore', 'moita', 'nuvem', 'estrela', 'bandeira', 'juju-pula', 'moita'].concat(OB.map(function (o) { return o[0]; }))), fala: 'i_pat',
     ini: function (nv) {
-      var v = .62 + min(nv, 10) * .055, D = v * 30; g = { v: v, D: D, d: 0, l: 0, x: 0, vel: 1, bat: 0, pu: 0, it: [], cu: 0, fim: 0 }; this.muda(); var z = 1.9, ant = 0;
+      var v = .62 + min(nv, 14) * .07, D = v * 30; g = { v: v, D: D, d: 0, l: 0, x: 0, vel: 1, bat: 0, pu: 0, it: [], cu: 0, fim: 0 }; this.muda(); var z = 1.9, ant = 0;
       while (z < D - 1.2) { var livre = pick([-1, 0, 1]), r = Math.random(); if (nv > 0 && r < .16) { g.it.push({ n: 'rampa', l: livre, z: z }); for (var q = 0; q < 4; q++) g.it.push({ n: 'estrela', l: livre, z: z + .13 + q * .13, h: 150 + 50 * sin((q + .5) / 4 * PI) }); z += 1.25; }
-        else { [-1, 0, 1].forEach(function (l) { if (l !== livre && Math.random() < min(.85, .42 + nv * .05)) { var o = pick(OB); g.it.push({ n: o[0], s: o[1], l: l, z: z }); } }); for (q = -1; q < 2; q++) g.it.push({ n: 'estrela', l: livre, z: z + q * .15, h: 40 }); z += max(.78, 1.15 - nv * .03) + rnd(0, .25); } }
+        else { [-1, 0, 1].forEach(function (l) { if (l !== livre && Math.random() < min(.95, .5 + nv * .07)) { var o = pick(OB); g.it.push({ n: o[0], s: o[1], l: l, z: z }); } }); for (q = -1; q < 2; q++) g.it.push({ n: 'estrela', l: livre, z: z + q * .15, h: 40 }); z += max(.78, 1.15 - nv * .03) + rnd(0, .25); } }
       g.to = []; TC2.forEach(function (k, i) { if (i > 1 && i < 4) g.to.push({ z: D + .19 + (i >> 1) * .13, l: (i % 2 ? 1 : -1) * (.62 - (i >> 1) * .12), n: k, f: i }); }); 
       g.tot = g.it.length;
     },
@@ -92,7 +92,7 @@ function letra(t, x, y, z, c, o, l) { cx.font = '800 ' + z + 'px "Baloo 2",sans-
       g.it.forEach(function (i) { if (i.ok) return; var z = i.z - g.d; if (z > .035 || z < -.06) return; var no = abs(i.l - g.x) < .5; if (!no) return;
         if (i.n === 'estrela') { if (i.h < 100 || g.pu > 0) { i.ok = 1; som.pega(); estrela(); solta(xx(i.l, 1), g.py - i.h - (g.pu ? 60 : 40), 8, ['#ffd23f', '#fff'], { v: 300 }); } }
         else if (i.n === 'rampa') { i.ok = 1; g.pu = 1; som.pula(); }
-        else if (!g.pu) { i.ok = 1; g.bat = .7; som.bate(); solta(xx(i.l, 1), g.py - 60, 14, ['#ffd23f', '#fff', '#ff8fc0'], { r: 14 }); if (!FALANDO) falar('ops'); } });
+        else if (!g.pu) { i.ok = 1; g.bat = .7; som.bate(); solta(xx(i.l, 1), g.py - 60, 14, ['#ffd23f', '#fff', '#ff8fc0'], { r: 14 }); perde('ops'); } });
       if (!g.fim && g.d >= g.D) { g.fim = T; g.l = 0; falar('pat_fim'); festa(W / 2, H * .4, 40); daqui(2.2, function () { ganhou(); }); }
     },
     dr: function () {
@@ -136,7 +136,7 @@ function letra(t, x, y, z, c, o, l) { cx.font = '800 ' + z + 'px "Baloo 2",sans-
     muda: function () { if (!g) return; var p = W < 900; g.p = p; g.ch = p ? H - 250 : H - 120; g.q = p ? min(W * .74, (g.ch - TOPO) * .56) : min(W * .42, g.ch - TOPO - 130); g.x0 = (W - g.q) / 2 + (p ? 0 : 40); g.y0 = TOPO + (p ? (g.ch - TOPO - g.q) * .36 : 62); },
     dn: function (x, y) {
       if (g.ok) return; var N = D[g.n].length, b = -1, d = max(44, min(78, folga() * .55)); for (var i = 0; i < N; i++) { var p = P(i), q = Math.hypot(p[0] - x, p[1] - y); if (q < d) { d = q; b = i; } } if (b < 0 || b < g.c) return; p = P(b);
-      if (b !== g.c) { g.er[b] = T; som.erro(); if (T - (g.ue || -9) > 1.6) { g.ue = T; falar(g.c ? 'n' + (g.c + 1) : 'um'); } return; }
+      if (b !== g.c) { g.er[b] = T; som.erro(); perde(g.c ? 'n' + (g.c + 1) : 'um'); return; }
       g.c++; g.li = T; AC && nota(ESC[min(7, b)], .4, 'triangle', .2); solta(p[0], p[1], 10, ['#ffe066', '#fff'], { v: 260 }); estrela(); falar(g.c === 1 ? 'um' : 'n' + g.c); barra((g.i + g.c / N) / 3);
       if (g.c >= N) { g.ok = T; daqui(.55, function () { som.certo(); festa(W / 2, g.y0 + g.q / 2, 34); falar('des_' + g.n); }); daqui(2.9, function () { g.i++; if (g.i >= 3) ganhou('win'); else { novo(); falar('est_prox'); } }); }
     },
