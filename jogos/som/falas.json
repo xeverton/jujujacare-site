@@ -774,5 +774,97 @@
 "i_gol2": [
 "Quando a seta ficar verde, toque na tela para o Chico chutar! Se errar o alvo, eu defendo!",
 4.9
+],
+"des_sorvete": [
+"Olha! É um sorvete!",
+1.24
+],
+"des_cogumelo": [
+"Olha! É um cogumelo!",
+1.23
+],
+"des_caminhao": [
+"Olha! É um caminhão!",
+1.37
+],
+"des_aviao": [
+"Olha! É um avião!",
+1.23
+],
+"des_baleia": [
+"Olha! É uma baleia!",
+1.39
+],
+"des_gato": [
+"Olha! É um gatinho!",
+1.35
+],
+"des_coelho": [
+"Olha! É um coelho!",
+1.11
+],
+"des_balao": [
+"Olha! É um balão!",
+1.26
+],
+"des_castelo": [
+"Olha! É um castelo!",
+1.44
+],
+"des_passarinho": [
+"Olha! É um passarinho!",
+1.51
+],
+"des_onibus": [
+"Olha! É um ônibus!",
+1.44
+],
+"des_presente": [
+"Olha! É um presente!",
+1.44
+],
+"des_raio": [
+"Olha! É um raio!",
+1.27
+],
+"des_lua": [
+"Olha! É uma lua!",
+1.3
+],
+"des_chapeu": [
+"Olha! É um chapéu de festa!",
+1.82
+],
+"des_camiseta": [
+"Olha! É uma camiseta!",
+1.52
+],
+"des_bolinho": [
+"Olha! É um bolinho!",
+1.14
+],
+"des_diamante": [
+"Olha! É um diamante!",
+1.43
+],
+"des_bota": [
+"Olha! É uma bota!",
+1.18
+],
+"des_trem": [
+"Olha! É um trem!",
+1.23
+],
+"des_sino": [
+"Olha! É um sino!",
+1.18
+],
+"des_maca": [
+"Olha! É uma maçã!",
+1.41
+],
+"des_juju": [
+"Olha! Sou eu, o Juju!",
+1.53
 ]
 }
