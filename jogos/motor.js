@@ -143,7 +143,7 @@ function abrir(id, nv) {
 function fechar(semHist) { if (J && J.sai) J.sai(); rodando = false; cancelAnimationFrame(RAF); J = null; JID = ''; calar(); document.body.className = ''; $('#fim').classList.remove('on'); $('#carrega').classList.remove('on'); $('#pintura').hidden = true; $('#rank').hidden = true; if (!semHist && location.hash) history.replaceState(null, '', location.pathname + location.search); lideres(); }
 function ganhou(fala) {
   if (FIM) return; FIM = true; barra(1); som.ganha(); festa(W * .3, H * .35, 40); festa(W * .7, H * .35, 40); if (fala && fala !== 'win') falar(fala, 'fase_ok'); else falar('fase_ok'); var bonus = 50 + (RELO0 ? Math.ceil(max(0, RELO)) * (soTempo(JID) ? 5 : 2) : 0); pontos(bonus); RELO0 = 0; var id = JID;
-  setTimeout(function () { if (JID !== id) return; $('#fim h2').textContent = 'Fase ' + NV + ' completa!'; var ed = EDUCA[JID]; $('#f-est').textContent = ed ? 'Muito bem!' : PTS + ' pontos'; $('#f-bon').textContent = ed ? '' : 'Bônus da fase: +' + bonus; $('#f-sai').textContent = ed ? 'Outros jogos' : 'Parar e ver o ranking'; $('#f-vid').innerHTML = temVida(JID) ? $('#vd').innerHTML : ''; $('#fim').classList.add('on'); $('#f-prox').focus({ preventScroll: true }); }, 1900);
+  setTimeout(function () { if (JID !== id || !FIM) return; $('#fim h2').textContent = 'Fase ' + NV + ' completa!'; var ed = EDUCA[JID]; $('#f-est').textContent = ed ? 'Muito bem!' : PTS + ' pontos'; $('#f-bon').textContent = ed ? '' : 'Bônus da fase: +' + bonus; $('#f-sai').textContent = ed ? 'Outros jogos' : 'Parar e ver o ranking'; $('#f-vid').innerHTML = temVida(JID) ? $('#vd').innerHTML : ''; $('#fim').classList.add('on'); $('#f-prox').focus({ preventScroll: true }); }, 1900);
 }
 
 /* ---- toque */

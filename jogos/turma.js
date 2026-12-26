@@ -5,12 +5,12 @@ function letra(t, x, y, z, c, o, l) { cx.font = '800 ' + z + 'px "Baloo 2",sans-
 /* ============ CHUTE A GOL ============ */
 (function () {
   var g, VAL = { 0: 10, 1: 20, 2: 50 }, COR = { 10: '#3fb8ef', 20: '#ff9f2e', 50: '#ff4a5c' }, TO = ['t-theo', 't-murilo', 't-felipe', 't-liz', 't-lizp'], BR = 0;
-  function alvos() { var C = mix([-2, -1, 1, 2]).slice(0, 2); C.push(0); g.al = C.map(function (c) { return { c: c, u: c * .178, v: c === 0 ? .8 : pick(NV < 2 ? [.62] : [.3, .74]), p: VAL[abs(c)], t: T, ok: 0 }; }); }
+  function alvos() { var C = mix([-2, -1, 1, 2]).slice(0, NV < 4 ? 2 : 1); C.push(0); g.al = C.map(function (c) { return { c: c, u: c * .178, v: c === 0 ? .8 : pick(NV < 2 ? [.62] : [.3, .74]), p: VAL[abs(c)], t: T, ok: 0 }; }); }
   function pt(u, v) { return [g.gx + u * g.gw, g.gy - v * g.gh]; }
-  function ra_() { return 52 / g.gw * (g.p ? 1 : 1.05) + .012; }
+  function ra_() { return (52 / g.gw * (g.p ? 1 : 1.05) + .012) * g.am; }
   JOGOS.gol = {
-    sp: ['chico-costas', 'a-chico', 'bola', 'nuvem', 'juju'].concat(TO), fala: 'i_gol',
-    ini: function (nv) { g = { pts: 0, meta: min(400, 100 + 50 * (nv - 1)), ch: 0, f: 0, t0: 0, fa: 0, ax: 0, net: -9, w: min(3.4, 1.25 + nv * .17), amp: nv < 3 ? .46 : min(.62, .5 + nv * .012), gv: nv < 2 ? 0 : min(2.2, .55 + nv * .16), ga: min(.3, .1 + nv * .025), gk: 0, tor: -9 }; this.muda(); alvos(); },
+    sp: ['chico-costas', 'a-chico', 'bola', 'nuvem', 'juju'].concat(TO), fala: 'i_gol2',
+    ini: function (nv) { g = { am: max(.6, .95 - nv * .05), pts: 0, meta: min(400, 100 + 50 * (nv - 1)), ch: 0, f: 0, t0: 0, fa: 0, ax: 0, net: -9, w: min(3.4, 1.25 + nv * .17), amp: nv < 3 ? .46 : min(.62, .5 + nv * .012), gv: nv < 2 ? 0 : min(2.2, .55 + nv * .16), ga: min(.3, .1 + nv * .025), gk: 0, tor: -9 }; this.muda(); alvos(); },
     muda: function () {
       if (!g) return; var p = W < 900; g.p = p; g.gx = W / 2; g.gw = p ? min(W * .88, H * .62) : min(W * .56, 800); g.gy = p ? lp(TOPO, H, .5) : H * .56; g.gh = min(g.gw * .46, g.gy - TOPO - (p ? 190 : 34)); g.bx = W / 2; g.by = p ? lp(TOPO, H, .84) : H - 92; g.cs = p ? min(.72, H / 2000) : .52; g.br = g.cs * .42; g.jk = g.gh / 534 * .5;
     },
@@ -18,17 +18,17 @@ function letra(t, x, y, z, c, o, l) { cx.font = '800 ' + z + 'px "Baloo 2",sans-
     tecla: function (k) { if (k === ' ' || k === 'ArrowUp') this.dn(); },
     mira: function () { return g.amp * sin(g.fa); },
     up: function (dt) {
-      if (!g.f) g.fa += dt * g.w; g.gt = (g.gt || 0) + dt * g.gv; if (g.f < 3) g.gk = g.gv ? g.ga * sin(g.gt * 1.7) : 0;
+      if (!g.f) g.fa += dt * g.w; g.gt = (g.gt || 0) + dt * g.gv; if (g.f < 2) g.gk = g.gv ? g.ga * sin(g.gt * 1.7) : 0;
       if (g.f === 1 && T - g.t0 > .42) {
         g.f = 2; g.t0 = T; som.bate(); solta(g.bx, g.by, 9, ['#fff', '#8fd163'], { v: 260 }); var m = null, d = 9; g.al.forEach(function (a) { var q = abs(a.u - g.ax); if (!a.ok && q < d) { d = q; m = a; } });
-        g.al0 = d < ra_() ? m : null; g.fy = g.al0 ? g.al0.v : abs(g.ax) < .1 ? .55 : .3; g.fora = abs(g.ax) > .485;
+        g.al0 = d < ra_() ? m : null; g.fy = g.al0 ? g.al0.v : abs(g.ax) < .1 ? .55 : .3; g.fora = abs(g.ax) > .485; g.sal = !g.fora && (!g.al0 || g.gv && g.al0.v < .68 && abs(g.ax - g.gk) < .085);
       }
       if (g.f === 2 && T - g.t0 >= .55) {
-        g.f = 3; g.t0 = T; var P = pt(g.ax, g.fy), pega_ = !g.fora && abs(g.ax - g.gk) < .085 && g.fy < .68;
+        g.f = 3; g.t0 = T; var P = pt(g.ax, g.fy), pega_ = g.sal;
         if (pega_) { g.r = 'def'; som.pop(); perde('gol_nao'); g.def = T; }
         else if (g.fora) { g.r = 'fora'; som.erro(); perde('gol_fora'); }
         else { var n = g.al0 ? g.al0.p : 5; g.r = 'gol'; g.net = T; g.tor = T; g.pts += n; pontos(n); som.certo(); chiado(.5, .16, 900); festa(P[0], P[1], g.al0 ? 34 : 16); txt(P[0], P[1] - 40, '+' + n, '#ffd23f'); if (g.al0) g.al0.ok = T; falar(g.al0 && n === 50 ? 'gol_alvo' : 'gol_sim'); barra(g.pts / g.meta); }
-        var fim = g.pts >= g.meta; daqui(fim ? 1.7 : 1.75, function () { if (FIM) return; if (fim) { ganhou('gol_fim'); g.tor = T + 99; return; } g.f = 0; g.r = ''; if (g.al0) alvos(); g.fa = rnd(0, 6); });
+        var fim = g.pts >= g.meta; daqui(fim ? 1.7 : 1.75, function () { if (FIM) return; if (fim) { ganhou('gol_fim'); g.tor = T + 99; return; } g.f = 0; g.r = ''; alvos(); g.fa = rnd(0, 6); });
       }
     },
     dr: function () {
@@ -46,7 +46,7 @@ function letra(t, x, y, z, c, o, l) { cx.font = '800 ' + z + 'px "Baloo 2",sans-
       var ra = ra_() * g.gw - 8; g.al.forEach(function (o, i) { var P = pt(o.u, o.v), e = o.ok ? 1 - eo((T - o.ok) / .35) : volta((T - o.t - i * .1) / .45), pu = 1 + .05 * sin(T * 5 + i * 2); if (e <= .02) return; cx.save(); cx.translate(P[0], P[1]); cx.scale(e * pu, e * pu); [[1, '#fff'], [.82, COR[o.p]], [.56, '#fff']].forEach(function (c) { cx.fillStyle = c[1]; cx.beginPath(); cx.arc(0, 0, ra * c[0], 0, TAU); cx.fill(); }); cx.lineWidth = 5; cx.strokeStyle = 'rgba(22,64,107,.55)'; cx.beginPath(); cx.arc(0, 0, ra, 0, TAU); cx.stroke(); letra(String(o.p), 0, ra * .24, ra * .72, COR[o.p]); cx.restore(); });
       if (g.f === 3 && g.r === 'gol') bola();
       /* goleiro Juju */
-      var kx = g.gx + g.gk * g.gw; if (g.r === 'def') kx = lp(kx, g.gx + g.ax * g.gw, .7); sombra(kx, y0 + 6, 70, .2); juju('juju', kx, y0 + 8, g.jk / .67, 0, 0, g.r === 'def' ? 'festa' : g.r === 'gol' ? 'tombo' : g.f === 2 ? 'achou' : 'espia', { id: 'gol', vel: 0 });
+      var kx = g.gx + g.gk * g.gw; if (g.sal && g.f >= 2) kx = lp(kx, g.gx + g.ax * g.gw, g.f === 3 ? 1 : eo((T - g.t0) / .5)); sombra(kx, y0 + 6, 70, .2); juju('juju', kx, y0 + 8, g.jk / .67, 0, 0, g.r === 'def' ? 'festa' : g.r === 'gol' ? 'tombo' : g.f === 2 ? 'achou' : 'espia', { id: 'gol', vel: 0 });
       cx.lineJoin = 'round'; cx.lineCap = 'round'; [['#9fb2cc', 24], ['#fff', 16]].forEach(function (c) { cx.strokeStyle = c[0]; cx.lineWidth = c[1]; cx.beginPath(); cx.moveTo(a, y0 + 4); cx.lineTo(a, topo); cx.lineTo(b, topo); cx.lineTo(b, y0 + 4); cx.stroke(); });
       if (g.f < 3 || g.r !== 'gol') bola(); chico(); if (!g.f) seta();
       /* pontos */

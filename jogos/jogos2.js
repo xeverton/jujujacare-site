@@ -7,13 +7,15 @@ function andar(n, x, y, k, fase, flip) { sombra(x, y, 105 * k); if (n === 'juju'
 /* ============ 1. PASSEIO DE BARQUINHO ============ */
 (function () {
   var g, AM = ['macaco', 'elefante', 'girafa', 'tartaruga', 'pinguim'], FR = ['banana', 'maca', 'laranja', 'morango'];
+  window._barco = function () { return g; };
   JOGOS.barco = {
     sp: ['casco', 'juju-pula', 'estrela', 'tronco', 'nuvem', 'arvore', 'moita', 'junco', 'cais'].concat(AM, FR), fala: 'i_barco',
     ini: function (nv) {
       var v = 235 + min(nv, 9) * 22, D = v * 30; g = { v: v, D: D, d: 0, it: [], k: W < 900 ? .5 : .56, am: AM[(nv - 1) % 5], fase: 0, tr: 0, bat: 0, vel: 1 }; g.k = max(.5, min(.62, W / 2000)); this.muda(); g.y = g.ty = (g.y0 + g.y1) / 2;
-      var x = W * .9, tot = 0; while (x < D - 260) {
-        if (nv > 1 && Math.random() < min(.5, .16 + nv * .05)) { g.it.push({ n: 'tronco', x: x, u: rnd(.1, .95) }); x += 260; }
-        else { var n = 3 + Math.floor(rnd(0, 3)), u = rnd(.15, .85), a = rnd(-.25, .25), fr = Math.random() < .3 ? pick(FR) : 'estrela'; for (var i = 0; i < n; i++) { g.it.push({ n: fr, x: x + i * 105, u: cl(u + a * sin(i * .9), .04, .97) }); tot++; } x += n * 105 + rnd(150, 260); }
+      var x = W * .9, tot = 0, uu = .5, ts = 0; while (x < D - 260) {
+        /* troncos desde a fase 1, metade deles no caminho por onde o barco vem; nunca mais de dois seguidos */
+        if (tot && ts < 2 && Math.random() < min(.62, .36 + nv * .04)) { g.it.push({ n: 'tronco', x: x, u: Math.random() < .55 ? uu : rnd(.1, .95) }); ts++; uu = uu > .5 ? rnd(.1, .4) : rnd(.6, .92); x += 330; }
+        else { var n = 3 + Math.floor(rnd(0, 3)), u = rnd(.15, .85), a = rnd(-.25, .25), fr = Math.random() < .3 ? pick(FR) : 'estrela'; for (var i = 0; i < n; i++) { uu = cl(u + a * sin(i * .9), .04, .97); g.it.push({ n: fr, x: x + i * 105, u: uu }); tot++; } ts = 0; x += n * 105 + rnd(150, 260); }
       } g.tot = tot;
     },
     muda: function () { if (!g) return; g.y0 = H * (W < H ? .47 : .5); g.y1 = H - 62; g.bx = W * (W < H ? .32 : .27); },
