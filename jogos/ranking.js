@@ -1,7 +1,7 @@
 /* Ranking de cada jogo. RANKING_URL = endereco do ranking.php; vazio = guarda so neste aparelho */
 'use strict';
 var RANKING_URL = '';
-var RKN = { gol: 'Chute a Gol do Chico', patinete: 'Patinete do Felipe', estrelas: 'Estrelas do Murilo', corre: 'Corre, Juju!', barco: 'Passeio de Barquinho', pinguim: 'Escorrega, Pinguim!', esconde: 'Cadê a Turma?', pegadas: 'Quem Passou Aqui?', banho: 'Banho do Elefante', macaco: 'Macaco Comilão', bolhas: 'Bolhas do Juju', memoria: 'Jogo da Memória', quebra: 'Quebra-cabeça' };
+var RKN = { gol: 'Chute a Gol do Chico', patinete: 'Patinete do Felipe', corre: 'Corre, Juju!', barco: 'Passeio de Barquinho', pinguim: 'Escorrega, Pinguim!', banho: 'Banho do Elefante' };
 var RKA = ['juju', 'theo', 'murilo', 'chico', 'felipe', 'liz', 'lizp'], RKS = { j: '', q: 'hoje', d: null, pts: 0, eu: null }, RKFORA = false;
 (function () {
   function hoje() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
