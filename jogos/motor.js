@@ -15,7 +15,8 @@ function guarda(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catc
 function pega(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
 /* toda partida comeca do zero: fase 1, 3 vidas e 0 ponto (ver ranking.js) */
 var VID = 3, PTS = 0, INV = 0, MORTO = false, RELO = 0, RELO0 = 0;
-function temVida(id) { return !(JOGOS[id] && JOGOS[id].semrank); }
+function temVida(id) { return !(JOGOS[id] && (JOGOS[id].semrank || JOGOS[id].tempo)); }
+function soTempo(id) { return !!(JOGOS[id] && JOGOS[id].tempo); }
 
 function medir() {
   var w = innerWidth, h = innerHeight; DPR = min(TETO, devicePixelRatio || 1); S = min(w, h) / 720; if (w / h > 2.2) S = w / 1584;
@@ -109,7 +110,10 @@ function perde(fala) {
   if (FIM || T < INV || !temVida(JID)) return true; INV = T + .9; VID--; coracoes(); var e = $('#vd'); e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); PA.push({ x: W / 2, y: TOPO + 150, vx: 0, vy: -60, r: 44, c: '#ff5a78', t: 0, d: 1.1, g: 0, s: VID ? '-1 vida' : 'Fim!' });
   if (VID > 0) { if (fala) falar(fala); return true; } FIM = true; som.erro(); calar(); if (J && J.morre) J.morre(); else MORTO = true; var id = JID; setTimeout(function () { if (JID === id) fimDeJogo('vidas'); }, 1300); return false;
 }
-/* tempo da fase (banho, memoria e quebra-cabeca): acabou o tempo, perde uma vida e ganha mais um tempo */
+/* jogos contra o relogio (banho e quebra-cabeca): sem coracoes; o cronometro fica no lugar deles e, se zerar, a partida acaba */
+function cronometro() { var e = $('#vd'), n = Math.max(0, Math.ceil(RELO)), p = RELO < 5; if (e._n === n) return; e._n = n; e.innerHTML = '<b class="cron' + (p ? ' p' : '') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.500" r="8"/><path d="M12 9v4.500l3 2M9.500 2.500h5"/></svg>' + n + 's</b>'; e.setAttribute('aria-label', n + ' segundos'); if (p && n && T > 1) som.toque(); }
+function acabouTempo() { if (FIM) return; FIM = true; MORTO = true; RELO0 = 0; som.erro(); calar(); PA.push({ x: W / 2, y: TOPO + 150, vx: 0, vy: -40, r: 44, c: '#ff5a78', t: 0, d: 1.2, g: 0, s: 'Tempo!' }); var id = JID; setTimeout(function () { if (JID === id) fimDeJogo('tempo'); }, 1300); }
+/* tempo da fase. Na memoria, que tambem tem vidas, acabar o tempo tira uma vida e da mais um tempo */
 function relogio(s) { RELO = RELO0 = s; }
 function estrela(n) { EST += n || 1; pontos((n || 1) * 10); var e = $('#est'); e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); }
 
@@ -123,11 +127,11 @@ function passo(n) {
 }
 function quadro(dt) {
   T += dt; for (var i = TIMERS.length - 1; i >= 0; i--) if (T >= TIMERS[i].t) { var q = TIMERS.splice(i, 1)[0]; q.f(); }
-  if (J && J.up && !MORTO) J.up(dt); if (RELO0 && !FIM && T > 1) { RELO -= dt; $('#nv').textContent = 'Fase ' + NV + ' · ' + Math.max(0, Math.ceil(RELO)) + 's'; $('#nv').classList.toggle('pressa', RELO < 10); if (RELO <= 0) { RELO = RELO0 * .6; perde('tempo'); } } cx.setTransform(DPR * S, 0, 0, DPR * S, 0, 0); if (J) { J.dr(); parts(dt); }
+  if (J && J.up && !MORTO) J.up(dt); if (RELO0 && !FIM && J.tempo) { if (T > 1) RELO -= dt; cronometro(); if (RELO <= 0) acabouTempo(); } else if (RELO0 && !FIM && T > 1) { RELO -= dt; $('#nv').textContent = 'Fase ' + NV + ' · ' + Math.max(0, Math.ceil(RELO)) + 's'; $('#nv').classList.toggle('pressa', RELO < 10); if (RELO <= 0) { RELO = RELO0 * .6; perde('tempo'); } } cx.setTransform(DPR * S, 0, 0, DPR * S, 0, 0); if (J) { J.dr(); parts(dt); }
 }
 function abrir(id, nv) {
   var g = JOGOS[id]; if (!g) return; JID = id; if (!nv) { nv = 1; VID = 3; PTS = 0; } NV = nv; INV = 0; MORTO = false; RELO = RELO0 = 0; FIM = false; EST = 0; $('#rank').hidden = true; $('#nv').classList.remove('pressa'); PA = []; TIMERS = []; $('#est').lastChild.textContent = PTS; coracoes(); barra(0); $('#nv').textContent = 'Fase ' + NV; 
-  document.body.className = 'jogando j-' + id; $('#fim').classList.remove('on'); $('#carrega').classList.add('on'); $('#barra').style.visibility = g.livre ? 'hidden' : ''; $('#nv').style.display = g.livre ? 'none' : ''; $('#est').style.display = $('#vd').style.display = temVida(id) ? '' : 'none';
+  document.body.className = 'jogando j-' + id; $('#fim').classList.remove('on'); $('#carrega').classList.add('on'); $('#barra').style.visibility = g.livre ? 'hidden' : ''; $('#nv').style.display = g.livre ? 'none' : ''; $('#est').style.display = $('#vd').style.display = g.semrank ? 'none' : ''; if (g.tempo) { $('#vd').innerHTML = ''; $('#vd')._n = -1; }
   medir(); var id0 = id; carrega(g.sp.concat(['juju-fala'])).then(function () {
     if (JID !== id0) return; $('#carrega').classList.remove('on'); T = 0; J = g; g.ini(NV); if (g.fala) falar(typeof g.fala === 'function' ? g.fala() : g.fala, g.fala2 && g.fala2()); if (!rodando) { rodando = true; ult = performance.now(); RAF = requestAnimationFrame(passo); }
   });
@@ -135,8 +139,8 @@ function abrir(id, nv) {
 }
 function fechar(semHist) { if (J && J.sai) J.sai(); rodando = false; cancelAnimationFrame(RAF); J = null; JID = ''; calar(); document.body.className = ''; $('#fim').classList.remove('on'); $('#carrega').classList.remove('on'); $('#pintura').hidden = true; $('#rank').hidden = true; if (!semHist && location.hash) history.replaceState(null, '', location.pathname + location.search); lideres(); }
 function ganhou(fala) {
-  if (FIM) return; FIM = true; barra(1); som.ganha(); festa(W * .3, H * .35, 40); festa(W * .7, H * .35, 40); if (fala && fala !== 'win') falar(fala, 'fase_ok'); else falar('fase_ok'); var bonus = 50 + (RELO0 ? Math.ceil(max(0, RELO)) * 2 : 0); pontos(bonus); RELO0 = 0; var id = JID;
-  setTimeout(function () { if (JID !== id) return; $('#fim h2').textContent = 'Fase ' + NV + ' completa!'; $('#f-est').textContent = PTS + ' pontos'; $('#f-bon').textContent = 'Bônus da fase: +' + bonus; $('#f-vid').innerHTML = $('#vd').innerHTML; $('#fim').classList.add('on'); $('#f-prox').focus({ preventScroll: true }); }, 1900);
+  if (FIM) return; FIM = true; barra(1); som.ganha(); festa(W * .3, H * .35, 40); festa(W * .7, H * .35, 40); if (fala && fala !== 'win') falar(fala, 'fase_ok'); else falar('fase_ok'); var bonus = 50 + (RELO0 ? Math.ceil(max(0, RELO)) * (soTempo(JID) ? 5 : 2) : 0); pontos(bonus); RELO0 = 0; var id = JID;
+  setTimeout(function () { if (JID !== id) return; $('#fim h2').textContent = 'Fase ' + NV + ' completa!'; $('#f-est').textContent = PTS + ' pontos'; $('#f-bon').textContent = 'Bônus da fase: +' + bonus; $('#f-vid').innerHTML = temVida(JID) ? $('#vd').innerHTML : ''; $('#fim').classList.add('on'); $('#f-prox').focus({ preventScroll: true }); }, 1900);
 }
 
 /* ---- toque */
