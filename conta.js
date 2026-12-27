@@ -1,4 +1,4 @@
-/* Juju Jacaré – contagem anônima de visitas. Sem nome, sem IP, sem anúncio. O código é sorteado no aparelho e troca todo mês. */
+/* Juju Jacaré – contagem de visitas. Sem IP, sem anúncio. O código é sorteado no aparelho e troca todo mês. O nome curto do jogador vai junto só na tela de jogos, quando a pessoa digita. */
 (function () {
   var URL_ = 'https://juju-admin.xeverton.workers.dev/conta'; /* endereço do Juju Admin (…/conta). Vazio = desligado */
   var app = /^android-app:/.test(document.referrer) || (window.matchMedia && matchMedia('(display-mode:standalone)').matches);
@@ -6,8 +6,13 @@
   function id() { var m = new Date().toISOString().slice(0, 7), k = null; try { k = JSON.parse(localStorage.getItem('jj_conta')); } catch (e) {} if (!k || k.m !== m) { var a = new Uint8Array(8); crypto.getRandomValues(a); k = { m: m, v: Array.from(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('') }; try { localStorage.setItem('jj_conta', JSON.stringify(k)); } catch (e) {} } return k.v; }
   var V = id(), ult = '', L = Math.min(screen.width, screen.height), AP = !('ontouchstart' in window) ? 'computador' : L >= 600 ? 'tablet' : 'celular';
   function video() { var tv = document.getElementById('tv'); if (tv && tv.classList.contains('on') && window.TV && TV[window.tvI]) return TV[tvI].id; var f = document.querySelectorAll('iframe[src*="youtube"]'), r = ''; f.forEach(function (x) { var m = x.src.match(/embed\/([\w-]{11})/), b = x.getBoundingClientRect(); if (m && b.width > 40 && b.bottom > 0 && b.top < innerHeight) r = r || m[1]; }); return r; }
+  /* jogador deste aparelho: {n, a, q}. */
+  function jog() { try { var P = JSON.parse(localStorage.getItem('jj3_eu')); if (!P || !P.n) return null; var M = JSON.parse(localStorage.getItem('jj3_cod') || '{}'); P.q = M[P.n + '|' + (P.a | 0)]; return P.q ? P : null; } catch (e) { return null; } }
+  function envia(o) { o.v = V; o.a = AP; var d = JSON.stringify(o); if (!(navigator.sendBeacon && navigator.sendBeacon(URL_, d))) fetch(URL_, { method: 'POST', body: d, keepalive: true }).catch(function () {}); }
+  window.jjJogador = { sou: function (P) { try { var M = JSON.parse(localStorage.getItem('jj3_cod') || '{}'), k = P.n + '|' + (P.a | 0); if (!M[k]) { var a = new Uint8Array(8); crypto.getRandomValues(a); M[k] = Array.from(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); localStorage.setItem('jj3_cod', JSON.stringify(M)); } envia({ w: 'sou', q: M[k], n: P.n, av: P.a | 0, ok: 1 }); } catch (e) {} },
+    apaga: function () { try { var M = JSON.parse(localStorage.getItem('jj3_cod') || '{}'); Object.keys(M).forEach(function (k) { envia({ w: 'sai', q: M[k] }); }); localStorage.removeItem('jj3_cod'); } catch (e) {} } };
   function pag() { return location.pathname.replace(/index\.html$/, '').replace(/^\/|\/$/g, '').slice(0, 40) || 'inicio'; }
-  function manda(sai) { var d = { v: V, p: pag(), j: (typeof JID === 'string' && JID) || '', y: video(), a: AP }; ult = d.p + d.j + d.y; if (sai) d.x = 1; d = JSON.stringify(d); if (navigator.sendBeacon) navigator.sendBeacon(URL_, d); else fetch(URL_, { method: 'POST', body: d, keepalive: true }).catch(function () {}); }
+  function manda(sai) { var d = { v: V, p: pag(), j: (typeof JID === 'string' && JID) || '', y: video(), a: AP }; ult = d.p + d.j + d.y; if (sai) d.x = 1; var q = jog(); if (q && /^jogos/.test(d.p)) d.q = q.q; d = JSON.stringify(d); if (navigator.sendBeacon) navigator.sendBeacon(URL_, d); else fetch(URL_, { method: 'POST', body: d, keepalive: true }).catch(function () {}); }
   function ve() { if (document.hidden) return; var d = pag() + ((typeof JID === 'string' && JID) || '') + video(); if (d !== ult) manda(); }
   /* canal do WhatsApp: quem viu o convite e quem tocou para entrar (o WhatsApp não diz quem seguiu) */
   window.jjConta = function (w, o) { var d = JSON.stringify({ v: V, a: AP, w: w, o: o || '' }); if (!(navigator.sendBeacon && navigator.sendBeacon(URL_, d))) fetch(URL_, { method: 'POST', body: d, keepalive: true }).catch(function () {}); };
