@@ -9,5 +9,8 @@
   function pag() { return location.pathname.replace(/index\.html$/, '').replace(/^\/|\/$/g, '').slice(0, 40) || 'inicio'; }
   function manda(sai) { var d = { v: V, p: pag(), j: (typeof JID === 'string' && JID) || '', y: video(), a: AP }; ult = d.p + d.j + d.y; if (sai) d.x = 1; d = JSON.stringify(d); if (navigator.sendBeacon) navigator.sendBeacon(URL_, d); else fetch(URL_, { method: 'POST', body: d, keepalive: true }).catch(function () {}); }
   function ve() { if (document.hidden) return; var d = pag() + ((typeof JID === 'string' && JID) || '') + video(); if (d !== ult) manda(); }
+  /* canal do WhatsApp: quem viu o convite e quem tocou para entrar (o WhatsApp não diz quem seguiu) */
+  window.jjConta = function (w, o) { var d = JSON.stringify({ v: V, a: AP, w: w, o: o || '' }); if (!(navigator.sendBeacon && navigator.sendBeacon(URL_, d))) fetch(URL_, { method: 'POST', body: d, keepalive: true }).catch(function () {}); };
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="whatsapp.com/channel/"]'); if (a) jjConta('foi', a.closest('#jjw') ? 'convite' : a.closest('#siga') ? 'siga' : a.closest('footer') ? 'rodape' : 'bio'); }, true);
   manda(); setInterval(function () { if (!document.hidden) manda(); }, 60000); setInterval(ve, 3000); addEventListener('pagehide', function () { manda(1); }); document.addEventListener('visibilitychange', function () { manda(document.hidden ? 1 : 0); });
 })();

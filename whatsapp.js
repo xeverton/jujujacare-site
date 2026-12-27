@@ -38,7 +38,7 @@
       '<h2 id="jjwt">O Juju está no WhatsApp!</h2><p>Papais e mamães: entrem no canal e recebam as novidades.</p>'+
       '<ul><li>🎬 Vídeo novo</li><li>🎮 Jogo novo</li><li>🎨 Desenho para colorir</li></ul>'+
       '<a class="go"'+A+'>'+BAL+'Entrar no canal</a><small>É grátis e seu número não aparece para os outros seguidores.</small><button class="no" type="button">Agora não</button></div>';
-    d.body.appendChild(w);requestAnimationFrame(function(){w.classList.add('on')});
+    d.body.appendChild(w);requestAnimationFrame(function(){w.classList.add('on')});window.jjConta&&jjConta('viu');
     function close(dias){w.classList.remove('on');d.removeEventListener('keydown',esc);setTimeout(function(){w.remove();s.remove()},300);if(dias){st.snooze=Date.now()+dias*DAY;set(st)}try{antes&&antes.focus({preventScroll:true})}catch(e){}}
     function esc(e){if(e.key==='Escape')close(7)}
     d.addEventListener('keydown',esc);
@@ -48,5 +48,6 @@
     try{w.querySelector('.x').focus({preventScroll:true})}catch(e){}
   }
   fixos();
+  var cw=d.getElementById('cw');if(cw)cw.addEventListener('click',foi);
   if(!st.done&&!(st.snooze>Date.now()))setTimeout(open,7000);
 })();
