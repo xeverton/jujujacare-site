@@ -81,7 +81,8 @@ class Redes {
       }
       const ids = JSON.parse(b.op('yt_ids') || '[]'), pg = Math.ceil(ids.length / 50);
       if (n <= pg) {
-        const q = await this.yt('videos?part=snippet,statistics,status&fields=items(id,snippet(title,publishedAt,thumbnails/medium/url),statistics,status(privacyStatus,publishAt))&id=' + ids.slice(n * 50 - 50, n * 50).join(',')); 
+        const q = await this.yt('videos?part=snippet,statistics,status,contentDetails,player&maxHeight=720&fields=items(id,snippet(title,publishedAt,thumbnails/medium/url),statistics,status(privacyStatus,publishAt),contentDetails/duration,player(embedHeight,embedWidth))&id=' + ids.slice(n * 50 - 50, n * 50).join(',')), lg = n === 1 ? [] : JSON.parse(b.op('yt_longos') || '[]');
+        /* longo = deitado, ou com mais de 3 minutos */ for (const v of q.items) { const m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(v.contentDetails?.duration || '') || [], s = (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0), w = +v.player?.embedWidth || 0, h = +v.player?.embedHeight || 0; if (s > 180 || (w && h ? w > h : s > 75 && !/#shorts?/i.test(v.snippet.title))) lg.push(v.id); } await b.poe({ yt_longos: JSON.stringify(lg) });
         await b.lote([this.sitens('youtube', q.items.map((v) => ({ id: v.id, titulo: v.snippet.title, url: 'https://youtu.be/' + v.id, capa: v.snippet.thumbnails?.medium?.url || '', quando: Math.floor(Date.parse(v.status.publishAt || v.snippet.publishedAt) / 1000), estado: v.status.publishAt ? 'agendado' : v.status.privacyStatus, views: +v.statistics?.viewCount || 0, curt: +v.statistics?.likeCount || 0, com: +v.statistics?.commentCount || 0 }))), ...(n === pg && ids.length < 250 ? [b.s("DELETE FROM item WHERE rede='youtube' AND id NOT IN (SELECT value FROM json_each(?))", JSON.stringify(ids))] : []), ...(n === pg ? [b.s("INSERT OR REPLACE INTO opcao SELECT ?1, json_group_object(id, views) FROM item WHERE rede='youtube' AND estado='public'", 'ytv:' + dia()), b.s("DELETE FROM opcao WHERE k LIKE 'ytv:%' AND k<?", 'ytv:' + dia(15))] : [])]); return n + 1;
       }
       if (n === pg + 2) { await this.negocio(); return -1; }
@@ -120,7 +121,7 @@ class Redes {
   async negocio() {
     const b = this.b, ult = (await b.um("SELECT max(d) d FROM rede_dia WHERE rede='youtube' AND est=0")).d || dia(3), rel = (o) => this.yt('reports?' + form({ ids: 'channel==MINE', endDate: dia(), ...o })), o = { 'ytg:ult': ult }, erros = [], mes = dia().slice(0, 8) + '01', passado = menos(mes, 1).slice(0, 8) + '01', ini60 = passado < dia(60) ? passado : dia(60);
     const pega = async (k, q) => { try { o['ytg:' + k] = JSON.stringify((await rel(q)).rows || []); } catch (e) { if (!(e instanceof Falha)) throw e; erros.push(k + ': ' + e.message); } };
-    const vid = { dimensions: 'video,creatorContentType', metrics: 'views,estimatedMinutesWatched,averageViewPercentage,subscribersGained', sort: '-views', maxResults: 200 };
+    const vid = { dimensions: 'video', metrics: 'views,estimatedMinutesWatched,averageViewPercentage,subscribersGained', sort: '-views', maxResults: 200 };
     await pega('tipo', { startDate: dia(60), dimensions: 'day,creatorContentType', metrics: 'views,estimatedMinutesWatched', sort: 'day' });
     await pega('v7', { startDate: menos(ult, 6), endDate: ult, ...vid }); await pega('v14', { startDate: menos(ult, 13), endDate: menos(ult, 7), ...vid });
     await pega('origem', { startDate: menos(ult, 6), endDate: ult, dimensions: 'insightTrafficSourceType', metrics: 'views,estimatedMinutesWatched', sort: '-views' });
@@ -160,8 +161,8 @@ async function negocio(b, parcial) {
   const o = { ult, erro: b.op('ytg:erro'), tipos: {}, longos: [], origem: [], renda: null, ganham: [] }, T = J('tipo'), V = J('v7'), W = Object.fromEntries(J('v14').map((x) => [x[0], x])), rv = Object.fromEntries(J('rvid').map((x) => [x[0], +x[1]]));
   for (const [k, f] of [['longo', LONGO], ['curto', (t) => /^shorts$/i.test(t)]]) { const L = T.filter((x) => f(x[1])), a = entre(L, de7, ult), z = entre(L, de14, ate14); o.tipos[k] = { v: som(a, 2), va: som(z, 2), m: som(a, 3), ma: som(z, 3), dias: L.filter((x) => x[0] >= dd(29) && x[0] <= ult).map((x) => ({ d: x[0], v: +x[2] })) }; }
   const hj = (id) => on && on[id] != null && I[id] ? Math.max(0, I[id].views - on[id]) : null;
-  const ids = new Set(V.filter((x) => LONGO(x[1])).map((x) => x[0])); for (const x of J('v14')) if (LONGO(x[1])) ids.add(x[0]);
-  const M = Object.fromEntries(V.map((x) => [x[0], x])); for (const id of ids) { const x = M[id] || [], w = W[id] || [], i = I[id]; if (i) o.longos.push({ id, titulo: i.titulo, capa: i.capa, url: i.url, quando: i.quando, total: i.views, v: +x[2] || 0, va: +w[2] || 0, pct: Math.round(+x[4] || 0), min: +x[3] || 0, insc: +x[5] || 0, hoje: hj(id), renda: rv[id] ?? null }); }
+  const ids = new Set(JSON.parse(b.op('yt_longos') || '[]'));
+  const M = Object.fromEntries(V.map((x) => [x[0], x])); for (const id of ids) { const x = M[id] || [], w = W[id] || [], i = I[id]; if (i) o.longos.push({ id, titulo: i.titulo, capa: i.capa, url: i.url, quando: i.quando, total: i.views, v: +x[1] || 0, va: +w[1] || 0, pct: Math.round(+x[3] || 0), min: +x[2] || 0, insc: +x[4] || 0, hoje: hj(id), renda: rv[id] ?? null }); }
   o.longos.sort((a, z) => z.v - a.v); o.hoje_longos = on ? o.longos.reduce((a, x) => a + (x.hoje || 0), 0) : null;
   const OR = J('origem'), ot = som(OR, 1); o.origem = OR.slice(0, 7).map((x) => ({ nome: ORIGEM[x[0]] || 'Outros', n: +x[1], pct: ot ? Math.round(x[1] / ot * 100) : 0 }));
   if (b.op('yt_renda') === '1') {
