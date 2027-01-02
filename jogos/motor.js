@@ -152,6 +152,8 @@ var DED = null;
 cv.addEventListener('pointerdown', function (e) { ac(); if (J && J.multi) { var q = pos(e); J.dn(q[0], q[1], e.pointerId); e.preventDefault(); return; } if (!J || FIM || DED !== null) return; DED = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (x) {} var p = pos(e); J.dn && J.dn(p[0], p[1]); e.preventDefault(); });
 cv.addEventListener('pointermove', function (e) { if (J && J.multi) { var q = pos(e); J.mv(q[0], q[1], e.pointerId); return; } if (!J || (DED !== null && e.pointerId !== DED)) return; var p = pos(e); J.mv && J.mv(p[0], p[1], DED !== null); });
 function solto(e) { if (J && J.multi) { J.up2(0, 0, e.pointerId); return; } if (e.pointerId !== DED) return; DED = null; if (J && J.up2) { var p = pos(e); J.up2(p[0], p[1]); } }
+/* dois toques rápidos: o iPhone tentava dar zoom e rolar a página, e a tela subia e descia */
+['touchmove', 'touchend', 'dblclick'].forEach(function (n) { $('#jogo').addEventListener(n, function (e) { if (e.cancelable && !e.target.closest('button,a,input,select,textarea,#pintura,#fim')) e.preventDefault(); }, { passive: false }); });
 cv.addEventListener('pointerup', solto); cv.addEventListener('pointercancel', solto);
 addEventListener('keydown', function (e) { if (!J) return; if (e.key === 'Escape' && !(e.target.closest && e.target.closest('input'))) { fechar(); return; } if (e.target.closest && e.target.closest('input')) return; if (J.tecla && !FIM && /^(Arrow|\s| )/.test(e.key)) { ac(); J.tecla(e.key); e.preventDefault(); } });
 addEventListener('resize', function () { if (J || JID) medir(); });

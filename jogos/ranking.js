@@ -54,6 +54,7 @@ var RKA = ['juju', 'theo', 'murilo', 'chico', 'felipe', 'liz', 'lizp'], RKS = { 
   var fecha0 = window.fechar; window.fechar = function () { fecha0.apply(this, arguments); setTimeout(perguntaNome, 60); };
   /* codigo sorteado de cada jogador deste aparelho (o mesmo da contagem) */
   function cod(P) { var M = {}, k = P.n + '|' + (P.a | 0); try { M = JSON.parse(localStorage.getItem('jj3_cod') || '{}'); } catch (e) {} if (!M[k]) { var a = new Uint8Array(8); crypto.getRandomValues(a); M[k] = Array.from(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); try { localStorage.setItem('jj3_cod', JSON.stringify(M)); } catch (e) {} } return M[k]; }
+  window.codJogador = cod;
   function corpo(j, x) { return JSON.stringify({ j: j, n: x.n, a: x.a, p: x.p, q: cod(x) }); }
   /* recordes que ja estavam neste aparelho entram uma vez no ranking de todos */
   function sobe() { var P = eu(); if (!RANKING_URL || !P || pega('jj3_subiu', '') === P.n + P.a) return Promise.resolve(); var L = Object.keys(RKN).map(function (j) { var m = um(pega('jj3_rk_' + j, []).filter(function (e) { return e.n === P.n && (e.a | 0) === P.a && e.p > 0; }))[0]; return m && rede({ b: corpo(j, m) }); }).filter(Boolean); return Promise.all(L).then(function () { guarda('jj3_subiu', P.n + P.a); }, function () {}); }

@@ -7,15 +7,17 @@ function letra(t, x, y, z, c, o, l) { cx.font = '800 ' + z + 'px "Baloo 2",sans-
   var g, VAL = { 0: 10, 1: 20, 2: 50 }, COR = { 10: '#3fb8ef', 20: '#ff9f2e', 50: '#ff4a5c' }, TO = ['t-theo', 't-murilo', 't-felipe', 't-liz', 't-lizp'], BR = 0;
   function alvos() { var C = mix([-2, -1, 1, 2]).slice(0, NV < 4 ? 2 : 1); C.push(0); g.al = C.map(function (c) { return { c: c, u: c * .178, v: c === 0 ? .8 : pick(NV < 2 ? [.62] : [.3, .74]), p: VAL[abs(c)], t: T, ok: 0 }; }); }
   function pt(u, v) { return [g.gx + u * g.gw, g.gy - v * g.gh]; }
-  function ra_() { return (52 / g.gw * (g.p ? 1 : 1.05) + .012) * g.am; }
+  function ra_() { return g.on ? .075 : (52 / g.gw * (g.p ? 1 : 1.05) + .012) * g.am; }
   JOGOS.gol = {
     pin: ['p-ceu', 'p-longe', 'p-grama'],
     sp: ['chico-costas', 'a-chico', 'bola', 'nuvem', 'juju'].concat(TO), fala: 'i_gol2',
-    ini: function (nv) { g = { am: max(.6, .95 - nv * .05), pts: 0, meta: min(400, 100 + 50 * (nv - 1)), ch: 0, f: 0, t0: 0, fa: 0, ax: 0, net: -9, w: min(3.4, 1.25 + nv * .17), amp: nv < 3 ? .46 : min(.62, .5 + nv * .012), gv: nv < 2 ? 0 : min(2.2, .55 + nv * .16), ga: min(.3, .1 + nv * .025), gk: 0, tor: -9 }; this.muda(); alvos(); },
+    ini: function (nv) { g = { am: max(.6, .95 - nv * .05), pts: 0, meta: min(400, 100 + 50 * (nv - 1)), ch: 0, f: 0, t0: 0, fa: 0, ax: 0, net: -9, w: min(3.4, 1.25 + nv * .17), amp: nv < 3 ? .46 : min(.62, .5 + nv * .012), gv: nv < 2 ? 0 : min(2.2, .55 + nv * .16), ga: min(.3, .1 + nv * .025), gk: 0, tor: -9 }; if (window.AMG && AMG.jogando) { g.on = 1; g.w = 1.5; g.amp = .46; g.gv = g.ga = 0; g.am = 1; g.meta = 1e9; } this.muda(); alvos(); },
     muda: function () {
       if (!g) return; var p = W < 900; g.p = p; g.gx = W / 2; g.gw = p ? min(W * .88, H * .62) : min(W * .56, 800); g.gy = p ? lp(TOPO, H, .5) : H * .56; g.gh = min(g.gw * .46, g.gy - TOPO - (p ? 190 : 34)); g.bx = W / 2; g.by = p ? lp(TOPO, H, .84) : H - 92; g.cs = p ? min(.72, H / 2000) : .52; g.br = g.cs * .42; g.jk = g.gh / 534 * .5;
     },
-    dn: function () { if (g.f || T < .5) return; g.f = 1; g.t0 = T; g.ax = this.mira(); g.ch++; som.toque(); },
+    dn: function () { if (g.f || T < .5 || (g.on && !AMG.minha())) return; g.f = 1; g.t0 = T; g.ax = this.mira(); g.ch++; som.toque(); if (g.on) AMG.chutei(g.ax, g.al.map(function (a) { return [a.c, a.u, a.v]; })); },
+    /* partida com amigos: mostra aqui o chute que o amigo deu no aparelho dele */
+    mostra: function (x, al) { g.al = al.map(function (a) { return { c: a[0], u: a[1], v: a[2], p: VAL[abs(a[0])], t: T, ok: 0 }; }); g.f = 1; g.t0 = T + .5; g.ax = x; }, livre_: function () { return !g || !g.f; },
     tecla: function (k) { if (k === ' ' || k === 'ArrowUp') this.dn(); },
     mira: function () { return g.amp * sin(g.fa); },
     up: function (dt) {
@@ -26,10 +28,10 @@ function letra(t, x, y, z, c, o, l) { cx.font = '800 ' + z + 'px "Baloo 2",sans-
       }
       if (g.f === 2 && T - g.t0 >= .55) {
         g.f = 3; g.t0 = T; var P = pt(g.ax, g.fy), pega_ = g.sal;
-        if (pega_) { g.r = 'def'; som.pop(); perde('gol_nao'); g.def = T; }
-        else if (g.fora) { g.r = 'fora'; som.erro(); perde('gol_fora'); }
-        else { var n = g.al0 ? g.al0.p : 5; g.r = 'gol'; g.net = T; g.tor = T; g.pts += n; pontos(n); som.certo(); chiado(.5, .16, 900); festa(P[0], P[1], g.al0 ? 34 : 16); txt(P[0], P[1] - 40, '+' + n, '#ffd23f'); if (g.al0) g.al0.ok = T; falar(g.al0 && n === 50 ? 'gol_alvo' : 'gol_sim'); barra(g.pts / g.meta); }
-        var fim = g.pts >= g.meta; daqui(fim ? 1.7 : 1.75, function () { if (FIM) return; if (fim) { ganhou('gol_fim'); g.tor = T + 99; return; } g.f = 0; g.r = ''; alvos(); g.fa = rnd(0, 6); });
+        if (pega_) { g.r = 'def'; som.pop(); if (g.on) falar('gol_nao'); else perde('gol_nao'); g.def = T; }
+        else if (g.fora) { g.r = 'fora'; som.erro(); if (g.on) falar('gol_fora'); else perde('gol_fora'); }
+        else { var n = g.al0 ? g.al0.p : g.on ? 0 : 5; g.r = 'gol'; g.net = T; g.tor = T; g.pts += n; if (!g.on) pontos(n); som.certo(); chiado(.5, .16, 900); festa(P[0], P[1], g.al0 ? 34 : 16); txt(P[0], P[1] - 40, '+' + n, '#ffd23f'); if (g.al0) g.al0.ok = T; falar(g.al0 && n === 50 ? 'gol_alvo' : 'gol_sim'); if (!g.on) barra(g.pts / g.meta); }
+        var fim = g.pts >= g.meta; daqui(fim ? 1.7 : 1.75, function () { if (FIM) return; if (g.on) { g.f = 0; g.r = ''; alvos(); g.fa = rnd(0, 6); AMG.acabou(); return; } if (fim) { ganhou('gol_fim'); g.tor = T + 99; return; } g.f = 0; g.r = ''; alvos(); g.fa = rnd(0, 6); });
       }
     },
     dr: function () {
@@ -49,8 +51,9 @@ function letra(t, x, y, z, c, o, l) { cx.font = '800 ' + z + 'px "Baloo 2",sans-
       /* goleiro Juju */
       var kx = g.gx + g.gk * g.gw; if (g.sal && g.f >= 2) kx = lp(kx, g.gx + g.ax * g.gw, g.f === 3 ? 1 : eo((T - g.t0) / .5)); sombra(kx, y0 + 6, 70, .2); juju('juju', kx, y0 + 8, g.jk / .67, 0, 0, g.r === 'def' ? 'festa' : g.r === 'gol' ? 'tombo' : g.f === 2 ? 'achou' : 'espia', { id: 'gol', vel: 0 });
       cx.lineJoin = 'round'; cx.lineCap = 'round'; [['#9fb2cc', 24], ['#fff', 16]].forEach(function (c) { cx.strokeStyle = c[0]; cx.lineWidth = c[1]; cx.beginPath(); cx.moveTo(a, y0 + 4); cx.lineTo(a, topo); cx.lineTo(b, topo); cx.lineTo(b, y0 + 4); cx.stroke(); });
-      if (g.f < 3 || g.r !== 'gol') bola(); chico(); if (!g.f) seta();
+      if (g.f < 3 || g.r !== 'gol') bola(); chico(); if (!g.f && (!g.on || AMG.minha())) seta();
       /* pontos */
+      if (g.on) return;
       var pw = g.p ? 300 : 276, px = g.p ? W / 2 : 154, py = g.p ? H - 44 : H - 52; cx.fillStyle = '#16406b'; rr(px - pw / 2, py - 36, pw, 72, 36); cx.fill(); letra(g.pts + ' / ' + g.meta + ' pontos', px, py + 13, 36, '#ffd23f'); if (!g.p) { cx.fillStyle = 'rgba(255,255,255,.92)'; rr(W - 298, py - 30, 268, 60, 30); cx.fill(); letra('Chutes: ' + g.ch, W - 164, py + 11, 32, '#16406b'); }
       if (!g.f && g.ch < 1 && T > 3.6 && abs(g.al.reduce(function (q, o) { return min(q, abs(o.u - g.fa * 0 - JOGOS.gol.mira())); }, 9)) < .05) letra('Toque agora!', g.bx, g.p ? g.by + 98 : g.by - 150, g.p ? 44 : 52, '#fff', '#16406b', 12);
     }

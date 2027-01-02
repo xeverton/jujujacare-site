@@ -54,6 +54,7 @@
     anima: function () { g.an = T; if (g.n % 24 === 0) { festa(W * .3, g.pal * .6, 30); festa(W * .7, g.pal * .6, 30); som.certo(); } },
     tecla_: function (x, y) { for (var i = 0; i < 8; i++) { var t = g.te[i]; if (x >= t[0] - t[2] * .055 && x < t[0] + t[2] * 1.055 && y > g.bx[1] - 16 && y < g.bx[3] + 30) return i; } return -1; },
     dn: function (x, y, id) {
+      if (!g.to1) { g.to1 = 1; if (!tocando()) { liga(); if (abs(y - g.py) < 46 && abs(x - W / 2) < g.pw / 2 - 84) return; } }
       var i = this.tecla_(x, y); if (i >= 0) { g.d[id] = i; this.nota_(i); return; }
       for (i = 0; i < 4; i++) { var p = g.pe[i]; if (abs(x - p[0]) < p[2] * 1.05 && abs(y - p[1]) < p[2] * 1.05) { bate(PE[i]); g.tp[i] = T; g.n++; solta(p[0], p[1], 7, CF, { v: 300, r: 10 }); this.anima(); return; } }
       for (i = 0; i < 4; i++) { p = g.me[i]; if (Math.hypot(x - p[0], y - p[1]) < p[2] * 1.25) { g.ins = i; guarda('jj2_bins', i); toca(ME[i], notas(TR[g.m], acorde())[2]); g.tt[i] = T; return; } }
