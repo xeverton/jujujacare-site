@@ -4,6 +4,7 @@
   var TC = ['theo', 'murilo', 'chico', 'felipe', 'liz', 'lizp'], TQ = ['juju'].concat(TC), QUEM = pega('jj2_quem', 'juju'), g, REC = pega('jj2_corre', 0), CH = [['tronco', .74, 74, 62], ['pedra', .98, 78, 60], ['caranguejo', .42, 92, 60], ['tartaruga', .44, 92, 78], ['tambor', .66, 82, 46]], FRU = ['banana', 'maca', 'morango', 'laranja'], S0 = .3, h2 = null;
   function som2() { chiado(.28, .1, 1500, 0, 'lowpass'); }
   JOGOS.corre = {
+    pin: ['p-ceu', 'p-longe', 'p-grama', 'p-terra'],
     livre: 1, sp: TC.map(function (n) { return 'a-' + n; }).concat(TC.map(function (n) { return 'r-' + n; })).concat(['abelha', 'tronco', 'pedra', 'caranguejo', 'tartaruga', 'tambor', 'estrela', 'nuvem', 'arvore', 'moita', 'juju'], FRU), fala: 'quem_corre',
     ini: function () {
       g = { esc: 1, x: 0, v: 330, y: 0, vy: 0, no: 1, ab: 0, abT: 0, seg: 0, vida: 3, inv: 0, ob: [], it: [], prox: 900, n: 0, tom: 0, bt: 0, fl: [] }; $('#nv').style.display = '';
@@ -42,10 +43,10 @@
     dr: function () {
       var m = g.x / 60, no = .5 - .5 * cos(m / 420 * PI), y0 = g.b, n1 = cl((no - .35) / .4); /* dia -> noite -> dia */
       ceu('#8fd6ff', '#eafaff', y0 - 60); if (n1 > 0) { cx.globalAlpha = n1 * .9; ceu('#1d2a5e', '#5a6fb0', y0 - 60); cx.globalAlpha = n1; cx.fillStyle = '#fff'; g.fl.forEach(function (f) { var q = .5 + .5 * sin(T * 2 + f[3]); cx.globalAlpha = n1 * (.4 + .6 * q); cx.beginPath(); cx.arc(f[0] * W, TOPO + f[1] * (y0 * .55), f[2], 0, TAU); cx.fill(); }); cx.globalAlpha = 1; }
-      var sx = W * .8, sy = TOPO + 90; cx.globalAlpha = 1 - n1; cx.fillStyle = '#ffe066'; cx.beginPath(); cx.arc(sx, sy, 46, 0, TAU); cx.fill(); cx.globalAlpha = 1;
+      var sx = W * .8, sy = TOPO + 90; cx.globalAlpha = 1 - n1;  cx.globalAlpha = 1;
       repete('nuvem', TOPO + 170, .55, g.x * .05 + T * 6, 520); morro(y0 - 70, 120, '#cfeeb6', g.x * .10, .005); morro(y0 - 36, 80, '#b4e39c', g.x * .22, .008); repete('arvore', y0 - 8, .72, g.x * .42, 330);
       if (n1 > 0) { cx.fillStyle = 'rgba(24,34,90,' + n1 * .42 + ')'; cx.fillRect(0, 0, W, y0 - 20); cx.globalAlpha = n1; cx.fillStyle = 'rgba(255,246,200,.25)'; cx.beginPath(); cx.arc(sx, sy, 62, 0, TAU); cx.fill(); cx.fillStyle = '#fff3bf'; cx.beginPath(); cx.arc(sx, sy, 42, 0, TAU); cx.fill(); cx.globalAlpha = 1; }
-      cx.fillStyle = dg(y0 - 26, H, '#8fd163', '#5dae3e'); cx.fillRect(0, y0 - 26, W, H); cx.fillStyle = dg(y0 - 12, y0 + 76, '#f3dba6', '#dfbb78'); cx.fillRect(0, y0 - 12, W, 92); cx.fillStyle = '#c99c57'; cx.fillRect(0, y0 + 76, W, 7); cx.fillStyle = '#fbe9c2'; cx.fillRect(0, y0 - 14, W, 6);
+      grama(y0 - 30, g.x, 1.2); tira('p-terra', y0 - 12, 92, g.x, 1240); cx.fillStyle = dg(y0 - 14, y0 + 6, 'rgba(110,74,26,.55)', 'rgba(110,74,26,0)'); cx.fillRect(0, y0 - 14, W, 20); cx.fillStyle = 'rgba(96,62,20,.6)'; cx.fillRect(0, y0 + 78, W, 5); capim(y0 - 10, g.x, 1); capim(y0 + 88, g.x, 0);
       cx.fillStyle = 'rgba(170,120,60,.35)'; for (var i = 0; i < 12; i++) { var X = ((i * 191 - g.x) % (W + 260) + W + 260) % (W + 260) - 130; cx.beginPath(); cx.ellipse(X, y0 + 24 + (i % 3) * 18, 26 + i % 4 * 7, 5, 0, 0, TAU); cx.fill(); }
       repete('moita', y0 + 150, .3, g.x * 1.15, 470);
       if (n1 > 0) { cx.fillStyle = 'rgba(24,34,90,' + n1 * .26 + ')'; cx.fillRect(0, y0 - 26, W, H); }
@@ -75,6 +76,8 @@
   function vidas() { for (var i = 0; i < 3; i++) { var x = 46 + i * 58, y = TOPO + 40, s = i < g.vida ? 1 + (g.vida === 1 ? .1 * sin(T * 7) : 0) : .9; cx.save(); cx.translate(x, y); cx.scale(s, s); cx.beginPath(); cx.moveTo(0, 20); cx.bezierCurveTo(-40, -6, -20, -34, 0, -13); cx.bezierCurveTo(20, -34, 40, -6, 0, 20); cx.closePath(); cx.fillStyle = i < g.vida ? '#ff4a5c' : 'rgba(255,255,255,.55)'; cx.fill(); cx.lineWidth = 6; cx.lineJoin = 'round'; cx.strokeStyle = i < g.vida ? '#a8203a' : 'rgba(80,110,150,.5)'; cx.stroke(); cx.restore(); } }
   function botoes() { var w = min(300, W / 2 - 34), h = g.ret ? 124 : 96, y = g.by; [[W * .25, 'ABAIXAR', '#3fb8ef', '#1c6f9e', 1, g.ab], [W * .75, 'PULAR', '#ff9f2e', '#b8650a', -1, !g.no]].forEach(function (b) { var p = b[5] ? 6 : 0; cx.fillStyle = b[3]; rr(b[0] - w / 2, y - h / 2 + 8, w, h, h / 2); cx.fill(); cx.fillStyle = b[2]; rr(b[0] - w / 2, y - h / 2 + p, w, h, h / 2); cx.fill(); cx.lineWidth = 5; cx.strokeStyle = b[3]; cx.stroke(); cx.save(); cx.translate(b[0] - w * .33, y + p); cx.scale(1, b[4]); cx.beginPath(); cx.moveTo(-17, -4); cx.lineTo(0, 16); cx.lineTo(17, -4); cx.moveTo(0, 14); cx.lineTo(0, -18); cx.strokeStyle = '#fff'; cx.lineWidth = 9; cx.lineCap = cx.lineJoin = 'round'; cx.stroke(); cx.restore(); escreve(b[1], b[0] + w * .09, y + 13 + p, w < 280 ? 34 : 40, '#fff', b[3], 6); }); }
   /* abelhinha simpática e galho baixo: passe por baixo! */
+  /* tufinhos de capim na beira do caminho */
+  function capim(y, des, tr) { var p = 46, i0 = Math.floor(des / p); cx.lineCap = 'round'; for (var i = i0 - 1; i < i0 + W / p + 2; i++) { var x = i * p - des, k = ((i * 7919) % 11 + 11) % 11; for (var q = -2; q < 3; q++) { cx.strokeStyle = ['#5f8f22', '#7fae2e', '#4b7a1c'][(k + q + 3) % 3]; cx.lineWidth = 4.500; cx.beginPath(); cx.moveTo(x + k * 3 + q * 5, y); cx.quadraticCurveTo(x + k * 3 + q * 6, y - 8 - k * .6, x + k * 3 + q * 9 + 2 * sin(T * 2 + i), y - 13 - ((k + q * q) % 5) * 2.4); cx.stroke(); } } }
   function abelha(x, y, t) { sp('abelha', x, y - 22, .70, t * 28, { flip: 1, rot: .06 * sin(t * 4) }); }
   function galho(x, y, t) {
     cx.save(); cx.translate(x, y); cx.lineCap = 'round'; cx.lineJoin = 'round'; [['#7a4b20', 17], ['#a9713a', 9]].forEach(function (l) { cx.strokeStyle = l[0]; cx.lineWidth = l[1]; cx.beginPath(); cx.moveTo(-34, -900); cx.quadraticCurveTo(-46, -300, -40, -40); cx.moveTo(38, -900); cx.quadraticCurveTo(52, -300, 40, -40); cx.stroke(); });

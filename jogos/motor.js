@@ -32,7 +32,7 @@ var IM = {};
 function carrega(ns) {
   return Promise.all(ns.map(function (n) {
     if (IM[n]) return IM[n].p; var o = IM[n] = { i: new Image() };
-    o.p = new Promise(function (r) { o.i.onload = function () { (o.i.decode ? o.i.decode() : Promise.resolve()).then(r, r); }; o.i.onerror = r; }); o.i.src = 'v3/' + n + '.webp?v=' + (/^cena/.test(n) ? 5 : /^[tar]-/.test(n) ? 6 : /^juju|^bola|-costas|-pat$/.test(n) ? 3 : 2); return o.p;
+    o.p = new Promise(function (r) { o.i.onload = function () { (o.i.decode ? o.i.decode() : Promise.resolve()).then(r, r); }; o.i.onerror = r; }); o.i.src = 'v3/' + n + '.webp?v=' + (/^cena/.test(n) ? 5 : 8); return o.p;
   }));
 }
 function sp(n, x, y, s, f, o) {
@@ -130,12 +130,12 @@ function passo(n) {
 }
 function quadro(dt) {
   T += dt; for (var i = TIMERS.length - 1; i >= 0; i--) if (T >= TIMERS[i].t) { var q = TIMERS.splice(i, 1)[0]; q.f(); }
-  if (J && J.up && !MORTO) J.up(dt); if (RELO0 && !FIM && J.tempo) { if (T > 1) RELO -= dt; cronometro(); if (RELO <= 0) acabouTempo(); } else if (RELO0 && !FIM && T > 1) { RELO -= dt; $('#nv').textContent = 'Fase ' + NV + ' · ' + Math.max(0, Math.ceil(RELO)) + 's'; $('#nv').classList.toggle('pressa', RELO < 10); if (RELO <= 0) { RELO = RELO0 * .6; perde('tempo'); } } cx.setTransform(DPR * S, 0, 0, DPR * S, 0, 0); if (J) { J.dr(); parts(dt); }
+  if (J && J.up && !MORTO) J.up(dt); if (RELO0 && !FIM && J.tempo) { if (T > 1) RELO -= dt; cronometro(); if (RELO <= 0) acabouTempo(); } else if (RELO0 && !FIM && T > 1) { RELO -= dt; $('#nv').textContent = 'Fase ' + NV + ' · ' + Math.max(0, Math.ceil(RELO)) + 's'; $('#nv').classList.toggle('pressa', RELO < 10); if (RELO <= 0) { RELO = RELO0 * .6; perde('tempo'); } } cx.setTransform(DPR * S, 0, 0, DPR * S, 0, 0); if (J) { camera(dt); J.dr(); parts(dt); }
 }
 function abrir(id, nv) {
   var g = JOGOS[id]; if (!g) return; JID = id; if (!nv) { nv = 1; VID = 3; PTS = 0; } NV = nv; INV = 0; MORTO = false; RELO = RELO0 = 0; FIM = false; EST = 0; $('#rank').hidden = true; $('#nv').classList.remove('pressa'); PA = []; TIMERS = []; $('#est').lastChild.textContent = PTS; coracoes(); barra(0); $('#nv').textContent = 'Fase ' + NV; 
   document.body.className = 'jogando j-' + id; $('#fim').classList.remove('on'); $('#carrega').classList.add('on'); $('#barra').style.visibility = g.livre ? 'hidden' : ''; $('#nv').style.display = g.livre ? 'none' : ''; $('#est').style.display = $('#vd').style.display = g.semrank || EDUCA[id] ? 'none' : ''; if (g.tempo) { $('#vd').innerHTML = ''; $('#vd')._n = -1; }
-  medir(); var id0 = id; carrega(g.sp.concat(['juju-fala'])).then(function () {
+  medir(); var id0 = id; carrega(g.sp.concat(['juju-fala'], g.pin || [])).then(function () {
     if (JID !== id0) return; $('#carrega').classList.remove('on'); T = 0; J = g; g.ini(NV); if (g.fala) falar(typeof g.fala === 'function' ? g.fala() : g.fala, g.fala2 && g.fala2()); if (!rodando) { rodando = true; ult = performance.now(); RAF = requestAnimationFrame(passo); }
   });
   if (location.hash !== '#' + id) history.pushState({ j: id }, '', '#' + id); scrollTo(0, 0);
@@ -149,9 +149,9 @@ function ganhou(fala) {
 /* ---- toque */
 function pos(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / S, (e.clientY - r.top) / S]; }
 var DED = null;
-cv.addEventListener('pointerdown', function (e) { ac(); if (!J || FIM || DED !== null) return; DED = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (x) {} var p = pos(e); J.dn && J.dn(p[0], p[1]); e.preventDefault(); });
-cv.addEventListener('pointermove', function (e) { if (!J || (DED !== null && e.pointerId !== DED)) return; var p = pos(e); J.mv && J.mv(p[0], p[1], DED !== null); });
-function solto(e) { if (e.pointerId !== DED) return; DED = null; if (J && J.up2) { var p = pos(e); J.up2(p[0], p[1]); } }
+cv.addEventListener('pointerdown', function (e) { ac(); if (J && J.multi) { var q = pos(e); J.dn(q[0], q[1], e.pointerId); e.preventDefault(); return; } if (!J || FIM || DED !== null) return; DED = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (x) {} var p = pos(e); J.dn && J.dn(p[0], p[1]); e.preventDefault(); });
+cv.addEventListener('pointermove', function (e) { if (J && J.multi) { var q = pos(e); J.mv(q[0], q[1], e.pointerId); return; } if (!J || (DED !== null && e.pointerId !== DED)) return; var p = pos(e); J.mv && J.mv(p[0], p[1], DED !== null); });
+function solto(e) { if (J && J.multi) { J.up2(0, 0, e.pointerId); return; } if (e.pointerId !== DED) return; DED = null; if (J && J.up2) { var p = pos(e); J.up2(p[0], p[1]); } }
 cv.addEventListener('pointerup', solto); cv.addEventListener('pointercancel', solto);
 addEventListener('keydown', function (e) { if (!J) return; if (e.key === 'Escape' && !(e.target.closest && e.target.closest('input'))) { fechar(); return; } if (e.target.closest && e.target.closest('input')) return; if (J.tecla && !FIM && /^(Arrow|\s| )/.test(e.key)) { ac(); J.tecla(e.key); e.preventDefault(); } });
 addEventListener('resize', function () { if (J || JID) medir(); });
